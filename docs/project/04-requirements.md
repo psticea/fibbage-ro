@@ -20,6 +20,7 @@ Added 2026-12-26 · First playable iteration
 - **R2.4**: Ignore case and Romanian diacritics when matching answers.
 - **R2.5**: Show duplicate bluffs once and credit all authors.
 - **R2.6**: Let the host privately remove inappropriate bluffs before voting without restarting the round.
+- **R2.7**: Match equivalent wording offline using each question's accepted variants. For Alba Iulia, merge „un bloc de locuințe” with „chiar blocul lor”, but keep „o casă” separate.
 
 ## AC3: Vote
 
@@ -33,11 +34,13 @@ Added 2026-12-26 · First playable iteration
 
 - **R4.1**: Award two points for spotting the truth.
 - **R4.2**: Award one point for each player fooled.
-- **R4.3**: Project bluffs that earned votes one by one, showing who fooled whom. Skip unpicked bluffs, then reveal the truth.
+- **R4.3**: Automatically present picked bluffs, saving the most convincing player bluff for last. Skip unpicked bluffs and show the truth last.
 - **R4.4**: Show scores after each truth. In round five, announce all winners with the final scores, never on an earlier leaderboard.
 - **R4.5**: Phones never show a reveal or updated score before the projection does.
 - **R4.6**: Unfold each picked bluff like a paper slip: answer and voters first, then the author. Give the truth and the finale their own distinct illustrations.
 - **R4.7**: Mark each player's own score on their phone, separately from first place.
+- **R4.8**: Pause before naming the top bluff's author so the room can guess. Reach the truth in at most two host actions after voting, even with 12 players.
+- **R4.9**: Cue players to look up after voting. Keep each result accessible on phones without spoiling the wall's reveal.
 
 ## AC5: Family play
 
