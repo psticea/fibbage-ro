@@ -58,25 +58,31 @@
     "source": "https://www.bhg.com/water-lily-weigh-off-2025-11799641"
   },
   {
-    "prompt": "Adânc sub pământ, printre țurțuri de sare, turiștii pot încerca o atracție de bâlci înaltă de 20 de metri: ___.",
-    "answer": "o roată panoramică",
+    "prompt": "În Piatra Craiului, un ursuleț a fost filmat de foarte, foarte aproape în timp ce tăvălea prin zăpadă ___.",
+    "answer": "camera de filmat",
     "aliases": [
-      "roată panoramică", "o roată", "roată", "roata mare", "o roată mare", "roată uriașă", "o roată uriașă",
-      "roată cu cabine", "o roată cu cabine", "roata din parc", "ferris wheel", "roată de bâlci", "o roată de bâlci"
+      "cameră", "o cameră", "o cameră de filmat", "camera video", "o cameră video", "camera de luat vederi",
+      "camera de supraveghere", "o cameră de supraveghere", "camera de monitorizare", "o cameră de monitorizare",
+      "camera care îl filma", "camera care-l filma", "chiar camera", "chiar camera de filmat", "chiar camera video",
+      "chiar camera care îl filma", "chiar camera care-l filma", "camera pădurarilor", "camera ascunsă",
+      "camera de filmare", "camera cu care era filmat", "camera capcană", "o cameră ascunsă", "camera Romsilva"
     ],
-    "decoys": ["un leagăn uriaș", "un carusel cu lanțuri", "un tobogan în spirală"],
-    "story": "Chiar și din vârful roții de la Salina Turda, în loc de acoperișuri vezi pereții unei mine în care țurțurii de sare pot ajunge la trei metri.",
-    "source": "https://www.salinaturda.eu/locatie/mina-rudolf/"
+    "decoys": ["casca unui schior", "rucsacul unui turist", "sania unui copil"],
+    "story": "Pădurarii montaseră camera ca să vadă ce fac animalele din pădure, iar ursulețul a reușit să se filmeze singur chiar și în toiul tăvălelii!",
+    "source": "https://www.digi24.ro/magazin/stil-de-viata/animale/video-ce-face-un-pui-de-urs-cand-gaseste-o-camera-de-monitorizare-a-faunei-intr-o-padure-din-piatra-craiului-1425711"
   },
   {
-    "prompt": "În Oregon, zăpada care vara se face roz ca miezul de pepene își ia culoarea de la ___.",
-    "answer": "alge microscopice",
+    "prompt": "Vara, pe munții din Oregon, niște alge fac zăpada roz ca miezul de pepene. Pentru ele, vopseaua asta ține loc de ___.",
+    "answer": "cremă de plajă",
     "aliases": [
-      "alge", "alge mici", "alge roșii", "alge roz", "alge de zăpadă", "alge de gheață", "alge unicelulare",
-      "alge verzi", "microalge", "o algă", "o algă microscopică", "algele", "algele de zăpadă", "pigmenții algelor"
+      "cremă de soare", "cremă pentru plajă", "cremă pentru soare", "cremă solară", "cremă de protecție solară",
+      "cremă cu protecție solară", "cremă de protecție", "cremă cu SPF", "SPF", "loțiune de plajă", "loțiune solară",
+      "protecție solară", "protecție UV", "protecție împotriva soarelui", "protecție contra soarelui",
+      "protecție de soare", "filtru solar", "filtru UV", "ecran solar", "parasolar", "umbrelă de soare",
+      "scut împotriva soarelui", "protecție față de soare", "protecție împotriva razelor UV"
     ],
-    "decoys": ["ciuperci minuscule", "polen de flori", "praf de rocă roșie"],
-    "story": "Culoarea le ține loc de cremă de soare micilor alge, dar pentru zăpadă e ghinion: rozul absoarbe mai multă căldură și zăpada se topește mai repede.",
+    "decoys": ["haină de iarnă", "semnal de alarmă", "momeală pentru insecte"],
+    "story": "Rozul apără algele de soare, dar le topește casa: zăpada roz absoarbe mai multă căldură decât cea albă.",
     "source": "https://magazine.uc.edu/editors_picks/recent_features/pink_snow_algae.html"
   }
 ]

@@ -1,47 +1,49 @@
 [
   {
-    "prompt": "În Sydney, un hoț a fost filmat cum dă jos o cărămidă de pe o pubelă, apoi ridică tacticos capacul cu ciocul. Hoțul era ___.",
+    "prompt": "În Sydney, hoții de pâine învață meserie unii de la alții. Unul a fost filmat dând jos o cărămidă ca să deschidă o pubelă. Era ___.",
     "answer": "un papagal",
     "aliases": [
       "papagal", "papagalul", "papagali", "papagalii", "cacadu", "un cacadu", "cacaduul", "un papagal cacadu",
       "papagal cacadu", "papagalul cacadu", "un papagal alb", "papagal alb", "cacadu cu creastă galbenă",
       "un cacadu cu creastă galbenă", "un papagal cu creastă galbenă", "cockatoo", "un cockatoo", "kakadu", "un kakadu"
     ],
-    "decoys": ["un pescăruș", "un corb", "un pelican"],
-    "story": "Papagalii cacadu învață unii de la alții cum să deschidă pubelele și, cum ridică unul capacul, vin toți cei din jur la masă!",
+    "decoys": ["un corb", "o vulpe", "un câine"],
+    "story": "Papagalul cacadu ridică puțin capacul cu ciocul, pășește pe marginea pubelei și dă capacul peste cap, iar vecinii vin și ei la masă!",
     "source": "https://www.eurekalert.org/news-releases/963482"
   },
   {
-    "prompt": "La Râpa Roșie de lângă Sebeș, unele coloane de pământ au un nume parcă scos dintr-un salon de frumusețe: „piramide ___”.",
+    "prompt": "La Râpa Roșie de lângă Sebeș, parcă a trecut un pieptene uriaș prin pământ. Coloanelor sculptate de ploaie li se spune „piramide ___”.",
     "answer": "coafate",
     "aliases": ["piramide coafate", "piramidele coafate", "coafată", "piramidă coafată"],
-    "decoys": ["ondulate", "machiate", "împletite"],
-    "story": "Aici ploaia ține loc de pieptene: apa care se scurge pe râpă sapă șanțuri adânci și lasă între ele coloanele roșcate.",
+    "decoys": ["ondulate", "crețe", "împletite"],
+    "story": "Pe lângă piramidele coafate, apa și vântul au modelat la Râpa Roșie și pălării, ba chiar și un cap de elefant!",
     "source": "https://alba24.ro/video-rapa-rosie-micul-canion-din-judetul-alba-destinatie-de-weekend-legenda-lui-lica-pisica-si-a-averii-din-gaura-hotilor-852855.html"
   },
   {
-    "prompt": "Într-un experiment, chipsurile li se păreau mai proaspete celor care le gustau dacă auzeau mai tare ___.",
+    "prompt": "Misiune pentru 20 de voluntari: să muște din 180 de chipsuri într-o cabină izolată fonic, în timp ce ascultă în căști ___.",
     "answer": "propriul ronțăit",
     "aliases": [
       "ronțăitul", "ronțăitul lor", "sunetul ronțăitului", "zgomotul ronțăitului", "zgomotul mușcăturii",
       "sunetul mușcăturii lor", "sunetul când mușcau", "sunetul de la mușcătură", "sunetul făcut de chipsuri",
       "sunetul chipsurilor", "zgomotul chipsurilor", "cum se aud chipsurile", "cum ronțăiau", "cum mușcau",
       "crănțănitul", "crănțănitul lor", "crănțănitul chipsurilor", "ronțăitul chipsurilor", "sunetul mușcăturii",
-      "sunetul de ronțăit", "ronțăitul din căști", "mușcătura", "mușcătura lor", "cranț", "ronțăit", "crănțănit"
+      "sunetul de ronțăit", "ronțăitul din căști", "mușcătura", "mușcătura lor", "cranț", "ronțăit", "crănțănit",
+      "cum ronțăie", "cum mestecă", "cum mușcă", "cum mănâncă", "propriul crănțănit", "propriul mestecat",
+      "propriile mușcături", "sunetul propriilor mușcături", "sunetul mestecatului", "zgomotul făcut de ei"
     ],
-    "decoys": ["foșnetul pungii", "sfârâitul uleiului", "muzica de fundal"],
-    "story": "Chipsurile păreau mai proaspete și mai crocante chiar și când cercetătorii dădeau mai tare doar sunetele înalte din acel „cranț”.",
-    "source": "https://ora.ox.ac.uk/objects/uuid:853d9b0d-0249-4761-b329-936a791ecedd"
+    "decoys": ["foșnetul unei pungi", "sfârâitul uleiului", "ronțăitul altcuiva"],
+    "story": "Un microfon le trimitea în căști fiecare „cranț”, iar când cercetătorii dădeau volumul mai tare, chipsurile li se păreau mai proaspete!",
+    "source": "https://www.mentalfloss.com/food/science-behind-why-we-crave-loud-and-crunchy-foods"
   },
   {
-    "prompt": "În Delta Dunării, o pasăre cu mască neagră își atârnă de salcie un cuib ca un săculeț elastic, împletit din fire de plante, pene și ___.",
+    "prompt": "Un mic „croitor” cu aripi din Delta Dunării își face un săculeț pe post de cuib. Pe lista ornitologilor apar pene, fire de plante și ___.",
     "answer": "pânză de păianjen",
     "aliases": [
       "pânza păianjenului", "pânze de păianjen", "pânză de păianjeni", "pânze de păianjeni", "pânzele păianjenilor",
       "fir de păianjen", "fire de păianjen", "fire de pânză de păianjen", "mătase de păianjen",
       "fire de mătase de păianjen", "ață de păianjen", "pânza păianjenilor"
     ],
-    "decoys": ["solzi de pește", "piele de șarpe", "ceară de albine"],
+    "decoys": ["păr din coada cailor", "fire de undiță", "fâșii de piele de șarpe"],
     "story": "Masculul de boicuș își caută pereche cu casa pe jumătate gata: de obicei, femela vine să-l ajute când cuibul arată ca un coșuleț.",
     "source": "https://pasaridinromania.sor.ro/specii/508/boicus-remiz-pendulinus"
   },
@@ -58,15 +60,16 @@
     "source": "https://www.sciencealert.com/scientists-put-tiny-3d-glasses-on-cuttlefish-to-find-out-how-they-see"
   },
   {
-    "prompt": "Pe o creastă din Munții Rodnei, un om și-a fotografiat umbra în mijlocul unui cerc în culorile curcubeului. „Ecranul” era ___.",
-    "answer": "un nor de ceață",
+    "prompt": "În Munții Rodnei, un drumeț cu soarele în spate a fotografiat pe ceață un cerc în culorile curcubeului. Drept în mijloc se vedea ___.",
+    "answer": "propria lui umbră",
     "aliases": [
-      "ceață", "un nor", "norul", "norul de ceață", "nori", "norii", "nori de ceață", "o perdea de ceață",
-      "un strat de ceață", "o pătură de ceață", "o mare de nori", "o mare de ceață", "un văl de ceață", "un nor jos",
-      "negură", "pâclă", "ceață deasă", "un banc de ceață", "un perete de ceață", "o cortină de ceață"
+      "umbră", "o umbră", "umbra lui", "umbra sa", "propria umbră", "propria sa umbră", "umbra proprie",
+      "umbra drumețului", "umbra fotografului", "umbra omului", "umbra unui om", "umbra lui pe ceață",
+      "silueta lui", "silueta sa", "propria siluetă", "silueta drumețului", "silueta unui om", "el însuși",
+      "chiar el", "umbra lui însuși", "umbra unui drumeț", "umbra turistului", "umbra celui care fotografia"
     ],
-    "decoys": ["un petic de zăpadă", "un lac înghețat", "un perete de stâncă"],
-    "story": "Când ai soarele în spate și ceața sub tine, picăturile pot trimite lumina înapoi spre tine, desenând o aureolă în jurul umbrei tale.",
+    "decoys": ["umbra muntelui", "silueta unui brad", "un al doilea soare"],
+    "story": "Soarele îți proiectează umbra pe ceața de sub tine, iar picăturile trimit lumina înapoi și te alegi cu o aureolă fără să fi făcut vreo faptă bună!",
     "source": "https://www.digi24.ro/stiri/sci-tech/natura-si-mediu/efectul-gloria-surprins-in-muntii-rodnei-fenomenul-spectaculos-care-apare-in-conditii-extrem-de-rare-2148483"
   },
   {
