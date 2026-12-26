@@ -44,11 +44,13 @@ Added 2026-12-26 · First playable iteration
 - **R4.4**: Show scores after each truth. In the last round, announce all winners with the final scores, never on an earlier leaderboard.
 - **R4.5**: Phones never show a reveal or updated score before the projection does.
 - **R4.6**: Unfold each picked bluff like a paper slip: answer and voters first, then the author. Give the truth and the finale their own distinct illustrations.
-- **R4.7**: Mark each player's own score on their phone, separately from first place.
+- **R4.7**: On each phone show only that player's rank, points gained and total, even outside the top six. No other players' standings.
 - **R4.8**: Pause before naming the top bluff's author so the room can guess. Reach the truth in at most two host actions after voting, even with 12 players.
 - **R4.9**: Cue players to look up after voting. Keep each result accessible on phones without spoiling the wall's reveal.
 - **R4.10**: Finish with a podium countdown from third place to first. Show the players' chosen avatars, reveal the winner with a trophy and celebrate tied winners equally.
-- **R4.11**: Keep the winner a surprise on both screens until the final reveal. Then show all scores and replay controls. Reduced motion shows the complete result immediately.
+- **R4.11**: Keep the final podium surprise. After the trophy, show the full standings beside the podium on the wall, with replay controls. Reduced motion skips animation.
+- **R4.12**: Between rounds, show the previous order, add each player's points, then move the rows into the new order. Highlight a new leader or shared lead. Keep the result until the host continues.
+- **R4.13**: Between rounds, show places 1–6 in one column on the wall, including everyone tied for sixth. Shared scores share a rank. Show players entering or leaving the top six without showing the full lower table.
 
 ## AC5: Family play
 
@@ -76,6 +78,12 @@ Added 2026-12-26 · First playable iteration
 - **R5.15**: Use short transitions between phases and one clear, playful reveal. Never replay animations on a routine refresh or interrupt typing, scrolling or voting.
 - **R5.16**: Pair a playful visual countdown with steady, readable minutes and seconds. Show extra time immediately and flag the last ten seconds without flashing or relying on colour alone.
 - **R5.17**: Use game-like lettering for headings and clear text for instructions and answers. Both must work offline and display ĂÂÎȘȚ and ăâîșț correctly.
+
+## Sound
+
+- **R5.19**: Give each game phase a short, original sound on the laptop. Keep phones silent by default so the room hears one cue.
+- **R5.20**: Match cues to what appears on screen. Never announce a reveal early, repeat on polling or play a ticking clock or music loop.
+- **R5.21**: Provide an accessible mute control that remembers the choice. The game works offline and every cue has a visual equivalent.
 
 ## Non-functional
 

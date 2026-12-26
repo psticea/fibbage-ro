@@ -12,6 +12,8 @@ so phones on the same network can scan the QR code.
 
 Create a room and join first from your phone. The laptop controls the game;
 the first phone can privately review answers if moderation is enabled.
+Short sound cues play on the laptop, not on every phone. Use the sound
+control to mute them. The browser remembers your choice.
 
 Keep the random avatar or choose an animal, a hat and glasses. Both accessories
 are optional. Tap **Sunt gata!** on each phone, then **Începe jocul** on the laptop.
@@ -20,6 +22,10 @@ Refresh on the same browser to reconnect. Rooms expire after four hours idle.
 Choose **Joc nou** on the laptop for a fresh code at any time. On a phone,
 choose **Schimbă camera** or scan the new QR code. After the final scores,
 **Încă un joc** keeps the same players and starts the selected set.
+
+Between questions, the wall shows points earned and changes in the top six,
+including ties. Each phone shows only its player's rank, gain and total.
+After the trophy reveal, the wall shows everyone beside the podium.
 
 Sets **01–05** have five questions each, **06–10** have seven, and **11** is
 a separate five-question test game. Counts include every room on this server.
