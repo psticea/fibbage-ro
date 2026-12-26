@@ -16,6 +16,7 @@ Added 2026-12-26 · First playable iteration
 - **R1.10**: Keep avatars on reconnect and replay. Show them beside names in the standings, never on anonymous answers.
 - **R1.11**: Only the presenter selects a numbered set before starting or replaying. Show each set's length and play count, marking the test set clearly.
 - **R1.12**: Count each start once when the first question opens. Share counts across rooms until the server restarts. Selecting, refreshing or failing to start never counts.
+- **R1.13**: Include a funny, family-friendly choice in each category: animal, hat and glasses. The joke should be visible in the artwork, not just the name.
 
 ## AC2: Bluff
 
@@ -85,3 +86,4 @@ Added 2026-12-26 · First playable iteration
 - **NFR7**: A player using a screen reader can join, bluff, vote and follow the reveal and scores entirely by phone.
 - **NFR8**: At 1366 × 768 and 1920 × 1080, keep the timer, progress and extra-time control visible with 13 answers of up to 40 characters each.
 - **NFR9**: Keep routine transitions under 300 ms. No flashing or endless motion. Reduced motion preserves every result without movement.
+- **NFR10**: Use at least 7:1 contrast for key text. Keep prompts, choices and scores at least 18 px on phones, 22 px at 1366 × 768 and 28 px at 1920 × 1080 on the wall.

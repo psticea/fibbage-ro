@@ -177,6 +177,12 @@ try {
     await wall.getByText(q.story, { exact: false }).first().waitFor();
     await third.getByText(q.story, { exact: false }).first().waitFor();
     await wall.locator('.result .primary').click();
+    if (round === 5) {
+      await wall.locator('.suspense').waitFor();
+      assert.ok(await wall.locator('.award').isHidden());
+      assert.ok(await wall.locator('.standings').isHidden());
+      assert.ok(await third.locator('#screen.finished').isHidden());
+    }
     await wall.locator('.standings').first().waitFor();
     await wall.locator('.standings li').filter({ hasText: names[0] }).getByRole('img', { name: chosen }).waitFor();
     await first.locator('.standings .me').getByRole('img', { name: chosen }).waitFor();
@@ -190,6 +196,8 @@ try {
     if (round === 5) {
       await wall.locator('#screen.finished').waitFor();
       await third.locator('#screen.finished').waitFor();
+      await wall.locator('.place-1').getByRole('img', { name: chosen }).waitFor();
+      assert.equal(await wall.locator('.award').innerText(), await third.locator('.award').innerText());
       assert.match(await picker.locator('option[value="11"]').innerText(), /test.*5 întrebări.*1 joc$/);
       await picker.selectOption('06');
       await wall.locator('#question-set:enabled').waitFor();
