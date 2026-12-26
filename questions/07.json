@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "O femeie din Colți, județul Buzău, a folosit ani la rând o bucată de chihlimbar de peste un milion de dolari ca să ___.",
+    "answer": "țină ușa deschisă",
+    "aliases": [
+      "țină o ușă deschisă", "țină deschisă ușa", "țină deschisă o ușă", "țină ușa", "țină ușa pe loc",
+      "blocheze ușa", "blocheze o ușă", "proptească ușa", "sprijine ușa", "oprească ușa", "nu se închidă ușa", "țină ușa să nu se închidă",
+      "opritor de ușă", "opritor pentru ușă", "opritor la ușă", "opritor", "proptea la ușă", "proptă de ușă"
+    ],
+    "decoys": ["preseze varza în butoi", "spargă nuci în curte", "țină fața de masă la loc"],
+    "story": "Femeia găsise „piatra” de trei kilograme și jumătate într-un pârâu, iar nici măcar hoții de bijuterii care i-au intrat în casă nu i-au bănuit valoarea.",
+    "source": "https://english.elpais.com/international/2024-09-03/elderly-romanian-woman-used-amber-nugget-worth-over-1-million-as-a-doorstop-for-decades.html"
+  },
+  {
+    "prompt": "În Australia, unii delfini își pun pe bot ___ înainte să scotocească după pești printre pietre.",
+    "answer": "un burete de mare",
+    "aliases": [
+      "burete", "un burete", "bureți", "burete de mare", "buretele de mare", "bureți de mare", "un burete marin",
+      "burete marin", "bureți marini", "un burete natural", "burete natural", "un burete de apă sărată"
+    ],
+    "decoys": ["un smoc de alge", "o cochilie goală", "o bucată de coral"],
+    "story": "Buretele îi vine delfinului ca o mănușă pe bot și îl apără de zgârieturi când scoate peștii din ascunzători.",
+    "source": "https://today.advancement.georgetown.edu/georgetown-magazine/2025/treasures-of-the-sea/"
+  },
+  {
+    "prompt": "Ca să rupă un fir de spaghete în exact două bucăți, cercetătorii au pus un aparat să-l ___ înainte să-l îndoaie.",
+    "answer": "răsucească",
+    "aliases": [
+      "îl răsucească", "sucească", "rotească", "torsioneze", "răsucească bine", "răsucească tare", "răsucească o tură",
+      "îl răsucească bine", "îl răsucească tare", "îl răsucească o tură", "îl răsucească la capete", "îl sucească",
+      "îl rotească", "îl torsioneze", "răsucească firul", "răsucească spagheta", "răsucească capetele", "răsucire", "răsucit", "îl răsucești"
+    ],
+    "decoys": ["încălzească", "cresteze", "umezească"],
+    "story": "Îndoit simplu, firul uscat se rupe de obicei în cel puțin trei, dar cercetătorii au reușit să-l rupă în două răsucindu-l aproape o tură întreagă.",
+    "source": "https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813"
+  },
+  {
+    "prompt": "În pădurile de la noi, poți vedea câte o ciocănitoare care stă cuminte și se lasă călcată în picioare de ___.",
+    "answer": "furnici",
+    "aliases": [
+      "furnicile", "niște furnici", "furnicuțe", "furnicuțele", "furnici de pădure", "furnicile din pădure",
+      "un mușuroi de furnici", "o armată de furnici", "o colonie de furnici", "furnici roșii", "furnică"
+    ],
+    "decoys": ["buburuze", "omizi", "păianjeni"],
+    "story": "Ornitologii îi spun „baie de furnici” și cred că musafirii cu șase picioare ajută pasărea să scape de paraziții din pene.",
+    "source": "https://www.sor.ro/pasarile-lunii-martie-ciocanitorile/"
+  },
+  {
+    "prompt": "La un concurs între grădini botanice, echipa din Brooklyn a pus peste 13 kilograme de prăjituri cu brânză la plutit pe ___.",
+    "answer": "o frunză de nufăr",
+    "aliases": [
+      "nufăr", "un nufăr", "nufăr uriaș", "un nufăr uriaș", "un nufăr gigant", "nufăr gigant", "frunză de nufăr",
+      "frunza unui nufăr", "o frunză de nufăr uriaș", "o frunză de nufăr gigant", "frunză de nufăr uriaș", "frunza nufărului",
+      "o frunză uriașă de nufăr", "un nufăr Victoria", "o frunză de nufăr Victoria"
+    ],
+    "decoys": ["o coajă de dovleac", "un mănunchi de bambus", "un pat de mușchi"],
+    "story": "Grădinarii au ținut să spună că toate prăjiturile au scăpat tefere, iar nufărul campion din Florida a dus pe o singură frunză vreo 83 de kilograme!",
+    "source": "https://www.bhg.com/water-lily-weigh-off-2025-11799641"
+  },
+  {
+    "prompt": "Adânc sub pământ, printre țurțuri de sare, turiștii pot încerca o atracție de bâlci înaltă de 20 de metri: ___.",
+    "answer": "o roată panoramică",
+    "aliases": [
+      "roată panoramică", "o roată", "roată", "roata mare", "o roată mare", "roată uriașă", "o roată uriașă",
+      "roată cu cabine", "o roată cu cabine", "roata din parc", "ferris wheel", "roată de bâlci", "o roată de bâlci"
+    ],
+    "decoys": ["un leagăn uriaș", "un carusel cu lanțuri", "un tobogan în spirală"],
+    "story": "Chiar și din vârful roții de la Salina Turda, în loc de acoperișuri vezi pereții unei mine în care țurțurii de sare pot ajunge la trei metri.",
+    "source": "https://www.salinaturda.eu/locatie/mina-rudolf/"
+  },
+  {
+    "prompt": "În Oregon, zăpada care vara se face roz ca miezul de pepene își ia culoarea de la ___.",
+    "answer": "alge microscopice",
+    "aliases": [
+      "alge", "alge mici", "alge roșii", "alge roz", "alge de zăpadă", "alge de gheață", "alge unicelulare",
+      "alge verzi", "microalge", "o algă", "o algă microscopică", "algele", "algele de zăpadă", "pigmenții algelor"
+    ],
+    "decoys": ["ciuperci minuscule", "polen de flori", "praf de rocă roșie"],
+    "story": "Culoarea le ține loc de cremă de soare micilor alge, dar pentru zăpadă e ghinion: rozul absoarbe mai multă căldură și zăpada se topește mai repede.",
+    "source": "https://magazine.uc.edu/editors_picks/recent_features/pink_snow_algae.html"
+  }
+]

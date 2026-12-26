@@ -1,0 +1,86 @@
+[
+  {
+    "prompt": "Lângă Japonia, scafandrii au găsit cercuri de peste doi metri desenate în nisipul de pe fundul mării de ___.",
+    "answer": "un pește-balon",
+    "aliases": [
+      "pește", "un pește", "pești", "peștișor", "un peștișor", "peștișori", "un pește mic", "pește mic",
+      "un pește balon", "pește balon", "pește-balon", "peștele balon", "peștele-balon", "pești balon", "pești-balon",
+      "un pește puffer", "pufferfish", "un pește balon cu pete albe", "un pește fugu", "fugu"
+    ],
+    "decoys": ["un crab de nisip", "un arici de mare", "o caracatiță"],
+    "story": "Masculul de pește-balon lucrează șapte până la nouă zile cu înotătoarele la un singur cuib și îl mai și decorează cu bucățele de scoici și coral.",
+    "source": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/fishy-art/"
+  },
+  {
+    "prompt": "În filmarea unui localnic din Lopătari, județul Buzău, la minus zece grade se văd ieșind din pământ, printre stâncile înzăpezite, ___.",
+    "answer": "limbi de foc",
+    "aliases": [
+      "foc", "focul", "flăcări", "flăcările", "flăcări de foc", "flăcări albastre", "flăcări de gaz",
+      "limbi de flăcări", "o flacără", "flăcări mici", "foc viu", "focul viu", "focuri vii", "focurile vii", "flăcări albăstrui"
+    ],
+    "decoys": ["jeturi de apă fierbinte", "bule de noroi", "coloane de abur"],
+    "story": "La Lopătari, pământul are propriul aragaz: flăcările se hrănesc cu gaze naturale din adâncuri și uneori ajung la un metru înălțime.",
+    "source": "https://agerpres.ro/2025/02/24/buzau-focul-viu-inconjurat-de-gheata-si-zapada-in-zona-lopatari-surprins-la--10-grade-celsius-de-un---1425038"
+  },
+  {
+    "prompt": "În Harghita, pe frunzele unei plante numite „roua cerului”, ceea ce pare rouă e de fapt ___.",
+    "answer": "lipici pentru insecte",
+    "aliases": [
+      "lipici", "un lipici", "lipici natural", "un lipici natural", "un lipici pentru insecte", "lipici pentru muște", "sevă lipicioasă",
+      "o substanță lipicioasă", "substanță lipicioasă", "un lichid lipicios", "lichid lipicios", "o secreție lipicioasă",
+      "clei", "un clei", "clei natural", "o capcană lipicioasă", "o capcană pentru insecte", "o capcană de insecte"
+    ],
+    "decoys": ["parfum contra melcilor", "apă pentru secetă", "balsam pentru răni"],
+    "story": "O muscă vine la ce pare a fi nectar, rămâne lipită, iar planta o împachetează încet cu perișorii de pe frunză.",
+    "source": "https://agerpres.ro/2025/06/19/harghita-roua-cerului-o-planta-carnivora-fascinanta-poate-fi-admirata-in-tinovul-mohos-turistii-inca--1460640"
+  },
+  {
+    "prompt": "În Costa Rica, cercetătorii au descoperit un mic scafandru care respiră sub apă dintr-o bulă de aer prinsă de nas: ___.",
+    "answer": "o șopârlă",
+    "aliases": [
+      "șopârlă", "o șopârlă de apă", "șopârlă de apă", "șopârlă acvatică", "o șopârlă acvatică", "șopârliță", "o șopârliță",
+      "o mică șopârlă", "un anolis", "anolis", "anolis de apă", "anolis aquaticus", "șopârla anolis"
+    ],
+    "decoys": ["un șoarece", "o broască", "un șarpe"],
+    "story": "Șopârla trage din nou aer din bulă, iar în teste a stat sub apă cu aproape o treime mai mult decât suratele care nu puteau face bule.",
+    "source": "https://www.binghamton.edu/news/story/5131/scuba-diving-lizards-use-bubble-to-breathe-underwater-and-avoid-predators"
+  },
+  {
+    "prompt": "La Bucium, în Alba, două stânci arată ca niște orgi uriașe, dar numele de Detunatele le vine de la zgomotul făcut de ___.",
+    "answer": "bolovanii care cad",
+    "aliases": [
+      "bolovani", "bolovanii", "pietre", "pietrele", "bolovani care cad", "căderea bolovanilor", "căderea pietrelor",
+      "bolovanii în cădere", "pietre care cad", "pietrele care cad", "bolovanii care se desprind", "se prăvălesc bolovani",
+      "bolovani care se rostogolesc", "bolovanii care se rostogolesc", "pietre care se rostogolesc", "rostogolirea bolovanilor",
+      "cad bolovani", "cad bolovanii", "cad pietre", "cad pietrele", "se desprind pietre", "se desprind bolovani",
+      "se rostogolesc bolovani", "se prăbușesc bolovani", "se prăvălesc pietre", "se prăvălesc bolovanii",
+      "se desprind bucăți de stâncă", "cad stânci", "cad bucăți de stâncă", "se rostogolesc pietre", "cad rocile"
+    ],
+    "decoys": ["vântul dintre coloane", "apa unei cascade", "gheața care crapă"],
+    "story": "Nici nu trebuie să fie furtună ca să „tune” la Bucium: când se desprinde un bolovan uriaș, se prăbușește peste grămada de pietre de la poale.",
+    "source": "https://agerpres.ro/flux-documentare/2022/08/10/rezervatii-naturale-detunatele-din-apuseni--961793"
+  },
+  {
+    "prompt": "Geologii din Utah compară tuburile de sticlă pe care le lasă uneori trăsnetul în nisipul deșertului cu ___.",
+    "answer": "rădăcini de copac",
+    "aliases": [
+      "rădăcini", "rădăcinile", "o rădăcină", "rădăcină", "rădăcini de copaci", "rădăcinile unui copac", "rădăcini de pom",
+      "o rădăcină de copac", "rădăcinile copacilor", "rădăcini de plante", "niște rădăcini", "rădăcini de arbori"
+    ],
+    "decoys": ["coarne de cerb", "ramuri de coral", "vene de pe o mână"],
+    "story": "Trăsnetul topește nisipul, iar când acesta se răcește rămâne în pământ o copie de sticlă a drumului pe care l-a făcut fulgerul.",
+    "source": "https://geology.utah.gov/map-pub/survey-notes/glad-you-asked/what-are-fulgurites-and-where-can-they-be-found/"
+  },
+  {
+    "prompt": "La Berlin, o cercetătoare a învățat niște șobolani să schimbe rolurile cu ea într-un joc de copii: ___.",
+    "answer": "de-a v-ați ascunselea",
+    "aliases": [
+      "de-a v-ați ascuns", "de-a v-ați ascunsa", "de-a v-ați ascunsele", "v-ați ascunselea", "v-ați ascuns",
+      "de a v-ați ascunselea", "de-a vați ascunselea", "de a vati ascunselea", "de-a v-ați pititea", "de-a ascunselea",
+      "ascunselea", "ascunsa", "de-a ascunsa", "de-a ascunsul", "de-a pititea", "de-a pitulușul", "de-a pititelea", "hide and seek"
+    ],
+    "decoys": ["de-a prinselea", "de-a baba-oarba", "de-a vânătoarea de comori"],
+    "story": "Șobolanii au prins repede șmecheria: au ales cutiile prin care nu se vedea și chiar au „furat” ascunzătorile cercetătoarei.",
+    "source": "https://www.smithsonianmag.com/smart-news/rats-learned-play-hide-and-seek-help-study-brain-180973128/"
+  }
+]

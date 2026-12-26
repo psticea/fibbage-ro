@@ -1,0 +1,76 @@
+[
+  {
+    "prompt": "Pe fundul mării, o caracatiță a fost filmată cărându-și casa în două bucăți: cele două jumătăți ale unei ___.",
+    "answer": "nuci de cocos",
+    "aliases": [
+      "nucă de cocos", "o nucă de cocos", "unei nuci de cocos", "cocos", "coji de cocos",
+      "coji de nucă de cocos", "coajă de nucă de cocos", "coajă de cocos", "o coajă de cocos", "nuci de cocos sparte"
+    ],
+    "decoys": ["mingi de cauciuc", "sticle de plastic", "oale de lut"],
+    "story": "La un moment dat, caracatița s-a oprit din mers, a tras cele două jumătăți una spre alta și s-a băgat înăuntru!",
+    "source": "https://www.nationalgeographic.com/animals/article/150605-octopus-tools-animals-ocean-science"
+  },
+  {
+    "prompt": "Un lac sărat din Transilvania poartă numele unui animal de pădure fiindcă, văzut de sus, seamănă cu ___.",
+    "answer": "o blană de urs întinsă",
+    "aliases": [
+      "urs", "un urs", "ursul", "un urs întins", "o blană de urs", "blană de urs", "blana unui urs", "blana ursului", "pielea unui urs",
+      "blană de urs întinsă", "o piele de urs", "piele de urs", "o blană de urs desfăcută", "un covor din blană de urs"
+    ],
+    "decoys": ["un corn de cerb", "o coadă de vulpe stufoasă", "o urmă de lup"],
+    "story": "Lacul Ursu din Sovata are și o pătură pe măsură: un strat subțire de apă dulce care ține la cald apa sărată de dedesubt.",
+    "source": "https://wellandia.eu/balneo/lacul-ursu-din-sovata/"
+  },
+  {
+    "prompt": "Cercetătorii din Tel Aviv au comparat sunetele înregistrate lângă fire de roșii neudate cu zgomotul unor ___.",
+    "answer": "floricele care pocnesc",
+    "aliases": [
+      "popcorn", "floricele", "floricele de porumb", "popcorn care pocnește", "popcorn la microunde",
+      "porumb care pocnește", "porumb pentru floricele", "floricele de porumb care pocnesc", "pocnituri", "clicuri"
+    ],
+    "decoys": ["ceainice care fluieră", "uși care scârțâie", "pisici care torc"],
+    "story": "Un fir de roșii însetat poate să pocnească de zeci de ori pe oră, dar sunetele sunt prea înalte ca să le auzim.",
+    "source": "https://english.tau.ac.il/plants_emit_sounds"
+  },
+  {
+    "prompt": "Corcodeii, niște păsări de apă din Delta Dunării, înghit ___ și se crede că asta îi ajută să digere insectele.",
+    "answer": "propriile pene",
+    "aliases": [
+      "pene", "penele", "penele lor", "penele proprii", "propriile lor pene", "pene proprii", "pene de corcodel",
+      "pene de pasăre", "pene din penajul lor", "puful lor", "propriul puf", "puf", "penele de pe corp"
+    ],
+    "decoys": ["rădăcini de stuf", "bucățele de scoarță", "puf de salcie"],
+    "story": "Nici chiar cu pene la desert nu se digeră toate bucățelele tari de insecte, așa că păsările le dau afară pe cioc, ca bufnițele.",
+    "source": "https://www.sor.ro/pasarile-lunii-februarie-corcodeii/"
+  },
+  {
+    "prompt": "În deșertul din Valea Morții, cercetătorii au văzut cum o adiere de vânt muta pietrele prin noroi cu ajutorul unor ___.",
+    "answer": "plăci de gheață",
+    "aliases": [
+      "gheață", "gheață subțire", "plăcile de gheață", "plăci subțiri de gheață", "bucăți de gheață",
+      "o placă de gheață", "foi de gheață", "sloiuri", "sloiuri de gheață", "gheața împinsă de vânt", "gheață și vânt", "vânt și gheață"
+    ],
+    "decoys": ["pâlcuri de iarbă uscată", "valuri de nisip", "cruste de sare"],
+    "story": "În nopțile reci, apa adunată în deșert îngheață, iar ziua vântul împinge bucățile de gheață ca pe niște mici buldozere.",
+    "source": "https://www.nps.gov/deva/planyourvisit/the-racetrack.htm"
+  },
+  {
+    "prompt": "Cercetătorii au botezat o vietate de vreo doi metri din vremea dinozaurilor, descoperită lângă Sebeș, după un personaj din basme: ___.",
+    "answer": "balaurul",
+    "aliases": ["balaur", "un balaur", "balaur bondoc", "balaurul bondoc", "balaurul din povești", "balaurul din basme"],
+    "decoys": ["căpcăunul", "zmeul", "spiridușul"],
+    "story": "Balaurul bondoc de lângă Râpa Roșie n-avea șapte capete, dar avea câte două gheare mari la fiecare picior!",
+    "source": "https://alba24.ro/ce-ascunde-rapa-rosie-rezervatia-naturala-de-langa-sebes-descoperiri-interesante-ale-cercetatorilor-si-legendele-locului-465209.html"
+  },
+  {
+    "prompt": "Când vine iarna în Arctica, la reni se schimbă din auriu în albastru ___.",
+    "answer": "strălucirea ochilor",
+    "aliases": [
+      "ochi", "ochii", "ochii lor", "ochilor", "culoarea ochilor", "culoarea ochilor lor", "luciul ochilor",
+      "sclipirea ochilor", "reflexia ochilor", "reflexul din ochi", "reflexele ochilor", "oglinda din ochi", "fundul ochiului"
+    ],
+    "decoys": ["reflexele blănii", "pielea de sub coarne", "luciul copitelor"],
+    "story": "În fundul ochiului, renul are o „oglindă” care își schimbă culoarea și îl ajută să vadă chiar și în amurgul lung al iernii.",
+    "source": "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision"
+  }
+]
