@@ -48,7 +48,7 @@ components:
 
 ## Overview
 
-The village fête is a paper poster. A swallow carries a secret answer over the roofs. Each anonymous answer or vote lights a cottage window on the wall. A sunrise over the village marks the truth. Only at the finish do two swallows bring the winners a rosette.
+The village fête is a paper poster. A swallow carries a secret answer over the roofs. Each anonymous answer or vote lights a cottage window on the wall. A sunrise over the village marks the truth. Only at the finish do two swallows bring the winners a golden cup.
 
 ## Colors
 
@@ -67,6 +67,8 @@ The phone has one column. The projection has room for the QR code next to the ro
 Hard ink shadows lift paper and buttons off the sky. Flat slips on the wall are not buttons. Phase changes settle in 220 ms. Up to three picked bluffs land together, the voters appear, then the lower flaps unfold. Play once per group, never on a poll. Reduced motion removes movement, not the guessing pause.
 
 Save the most-voted player invention for the swallow. Break ties by taking the last tied slip in shuffled ballot order. Ask “Cine a inventat asta?” and let the host open the slip to name all its authors. The sunrise follows automatically. Game-written decoys never get the guessing pause. Phones cue everyone to look up and keep a readable recap through scores, adding results only after the wall has shown them.
+
+For the finale, bring the players' dressed-up portraits onto an embroidered paper podium, third place through first. Share a step for a tie and skip unoccupied ranks. The swallow asks “Cine ia cupa?” until first place lands with the cup and a single burst of paper confetti. Move the podium aside for the full standings and replay controls. Keep each beat hidden from sight and screen readers until its turn. Phones, returning hosts and reduced-motion projections go straight to the settled result.
 
 ## Components
 

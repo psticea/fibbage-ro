@@ -483,34 +483,74 @@ function points() {
   return el('p', 'points', '+2 puncte dacă ghicești adevărul. +1 punct pentru fiecare jucător păcălit.');
 }
 
+function finale(places, list, host) {
+  const winners = places.get(1);
+  const title = winners.length === 1 ? `${winners[0].name} a câștigat!`
+    : places.size === 1 ? 'Ați câștigat cu toții!' : 'Egalitate pe primul loc!';
+  const heading = el('h1', '', el('span', 'award', art('champion'), title));
+  if (!host) {
+    if (winners.length > 1) heading.append(el('span', 'winners', winners.map(p => p.name).join(', ')));
+    return el('div', 'results', heading, list, el('p', '', 'Gazda poate porni un nou joc de pe laptop.'), recap());
+  }
+
+  const podium = el('div', 'podium');
+  const stage = el('div', 'ceremony', heading, podium);
+  heading.prepend(el('span', 'suspense', art('swallow'), 'Cine ia cupa?'));
+  heading.setAttribute('aria-live', 'polite');
+  if (winners.length === 1 && winners[0].name.length > 12) heading.className = 'long-name';
+
+  // Count down only occupied places: a tie for first skips second, not third.
+  const ranks = [...places.keys()].filter(rank => rank <= 3).reverse();
+  for (const [beat, rank] of ranks.entries()) {
+    const group = places.get(rank);
+    const faces = el('div', 'faces', ...group.map(player => avatarImage(player.avatar)));
+    faces.style.setProperty('--across', group.length > 6 ? Math.ceil(group.length / 2) : group.length);
+    const names = group.map(player => player.name).join(', ');
+    const label = group.length > 1 && names.length > 22
+      ? el('span', '', `${group.length} jucători`, el('span', 'sr', `: ${names}`))
+      : el('span', '', names);
+    const step = el('div', `place place-${rank}`, faces,
+      el('div', 'plinth', el('b', '', el('span', 'sr', 'Locul '), String(rank)), label));
+    step.style.setProperty('--beat', rank === 1 ? 'var(--final-beat)' : `${.15 + beat * .8}s`);
+    podium.append(step);
+  }
+
+  const replay = button('Încă un joc', () => send('replay'), 'primary');
+  const sheet = el('div', 'final-scores', el('h2', '', 'Clasament'), list,
+    el('div', 'encore', replay, roomButton('leave')));
+  const result = el('div', 'results', stage, sheet);
+  // Reconnecting to the final table or changing motion preferences must not start a second show.
+  if (previous && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    result.classList.add('presenting');
+    result.style.setProperty('--final-beat', `${.65 + (ranks.length - 1) * .8}s`);
+    const settle = () => result.classList.remove('presenting');
+    sheet.addEventListener('animationend', settle);
+    sheet.addEventListener('animationcancel', settle);
+  }
+  return result;
+}
+
 function scores(game, host) {
   const final = game.phase === 'finished';
   const players = [...game.players].sort((a, b) => b.score - a.score);
-  const winners = players.filter(p => p.score === players[0].score);
-  const title = final ? (winners.length > 1 ? 'Egalitate pe primul loc!' : `${winners[0].name} a câștigat!`) : 'Clasament';
-  const result = el('div', 'results', el('h1', '', title));
-  if (final) result.prepend(art('champion'));
-  if (final && winners.length > 1) result.append(el('p', 'winners', winners.map(p => p.name).join(', ')));
+  const places = new Map();
   const list = el('ol', 'standings paper');
   let place;
-  players.forEach(({ id, name, score, avatar }, index) => {
+  players.forEach((player, index) => {
+    const { id, name, score, avatar } = player;
     if (!index || players[index - 1].score !== score) place = index + 1;
+    if (final) {
+      if (!places.has(place)) places.set(place, []);
+      places.get(place).push(player);
+    }
     const row = el('li', place === 1 ? 'first' : '', el('b', '', `${place}.`), avatarImage(avatar),
       el('span', '', name + (game.me === id ? ' (tu)' : '')), el('strong', '', `${score} p.`));
     if (game.me === id) row.classList.add('me');
     list.append(row);
   });
-  result.append(list);
-  if (!final) result.append(points());
-  if (host) {
-    const label = final ? 'Încă un joc' : 'Următoarea întrebare';
-    result.append(button(label, () => send(final ? 'replay' : 'next'), 'primary'));
-  } else if (final) {
-    result.append(el('p', '', 'Gazda poate porni un nou joc de pe laptop.'));
-  }
-  if (final && host) result.append(roomButton('leave'));
-  if (!host) result.append(recap());
-  return result;
+  if (final) return finale(places, list, host);
+  return el('div', 'results', el('h1', '', 'Clasament'), list, points(),
+    host ? button('Următoarea întrebare', () => send('next'), 'primary') : recap());
 }
 
 function setPicker(game) {
