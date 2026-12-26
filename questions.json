@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "În Alba Iulia, câțiva vecini au ieșit pe balcoane să vadă cum muncitorii mutau pe șine ___.",
+    "answer": "chiar blocul lor",
+    "aliases": ["blocul lor", "propriul bloc", "blocul în care locuiau", "blocul", "un bloc", "blocul A2"],
+    "decoys": ["biserica din cartier", "vechea gară", "fântâna din piață"],
+    "story": "Ca să facă loc unui bulevard, inginerii au tăiat blocul A2 în două și au mutat ambele jumătăți cu oameni cu tot!",
+    "source": "https://ziarulunirea.ro/foto-39-de-ani-de-la-mutarea-blocului-a2-din-alba-iulia-cu-80-de-apartamente-in-greutate-de-7-600-de-tone-cum-a-fost-posibil-995259/"
+  },
+  {
+    "prompt": "Sir Nils Olav, general în garda regelui Norvegiei, locuiește la grădina zoologică din Edinburgh. E ___.",
+    "answer": "un pinguin",
+    "aliases": ["pinguin", "pinguin regal", "un pinguin regal"],
+    "decoys": ["un ren", "un urs polar", "un câine ciobănesc"],
+    "story": "Unui ofițer norvegian i s-a părut că pinguinii de la Zoo Edinburgh merg ca soldații la paradă, așa că garda a ales unul drept mascotă.",
+    "source": "https://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands"
+  },
+  {
+    "prompt": "La Cluj, un aparat din stația Memorandumului Sud îți dădea un bilet de autobuz gratis dacă făceai 20 de ___ în două minute.",
+    "answer": "genuflexiuni",
+    "aliases": ["genuflexiuni corecte", "20 de genuflexiuni"],
+    "decoys": ["sărituri pe loc", "rotiri de brațe", "ridicări pe vârfuri"],
+    "story": "În loc de bani, aparatul număra genuflexiuni, iar biletul câștigat era valabil șapte zile.",
+    "source": "https://www.sportsfestival.com/news/biletul-de-sanatate-pune-din-nou-clujul-in-miscare/"
+  },
+  {
+    "prompt": "Doi astronauți le-au cântat celor de pe Pământ „Jingle Bells” din spațiu, cu clopoței și ___.",
+    "answer": "o muzicuță",
+    "aliases": ["muzicuță", "o muzicuță de gură", "muzicuță de gură"],
+    "decoys": ["un fluier", "o chitară mică", "o tamburină"],
+    "story": "Muzicuța cu doar opt note și clopoțeii de pe nava Gemini 6 au fost primele instrumente la care a cântat cineva în spațiu.",
+    "source": "https://www.nasa.gov/history/space-station-20th-music-on-iss/"
+  },
+  {
+    "prompt": "La Sebeș, în fața porților de est și de vest ale cetății, meșterii au ridicat ziduri de apărare în formă de ___.",
+    "answer": "potcoavă",
+    "aliases": ["potcoave", "potcoavă de cal", "U", "litera U"],
+    "decoys": ["vârf de săgeată", "stea", "dinți de fierăstrău"],
+    "story": "Pe lângă cele două ziduri curbate, cetatea mai avea o surpriză pentru atacatori: lacuri și șanțuri pline cu apă.",
+    "source": "https://www.primariasebes.ro/orasul-sebes/monumente-istorice/"
+  },
+  {
+    "prompt": "La 26 de ferme din Kenya, cercetătorii au testat un gard care ține elefanții la distanță. Între stâlpi au agățat ___.",
+    "answer": "stupi de albine",
+    "aliases": ["stupi", "stupi cu albine", "albine", "stup", "un stup de albine"],
+    "decoys": ["clopote de aramă", "oglinzi rotunde", "săculeți cu piper"],
+    "story": "Până și un elefant o ia la fugă când aude albine furioase, fiindcă îl pot înțepa în locuri sensibile, cum ar fi trompa.",
+    "source": "https://www.biology.ox.ac.uk/node/4170326"
+  },
+  {
+    "prompt": "La Horezu, Nicoleta Pietraru pictează vase de lut cu două lucruri puse cap la cap: vârful unei pene de gâscă și ___.",
+    "answer": "un corn de vită",
+    "aliases": ["corn de vită", "cornul de vită", "corn de vacă", "un corn de vacă", "corn de bou", "un corn de bou", "corn de taur", "un corn de taur", "un corn", "corn"],
+    "decoys": ["o coajă de nucă", "un tub de trestie", "un os de pasăre"],
+    "story": "Cu pana prinsă în capătul cornului, Nicoleta așterne culorile pe lut așa cum făceau părinții și bunicii ei.",
+    "source": "https://patrimoniu.ro/ro/profiles/traditie-si-actualitate-in-ceramica-de-horezu"
+  },
+  {
+    "prompt": "În Québec, trei depozite pot adăposti o rezervă de ___ cât să umple 53 de bazine olimpice.",
+    "answer": "sirop de arțar",
+    "aliases": ["sirop din arțar", "sirop de arțar canadian", "sirop de arțar pur"],
+    "decoys": ["suc de mere", "miere de albine", "ulei de rapiță"],
+    "story": "În anii buni, producătorii pun surplusul de sirop în butoaie, ca să aibă ce vinde și când vremea le strică recolta.",
+    "source": "https://ppaq.ca/en/sale-purchase-maple-syrup/worlds-only-reserve-maple-syrup/"
+  },
+  {
+    "prompt": "Pentru o singură expoziție de la Muzeul Județean Buzău, Doina Mușat a făcut de mână 497 de perechi de ___.",
+    "answer": "opinci",
+    "aliases": ["opinci de piele", "opinci din piele", "opinci tradiționale"],
+    "decoys": ["mănuși", "cercei", "șosete de lână"],
+    "story": "Călătorul Dumitru Dan povestea că el și prietenii lui au rupt atâtea perechi de opinci încercând să facă înconjurul lumii pe jos.",
+    "source": "https://cjbuzau.ro/muzeul-judetean-buzau-colectii-inedite-colectia-dumitru-dan/"
+  },
+  {
+    "prompt": "Pe capacul cupei pe care o ridică în aer campionul de tenis de la Wimbledon se vede un fruct de metal: ___.",
+    "answer": "un ananas",
+    "aliases": ["ananas", "ananasul"],
+    "decoys": ["o căpșună", "un măr", "o lămâie"],
+    "story": "În Anglia de altădată, un ananas pe masă arăta că gazda era bogată: puțini își permiteau să-l aducă de departe.",
+    "source": "https://www.wimbledon.com/en_GB/news/wimbledon_2026_food_and_drink_feature"
+  }
+]
