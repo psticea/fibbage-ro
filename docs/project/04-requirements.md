@@ -62,6 +62,8 @@ Added 2026-12-26 · First playable iteration
 
 - **R5.14**: Carry the cut-paper village and swallow into play. Show anonymous progress on the wall as answers arrive, without covering text or controls.
 - **R5.15**: Use short transitions between phases and one clear, playful reveal. Never replay animations on a routine refresh or interrupt typing, scrolling or voting.
+- **R5.16**: Pair a playful visual countdown with steady, readable minutes and seconds. Show extra time immediately and flag the last ten seconds without flashing or relying on colour alone.
+- **R5.17**: Use game-like lettering for headings and clear text for instructions and answers. Both must work offline and display ĂÂÎȘȚ and ăâîșț correctly.
 
 ## Non-functional
 

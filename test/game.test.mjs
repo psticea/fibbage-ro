@@ -37,7 +37,7 @@ test('the laptop is not a player; the lobby accepts up to 12 distinct phone play
   const game = room(0);
   assert.deepEqual(screen(game), {
     phase: 'lobby', round: 0, total: 5, players: [], me: null, moderator: false,
-    moderation: false, prompt: '', deadline: null, submitted: false,
+    moderation: false, prompt: '', deadline: null, duration: null, submitted: false,
     count: 0, options: [], card: null,
   });
   assert.throws(() => join(game, 'host', 'Ana'));
@@ -151,6 +151,7 @@ test('extensions and exact deadlines pass missing responses, not future turns; p
   const game = room(2);
   host(game, 'start');
   host(game, 'extend', 89_999);
+  assert.equal(view(game, 'p1').duration, 120_000);
   submit(game, 0, 'gheata0', 90_001);
   tick(game, 119_999);
   assert.equal(screen(game).deadline, 120_000);
@@ -160,7 +161,9 @@ test('extensions and exact deadlines pass missing responses, not future turns; p
   assert.equal(ballot.filter(o => o.disabled).length, 1);
   assert.ok(!ballot.some(o => o.text === 'Gheață 0'));
   assert.equal(screen(game).deadline, 180_000);
+  assert.equal(screen(game).duration, 60_000);
   host(game, 'extend', 120_001);
+  assert.equal(screen(game).duration, 90_000);
   vote(game, 1, 'Ploaie 0', 120_002);
   tick(game, 209_999);
   assert.equal(screen(game).phase, 'vote');
@@ -277,16 +280,18 @@ test('five rounds finish with tied winners, then replay uses only the other five
     vote(game, 1, deck[i].answer);
     assert.equal(screen(game).card.kind, 'truth');
     host(game, 'next');
-    assert.equal(screen(game).phase, 'scores');
-    host(game, 'next');
     if (i % 5 === 4) {
       assert.equal(screen(game).phase, 'finished');
+      assert.equal(view(game, 'p0').phase, 'finished');
       assert.equal(screen(game).round, 5);
       assert.deepEqual(scores(game), [10, 10]);
       assert.throws(() => host(game, 'next'));
       host(game, 'replay');
       assert.deepEqual(scores(game), [0, 0]);
       assert.equal(view(game, 'p0').me, 'p0');
+    } else {
+      assert.equal(screen(game).phase, 'scores');
+      host(game, 'next');
     }
   }
   assert.equal(screen(game).prompt, deck[0].prompt);
@@ -360,7 +365,7 @@ test('200 seeded games and replays: valid choices, shuffled truth, bounded revea
         assert.equal(screen(game).card.text, q.answer);
         host(game, 'next', ++now);
         assert.deepEqual(scores(game), expected);
-        host(game, 'next', ++now);
+        if (round < 5) host(game, 'next', ++now);
       }
       assert.equal(screen(game).phase, 'finished');
       totals.forEach((_, i) => { totals[i] += expected[i]; });

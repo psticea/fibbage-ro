@@ -35,6 +35,7 @@ try {
     screen(1280, 800), screen(393, 852, true), screen(360, 780, true), screen(430, 932, true),
   ]);
   const phones = [first, second, third];
+  await third.emulateMedia({ reducedMotion: 'reduce' });
   const names = ['Ana', 'Toma', 'Ștefan'];
   await wall.goto(origin);
   await wall.locator('.create').click();
@@ -79,14 +80,20 @@ try {
       await options.filter({ hasText: i === 1 ? answers[0] : q.answer }).click();
     }));
     await wall.locator('.result').getByText(answers[0], { exact: false }).first().waitFor();
+    await third.locator('.result').getByText(answers[0], { exact: false }).first().waitFor();
+    assert.ok(await wall.locator('.result').evaluate(panel =>
+      panel.getAnimations({ subtree: true }).every(animation => animation.playState !== 'running')));
     await wall.locator('.result .primary').click();
     await wall.getByText(q.story, { exact: false }).first().waitFor();
     await third.getByText(q.story, { exact: false }).first().waitFor();
     await wall.locator('.result .primary').click();
     await wall.locator('.standings').first().waitFor();
     await fits(wall);
+    if (round === 5) {
+      await wall.locator('#screen.finished').waitFor();
+      await third.locator('#screen.finished').waitFor();
+    }
     await wall.locator('.results .primary').click();
-    if (round === 5) await wall.locator('.results .primary').click();
     if (round === 1) {
       await wall.setViewportSize({ width: 1920, height: 1080 });
       await second.setViewportSize({ width: 780, height: 360 });

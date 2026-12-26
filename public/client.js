@@ -80,6 +80,18 @@ async function request(type, value, signal) {
   return data.needsDisplay;
 }
 
+async function acknowledgeProjection(controller) {
+  // A phone with reduced motion must not reveal the author before the paper unfolds.
+  await new Promise(requestAnimationFrame);
+  const panel = document.querySelector('#screen .result, #screen .results');
+  const animations = panel?.getAnimations?.({ subtree: true }) ?? [];
+  await Promise.allSettled(animations
+    .filter(animation => Number.isFinite(animation.effect?.getComputedTiming().endTime))
+    .map(animation => animation.finished));
+  await new Promise(requestAnimationFrame);
+  if (controller === polling) send('shown');
+}
+
 async function send(type, value) {
   if (state.busy) return;
   clearTimeout(timer);
@@ -123,14 +135,8 @@ async function send(type, value) {
     if (controller === polling) {
       state.busy = false;
       if (!sync || previous !== lastView || error !== state.error || !state.game) draw();
-      if (session) {
-        timer = setTimeout(() => send('sync'), 750);
-        if (acknowledge) {
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            if (controller === polling) send('shown');
-          }));
-        }
-      }
+      if (acknowledge) acknowledgeProjection(controller);
+      else if (session) timer = setTimeout(() => send('sync'), 750);
     }
   }
 }

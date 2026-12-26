@@ -70,6 +70,7 @@ function question(game) {
 
 function enter(game, phase, now) {
   game.phase = phase;
+  game.startedAt = now;
   game.deadline = durations[phase] ? now + durations[phase] : null;
   game.responses.clear();
 }
@@ -127,11 +128,7 @@ function reveal(game) {
 }
 
 function next(game, now) {
-  if (game.phase === 'scores') {
-    if (game.round === TOTAL) enter(game, 'finished');
-    else startRound(game, now);
-    return;
-  }
+  if (game.phase === 'scores') return startRound(game, now);
   if (game.phase !== 'reveal') throw new Error('Nu poți continua încă.');
   if (++game.cardIndex < game.options.length) return;
   for (const card of game.options) {
@@ -141,7 +138,7 @@ function next(game, now) {
     }
   }
   game.options = [];
-  enter(game, 'scores');
+  enter(game, game.round === TOTAL ? 'finished' : 'scores');
 }
 
 export function tick(game, now) {
@@ -224,6 +221,7 @@ export function view(game, actor) {
     players: game.players.map(({ id, name, score }) => ({ id, name, score })),
     me, moderator, moderation: game.moderation,
     prompt: game.round ? question(game).prompt : '', deadline: game.deadline,
+    duration: game.deadline === null ? null : game.deadline - game.startedAt,
     submitted: game.responses.has(me), count: game.responses.size,
     options: showOptions ? game.options.map(({ id, text, authors }) => ({
       id, text, disabled: voting && authors.includes(me),

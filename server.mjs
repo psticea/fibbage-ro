@@ -12,6 +12,7 @@ const mime = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
 };
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const idleLimit = 4 * 60 * 60 * 1000;
