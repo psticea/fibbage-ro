@@ -11,27 +11,37 @@
     "source": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Velcro.html"
   },
   {
-    "prompt": "Românul Justin Capră, care a construit și un rucsac zburător, a pus pe mașina lui cu două roți un motor de ___.",
-    "answer": "avion",
+    "prompt": "Cântărea 250 de kilograme, avea motor de avion, dar nu zbura. „Virgilius”, invenția românului Justin Capră, era ___.",
+    "answer": "o mașină cu două roți",
     "aliases": [
-      "un avion", "avioane", "motor de avion", "un motor de avion", "avion de 105 cai putere", "avion de 105 CP",
-      "aeroplan", "motor de aeroplan"
+      "mașină cu două roți", "o mașină cu 2 roți", "mașină cu 2 roți", "o mașină pe două roți",
+      "mașină pe două roți", "o mașină pe 2 roți", "mașină pe 2 roți", "un automobil cu două roți",
+      "automobil cu două roți", "automobil cu 2 roți", "un automobil cu 2 roți", "un automobil pe două roți",
+      "automobil pe două roți", "un automobil pe 2 roți", "automobil pe 2 roți", "un autoturism cu două roți",
+      "un autoturism pe două roți", "mașină", "o mașină", "automobil", "un automobil", "autoturism",
+      "un autoturism", "mașina Virgilius", "automobilul Virgilius"
     ],
-    "decoys": ["barcă de curse", "snowmobil", "elicopter"],
-    "story": "Mașina cu motor de avion avea 105 cai-putere la numai 250 de kilograme și purta chiar primul prenume al inventatorului, Virgilius!",
+    "decoys": ["o sanie cu elice", "o barcă de curse", "un kart cu două locuri"],
+    "story": "Pe inventator îl chema Virgilius Justin Capră, așa că unul dintre cei doi Virgilius avea două picioare, iar celălalt avea 105 cai-putere!",
     "source": "https://agerpres.ro/documentare/2020/01/17/o-personalitate-pe-zi-inventatorul-justin-capra--434495"
   },
   {
-    "prompt": "La Toronto, un halat furat de la hotel și un omuleț din gazon artificial au fost expuse, cu poveștile celor care le-au primit, ca exemple de ___.",
-    "answer": "cadouri nereușite",
+    "prompt": "La Toronto, un halat furat de la hotel și un omuleț din iarbă artificială au stat la loc de cinste în Muzeul ___.",
+    "answer": "Cadourilor Nereușite",
     "aliases": [
+      "cadourilor neinspirate", "cadourilor proaste", "cadourilor nedorite", "cadourilor nepotrivite",
+      "cadourilor urâte", "cadourilor ratate", "cadourilor oribile", "cadourilor groaznice",
+      "cadourilor nasoale", "cadourilor care nu au plăcut", "celor mai proaste cadouri",
+      "celor mai nereușite cadouri", "celor mai urâte cadouri", "darurilor nereușite", "darurilor neinspirate",
+      "darurilor nedorite", "darurilor proaste", "cadouri nereușite", "Muzeul Cadourilor Nereușite",
+      "Muzeul Cadourilor Neinspirate", "Muzeul Cadourilor Proaste", "Museum of Bad Gifts",
       "cadouri proaste", "cadouri neinspirate", "cadouri nedorite", "cadouri urâte", "cadouri nepotrivite",
       "cadouri ratate", "cadouri oribile", "cadouri groaznice", "cele mai proaste cadouri",
       "cele mai nereușite cadouri", "cele mai urâte cadouri", "cadouri care nu au plăcut",
       "daruri nereușite", "daruri neinspirate", "daruri nedorite", "cadouri nasoale"
     ],
-    "decoys": ["colete livrate greșit", "suveniruri de nuntă", "premii de tombolă"],
-    "story": "La Muzeul Cadourilor Nereușite, omulețul imita turta dulce, iar în ramă se putea admira până și o bucățică de ambalaj de mâncare pentru pisici!",
+    "decoys": ["Bagajelor Pierdute", "Farselor de Birou", "Premiilor de Tombolă"],
+    "story": "Timp de o săptămână, cadourile nedorite au fost expuse ca opere de artă, până și o bucățică de ambalaj de mâncare pentru pisici pusă în ramă!",
     "source": "https://www.smithsonianmag.com/smart-news/the-museum-of-bad-gifts-is-a-celebration-of-outlandish-objects-from-ceramic-clowns-to-cat-nail-clippings-180985759/"
   },
   {
@@ -59,16 +69,17 @@
     "source": "https://www.smithsonianmag.com/innovation/accidental-invention-slinky-180973016/"
   },
   {
-    "prompt": "La Clinceni, lângă București, vreo 200 de oameni au întins pe aerodrom ___ la care s-au folosit cam 70 de kilometri de ață.",
+    "prompt": "La meci îl poți ridica și cu o mână, dar la Clinceni, lângă București, vreo 200 de oameni au întins pe jos ___ de cinci tone.",
     "answer": "un steag",
     "aliases": [
       "steag", "steagul", "drapel", "un drapel", "drapelul", "un tricolor", "tricolor", "tricolorul",
       "steagul României", "drapelul României", "steagul românesc", "un steag românesc", "un steag uriaș",
-      "un drapel uriaș", "tricolorul României", "un steag tricolor", "steagul tricolor"
+      "un drapel uriaș", "tricolorul României", "un steag tricolor", "steagul tricolor",
+      "un steag al României", "un drapel românesc", "drapelul românesc", "un steag gigant", "un drapel tricolor"
     ],
-    "decoys": ["o parașută", "un covor roșu", "un cort de circ"],
-    "story": "Tricolorul avea 349 de metri lungime și cântărea cinci tone, așa că de data asta a stat întins pe pământ în loc să fluture în vânt!",
-    "source": "https://g1.globo.com/mundo/noticia/2013/05/romenos-batem-recorde-com-bandeira-de-quase-80-mil-metros-quadrados.html"
+    "decoys": ["un fular", "un tricou", "un afiș"],
+    "story": "A durat câteva ore să întindă tricolorul pe aerodrom, iar când a suflat vântul, până și cele cinci tone de pânză au vrut să decoleze!",
+    "source": "https://www.cbsnews.com/pictures/worlds-largest-flag-unfurled-in-romania/"
   },
   {
     "prompt": "În război, o fabrică engleză le pregătea aviatorilor o hartă rulată strâns și o busolă minusculă, ambele ascunse în ___.",

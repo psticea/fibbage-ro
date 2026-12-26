@@ -11,14 +11,15 @@
     "source": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/"
   },
   {
-    "prompt": "Se țin de mâner și se încing când le folosești: în muzeul lui Ion Chirescu din București, Guinness a numărat 30.071 de ___.",
+    "prompt": "Un bucureștean a strâns atâtea ___ încât, dacă ar folosi câte unul pe zi când își pregătește cămașa, i-ar ajunge peste 82 de ani.",
     "answer": "fiare de călcat",
     "aliases": [
       "fier de călcat", "un fier de călcat", "fiare pentru călcat", "fiare de călcat haine",
-      "fiare de călcat rufe", "fiare de călcat vechi", "mașini de călcat"
+      "fiare de călcat rufe", "fiare de călcat vechi", "mașini de călcat", "fiare de călcat cămăși",
+      "fiare de călcat hainele", "fiare de călcat rufele", "fiare de călcat cămășile", "fiere de călcat"
     ],
-    "decoys": ["tigăi de clătite", "ondulatoare de păr", "ibrice de cafea"],
-    "story": "Dacă ai netezi câte o cămașă pe zi și ai schimba de fiecare dată fierul, ți-ar lua peste 82 de ani să le încerci pe toate!",
+    "decoys": ["umerașe de lemn", "seturi de butoni", "aparate de scos scame"],
+    "story": "La muzeul lui Ion Chirescu ar lua-o la fugă și ultima cută de pe cămașă: Guinness i-a numărat 30.071 de fiare de călcat!",
     "source": "https://www.guinnessworldrecords.com/world-records/115603-largest-collection-of-irons"
   },
   {

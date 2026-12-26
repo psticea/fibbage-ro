@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "La Alba Iulia, cam 2.000 de ___ s-au luat la întrecere pe râul Ampoi, iar înainte de start se vindeau cu 10 lei bucata.",
+    "prompt": "La Alba Iulia, cam 2.000 de ___ s-au luat la întrecere pe râul Ampoi fără să știe să înoate.",
     "answer": "rățuște de plastic",
     "aliases": [
       "rățuște", "rațe", "rățuște din plastic", "rațe de plastic", "rațe din plastic",
@@ -9,7 +9,7 @@
       "rățuște de cauciuc", "rațe de cauciuc", "rățuște din cauciuc", "rațe din cauciuc"
     ],
     "decoys": ["bărcuțe de lemn", "mingi de ping-pong", "broscuțe de plută"],
-    "story": "Niciuna n-a dat din picioare, dar cele 900 de rățuște vândute au ajutat la strângerea de bani pentru spitalul din oraș!",
+    "story": "Dintre rățuștele de la start, 900 fuseseră vândute ca să se strângă bani pentru spitalul din oraș!",
     "source": "https://alba24.ro/video-cursa-de-ratuste-la-alba-iulia-in-scopuri-caritabile-banii-merg-la-dotarea-unei-sectii-a-spitalului-judetean-alba-1140333.html"
   },
   {
@@ -27,15 +27,15 @@
     "source": "https://www.towerbridge.org.uk/stories/bus-jump"
   },
   {
-    "prompt": "O jucărie americană își trage numele de la leguma în care copiii înfigeau ochi, nas și urechi de plastic: ___.",
-    "answer": "un cartof",
+    "prompt": "Copiii îl uitau prin casă pe Domnul Cartof, iar părinții se plângeau că, după o vreme, jucăriei îi ___.",
+    "answer": "putrezea capul",
     "aliases": [
-      "cartof", "cartoful", "cartofi", "un cartof adevărat", "cartof adevărat", "un cartof crud", "cartof crud",
-      "o barabulă", "barabulă", "un crumpen", "crumpen", "un cartofior", "cartofior",
-      "o picioică", "picioică", "o piciocă", "piciocă", "domnul cartof", "Mr. Potato Head", "Mr Potato Head"
+      "îi putrezea capul", "putrezea", "putrezea cartoful", "putrezea corpul", "putrezea fața",
+      "putrezea leguma", "putrezea căpățâna", "se strica", "se strica leguma", "se strica cartoful",
+      "se strica capul", "i se strica capul", "capul putrezea", "cartoful putrezea"
     ],
-    "decoys": ["o ceapă", "un morcov", "o sfeclă"],
-    "story": "După ce părinții s-au plâns că legumele uitate prin casă putrezesc, până și capul Domnului Cartof a ajuns să fie din plastic!",
+    "decoys": ["cădeau urechile", "curgea vopsea din nas", "rugineau dinții"],
+    "story": "Copiii înfigeau ochii și urechile de plastic într-un cartof adevărat, așa că părinții aveau prin casă o jucărie cu termen de valabilitate!",
     "source": "https://www.museumofplay.org/blog/why-stop-at-potatoes/"
   },
   {
