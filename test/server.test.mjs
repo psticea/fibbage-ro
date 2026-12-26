@@ -63,10 +63,19 @@ test('one projected room and twelve private phones stay in sync', async t => {
   await send(stale, 'start', null, 409);
   assert.equal(host.game.players.length, 12);
   assert.equal(host.game.total, 7);
-  const { answer, story } = loadQuestionSets().find(s => s.id === '06').questions.find(q => q.prompt === host.game.prompt);
+  const { answer, aliases, story } = loadQuestionSets().find(s => s.id === '06').questions.find(q => q.prompt === host.game.prompt);
   await send(otherHost, 'sync');
   assert.deepEqual(otherHost.game.sets.filter(s => s.plays), [{ id: '06', total: 7, test: false, plays: 1 }]);
   await all(phone => send(phone, 'sync'));
+  const seats = [host, phones[0], phones[1]];
+  const before = seats.map(seat => seat.game);
+  for (const value of [answer, `„${aliases[0].toUpperCase()}!”`]) {
+    assert.deepEqual(await send(phones[0], 'bluff', value, 400), {
+      error: 'Ai ghicit! Acum inventează alt răspuns.',
+    });
+    await Promise.all(seats.map(seat => send(seat, 'sync')));
+    assert.deepEqual(seats.map(seat => seat.game), before);
+  }
   await send(phones[0], 'bluff', 'Pisica din pod');
   await send(host, 'sync');
   assert.ok(!JSON.stringify(host.game).includes('Pisica din pod'));

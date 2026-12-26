@@ -48,17 +48,11 @@ function field(id, label, maxLength) {
   return el('label', 'field', el('span', '', label), input);
 }
 
-function formFor(type, label, ...fields) {
+function formFor(label, submit, ...fields) {
   const form = el('form', 'entry', ...fields, button(label, null, 'primary'));
   form.onsubmit = event => {
     event.preventDefault();
-    if (busy) return;
-    const data = new FormData(form);
-    if (type === 'join') {
-      send('join', { code: data.get('code').toUpperCase(), name: data.get('name').trim() });
-    } else {
-      send('bluff', data.get('bluff').trim());
-    }
+    if (!busy) submit(new FormData(form));
   };
   return form;
 }
@@ -75,7 +69,9 @@ function home(code) {
   const name = field('name', 'Numele tău', 20);
   name.querySelector('input').autocomplete = 'nickname';
   const heading = el('h1', 'poster', art('logo', 'Vorba vine!'), art('swallow'));
-  const join = formFor('join', 'Intră în joc', room, name);
+  const join = formFor('Intră în joc', data => {
+    send('join', { code: data.get('code').toUpperCase(), name: data.get('name').trim() });
+  }, room, name);
   const create = button('Creează o cameră', () => send('create'), 'create');
   const host = el('div', 'setup', el('span', '', 'Pe laptop, pentru toată lumea'), create);
   return el('div', 'welcome', heading, el('div', 'paper ticket', join, host));
@@ -265,13 +261,33 @@ function question(prompt, tag = 'h1') {
 function bluffForm() {
   const answer = field('bluff', 'Inventează un răspuns credibil', 40);
   const input = answer.querySelector('input');
+  const feedback = el('p', 'bluff-feedback');
+  feedback.id = 'bluff-feedback';
+  feedback.setAttribute('role', 'status');
+  input.setAttribute('aria-describedby', feedback.id);
   const letters = el('span', 'letters', '0/40');
   letters.setAttribute('aria-hidden', 'true');
   answer.append(el('span', 'sr', 'Maximum 40 de caractere.'));
   answer.firstChild.append(letters);
-  input.oninput = () => { letters.textContent = `${input.value.length}/40`; };
+  function clearFeedback() {
+    feedback.textContent = '';
+    input.removeAttribute('aria-invalid');
+  }
+  input.oninput = () => {
+    clearFeedback();
+    letters.textContent = `${input.value.length}/40`;
+  };
   input.autocapitalize = 'sentences';
-  return formFor('bluff', 'Trimite răspunsul', answer);
+  return formFor('Trimite răspunsul', async () => {
+    clearFeedback();
+    const message = await send('bluff', input.value.trim());
+    if (!message || !input.isConnected) return;
+    feedback.textContent = message;
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+    input.select();
+    feedback.scrollIntoView({ block: 'nearest' });
+  }, el('div', '', answer, feedback));
 }
 
 // Phone keyboards often capitalize the first word; don't single out the curated answer.

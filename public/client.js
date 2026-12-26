@@ -49,6 +49,8 @@ async function request(type, value, signal) {
   if (signal.aborted) return;
   if (data.left) return leave();
   if (!response.ok) {
+    // Keep validation feedback with the active form, independent of room snapshots.
+    if (type === 'bluff' && response.status === 400) return data;
     if (response.status >= 500 && session) throw new Error(data.error);
     if (session && [401, 404].includes(response.status)) leave();
     state.error = data.error;
@@ -83,7 +85,7 @@ async function request(type, value, signal) {
     save({ ticket: data.ticket, code: data.code });
     history.replaceState(null, '', '/');
   }
-  return data.needsDisplay;
+  return data;
 }
 
 async function acknowledgeProjection(controller) {
@@ -132,10 +134,11 @@ async function send(type, value) {
     state.error = '';
     draw();
   }
-  let acknowledge = false;
+  let result;
   const timeout = setTimeout(() => controller.abort('timeout'), 8000);
   try {
-    acknowledge = await request(type, value, controller.signal);
+    result = await request(type, value, controller.signal);
+    return result?.error;
   } catch (reason) {
     if (controller !== polling) return;
     reconnecting = Boolean(session);
@@ -154,7 +157,7 @@ async function send(type, value) {
         if (state.game?.phase === 'lobby') return send(next.type, next.value);
       }
       if (!sync || previous !== lastView || error !== state.error || !state.game) draw(recovering);
-      if (acknowledge) acknowledgeProjection(controller);
+      if (result?.needsDisplay) acknowledgeProjection(controller);
       else if (session) timer = setTimeout(() => send('sync'), 750);
     }
   }

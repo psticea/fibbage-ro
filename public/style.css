@@ -414,6 +414,12 @@ header .room-action { margin: 0; padding-inline: .2em; }
 }
 
 .play .entry { margin-block: .25rem 1rem; width: 100%; }
+.bluff-feedback:not(:empty) {
+  margin-top: .55em;
+  padding: .35em .55em;
+  background: #ffebb1;
+  font-weight: 700;
+}
 .letters { float: right; margin-left: .6em; font-size: .92em; font-weight: 500; }
 .message { font-size: 1.3em; font-weight: 700; }
 .play .swallow { width: min(52%, 12rem, 30vh); }

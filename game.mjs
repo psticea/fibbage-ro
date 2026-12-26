@@ -10,6 +10,14 @@ function key(text) {
   return text.normalize('NFD').toLowerCase().replace(/[\p{M}\s]/gu, '');
 }
 
+function answerKey(text) {
+  return key(text).replace(/^\p{P}+|\p{P}+$/gu, '');
+}
+
+function truthKeys(q) {
+  return new Set([q.answer, ...q.aliases].map(answerKey));
+}
+
 function clean(value, limit, label) {
   const text = typeof value === 'string' ? value.normalize().trim().replace(/\s+/gu, ' ') : '';
   if (!key(text) || [...text].length > limit) {
@@ -35,8 +43,8 @@ function validQuestion(q) {
       !Array.isArray(q.decoys) || q.decoys.length !== 3 || !q.decoys.every(hasText)) {
     return false;
   }
-  const truths = new Set([q.answer, ...q.aliases].map(key));
-  const decoys = q.decoys.map(key);
+  const truths = truthKeys(q);
+  const decoys = q.decoys.map(answerKey);
   return new Set(decoys).size === 3 && !decoys.some(text => truths.has(text));
 }
 
@@ -122,11 +130,9 @@ function startBallot(game, phase, bluffs, now) {
 
 function closeBluffs(game, now) {
   const q = question(game);
-  const truths = new Set([q.answer, ...q.aliases].map(key));
   const bluffs = new Map();
   for (const [id, text] of game.responses) {
     const normalized = key(text);
-    if (truths.has(normalized)) continue;
     if (!bluffs.has(normalized)) bluffs.set(normalized, { kind: 'bluff', text, authors: [] });
     bluffs.get(normalized).authors.push(id);
   }
@@ -255,7 +261,11 @@ export function act(game, actor, action, now) {
   } else if ((type === 'bluff' || type === 'vote') && game.phase === type) {
     if (game.responses.has(actor)) throw new Error('Ai răspuns deja.');
     if (type === 'bluff') {
-      game.responses.set(actor, clean(value, 40, 'Răspunsul'));
+      const text = clean(value, 40, 'Răspunsul');
+      if (truthKeys(question(game)).has(answerKey(text))) {
+        throw new Error('Ai ghicit! Acum inventează alt răspuns.');
+      }
+      game.responses.set(actor, text);
       if (game.responses.size === game.players.length) closeBluffs(game, now);
     } else {
       const option = game.options.find(item => item.id === value);

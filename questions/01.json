@@ -5,7 +5,8 @@
     "aliases": [
       "blocul lor", "propriul bloc", "propriul lor bloc", "blocul în care locuiau", "blocul în care stăteau",
       "bloc", "blocul", "un bloc", "blocul A2", "bloc de locuințe", "un bloc de locuințe",
-      "blocul de locuințe", "bloc de apartamente", "un bloc de apartamente", "blocul cu ei în el"
+      "blocul de locuințe", "bloc de apartamente", "un bloc de apartamente", "blocul cu ei în el",
+      "un bloc cu locatarii înăuntru", "blocul cu locatarii înăuntru", "bloc cu locatarii înăuntru"
     ],
     "decoys": ["biserica lor", "chiar școala lor", "garajele vecinilor"],
     "story": "Ca să facă loc unui bulevard, inginerii au tăiat blocul A2 în două și au mutat ambele jumătăți cu oameni cu tot!",

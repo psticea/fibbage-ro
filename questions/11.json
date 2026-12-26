@@ -52,7 +52,10 @@
     "answer": "un elicopter",
     "aliases": [
       "elicopter", "elicopterul", "un elicopter mic", "elicopter mic", "un mic elicopter",
-      "un elicopter de agrement", "un elicopter privat"
+      "un elicopter de agrement", "un elicopter privat", "elicopter privat",
+      "helicopter", "un helicopter", "helicopterul", "a helicopter", "the helicopter",
+      "un helicopter mic", "helicopter mic", "un helicopter privat", "helicopter privat",
+      "helickopter", "un helickopter", "helickopterul"
     ],
     "decoys": ["o barcă de viteză", "o motocicletă", "o mașină de curse"],
     "story": "Limuzina de peste 30 de metri are până și un heliport, iar la început avea doi șoferi ca să fie mai ușor de dat cu spatele!",

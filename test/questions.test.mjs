@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { act, createGame, join, view } from '../game.mjs';
+import { act, createGame, join, tick, view } from '../game.mjs';
 import { loadQuestionSets } from '../questions/index.mjs';
 
 const sets = loadQuestionSets();
@@ -26,43 +26,61 @@ test('eleven numbered sets include a separate test game and 65 distinct prompts'
   assert.equal(new Set(truths).size, truths.length, 'Repeated answer or alias');
 });
 
+function startWith(question) {
+  const set = sets.find(s => s.questions.includes(question));
+  const ordered = [question, ...set.questions.filter(q => q !== question)];
+  const game = createGame([{ ...set, questions: ordered }], () => 0.999);
+  join(game, 'p0', 'Ana');
+  join(game, 'p1', 'Dan');
+  for (const { id, avatar } of game.players) {
+    act(game, id, { type: 'avatar', value: { ...avatar, ready: true } }, 0);
+  }
+  act(game, 'host', { type: 'start' }, 0);
+  return game;
+}
+
 for (const [answer, equivalents, bluff] of [
-  ['chiar blocul lor', ['Un bloc de locuințe', 'UN BLOC de LOCUINTE', 'un bloc', 'chiar blocul lor'], 'o casă'],
+  ['chiar blocul lor', ['Un bloc de locuințe', 'UN BLOC de LOCUINTE', 'un bloc', 'chiar blocul lor',
+    'un bloc cu locatarii înăuntru', '„Un bloc cu locatarii inauntru!”'], 'o casă'],
+  ['un elicopter', ['helicopter', 'elicopter', 'un elicopter', 'helicopterul', 'un helicopter',
+    'helickopter', ' ( UN   HELICOPTER?! ) '], 'o machetă de elicopter'],
   ['un pinguin', ['pinguinul regal'], 'un pinguin imperial'],
   ['o muzicuță', ['o armonica de gura'], 'o armonică de mână'],
   ['stupi de albine', ['un stup cu albine'], 'faguri de miere'],
   ['sirop de arțar', ['sirop din sevă de arțar'], 'sevă de arțar'],
 ]) {
-  test(`only equivalent answers merge silently into "${answer}"`, () => {
-    const set = sets.find(s => s.questions.some(q => q.answer === answer));
-    assert.ok(set);
-    const question = set.questions.find(q => q.answer === answer);
-    const ordered = [question, ...set.questions.filter(q => q !== question)];
-    const game = createGame([{ ...set, questions: ordered }], () => 0.999);
-    const entries = [...equivalents, bluff];
-    entries.forEach((_, i) => join(game, `p${i}`, `Jucător ${i}`));
-    for (const { id, avatar } of game.players) {
-      act(game, id, { type: 'avatar', value: { ...avatar, ready: true } }, 0);
+  test(`only equivalents of "${answer}" prompt a retry`, () => {
+    const question = questions.find(q => q.answer === answer);
+    assert.ok(question);
+    const game = startWith(question);
+    act(game, 'p1', { type: 'bluff', value: bluff }, 1);
+    const before = view(game, 'p0');
+    for (const value of equivalents) {
+      assert.throws(() => act(game, 'p0', { type: 'bluff', value }, 2), /Ai ghicit/, value);
+      assert.deepEqual(view(game, 'p0'), before);
     }
-    act(game, 'host', { type: 'start' }, 0);
-
-    equivalents.forEach((value, i) => {
-      act(game, `p${i}`, { type: 'bluff', value }, 1);
-      const phone = view(game, `p${i}`);
-      assert.equal(phone.submitted, true);
-      assert.deepEqual(phone.options, []);
-    });
-    const author = `p${equivalents.length}`;
-    act(game, author, { type: 'bluff', value: bluff }, 2);
+    tick(game, before.deadline);
 
     const ballot = view(game, 'host');
     assert.equal(ballot.phase, 'vote');
     const choices = ballot.options.map(o => o.text).filter(text => !question.decoys.includes(text));
     assert.deepEqual(choices.sort(), [answer, bluff].sort());
-    equivalents.forEach((_, i) => assert.deepEqual(view(game, `p${i}`).options, ballot.options));
-    assert.deepEqual(view(game, author).options.filter(o => o.disabled).map(o => o.text), [bluff]);
+    assert.deepEqual(view(game, 'p0').options, ballot.options);
+    assert.deepEqual(view(game, 'p1').options.filter(o => o.disabled).map(o => o.text), [bluff]);
   });
 }
+
+test('every prompt rejects its answer and aliases before accepting a different bluff', () => {
+  for (const question of questions) {
+    const game = startWith(question);
+    for (const value of [question.answer, ...question.aliases]) {
+      assert.throws(() => act(game, 'p0', { type: 'bluff', value }, 1), /Ai ghicit/, value);
+    }
+    act(game, 'p0', { type: 'bluff', value: question.decoys[0] }, 2);
+    assert.equal(view(game, 'p0').submitted, true);
+    assert.equal(view(game, 'host').count, 1);
+  }
+});
 
 for (const [index, question] of questions.entries()) {
   test(`question ${index + 1}: ${question.prompt}`, () => {

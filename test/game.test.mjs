@@ -119,7 +119,7 @@ test('phones get random usable avatars and all must confirm, including after edi
 
 test('reject invalid decks that cannot supply distinct choices', () => {
   assert.throws(() => createGame([{ questions: deck.slice(1) }]));
-  for (const decoys of [['a', 'b', 'Ă'], ['a', 'b', 'insula0'], ['a', 'b']]) {
+  for (const decoys of [['a', 'b', 'Ă'], ['a', 'b', 'insula0'], ['a', 'b', '„Insula 0!”'], ['a', 'b']]) {
     assert.throws(() => createGame([{ questions: [{ ...deck[0], decoys }, ...deck.slice(1, 5)] }]));
   }
 });
@@ -139,7 +139,7 @@ test('only the host picks a set; a seven-question game finishes on seven and can
   for (let i = 0; i < 7; i++) {
     assert.equal(screen(game).prompt, deck[i].prompt);
     assert.equal(view(game, 'p0').total, 7);
-    for (const player of [0, 1]) submit(game, player, deck[i].answer);
+    for (const player of [0, 1]) submit(game, player, `Invenție ${player}`);
     for (const player of [0, 1]) vote(game, player, deck[i].answer);
     host(game, 'next');
     if (i < 6) host(game, 'next');
@@ -156,7 +156,7 @@ test('only the host picks a set; a seven-question game finishes on seven and can
   assert.equal(game.sets[3].plays, 1);
 });
 
-test('correct answers and aliases merge silently; all duplicate authors earn points only at scores', () => {
+test('correct guesses require a retry; all duplicate authors earn points only at scores', () => {
   const game = room(6);
   host(game, 'start', 100);
   const before = screen(game);
@@ -173,8 +173,12 @@ test('correct answers and aliases merge silently; all duplicate authors earn poi
   assert.equal(view(game, 'p0').submitted, true);
   assert.equal(view(game, 'p1').submitted, false);
   submit(game, 1, 'S\u0327a RPe', 102);
-  submit(game, 2, 'TARA   DE foc 0', 103);
-  submit(game, 3, ' insula0 ', 104);
+  assert.throws(() => submit(game, 2, ' „TARA   DE foc 0!” ', 103), /Ai ghicit/);
+  assert.throws(() => submit(game, 3, ' insula0 ', 104), /Ai ghicit/);
+  assert.deepEqual(screen(game), { ...before, count: 2 });
+  assert.equal(view(game, 'p2').submitted, false);
+  submit(game, 2, 'Nimic', 104);
+  submit(game, 3, 'Nimic', 104);
   submit(game, 4, 'a'.repeat(40), 105);
   submit(game, 5, 'Nimic', 106);
   const ballot = screen(game);
@@ -193,7 +197,9 @@ test('correct answers and aliases merge silently; all duplicate authors earn poi
     assert.deepEqual(view(game, `p${i}`).options.filter(o => o.disabled).map(o => o.text), ['Șarpe']);
     assert.throws(() => vote(game, i, 'Șarpe', 107), /propriul/);
   }
-  for (const i of [2, 3]) assert.deepEqual(view(game, `p${i}`).options, ballot.options);
+  for (const i of [2, 3]) {
+    assert.deepEqual(view(game, `p${i}`).options.filter(o => o.disabled).map(o => o.text), ['Nimic']);
+  }
   assert.throws(() => act(game, 'p0', { type: 'vote', value: 'invalid' }, 107));
   vote(game, 0, deck[0].answer, 108);
   assert.throws(() => vote(game, 0, 'Nimic', 108));
@@ -301,7 +307,7 @@ test('twelve tied bluffs play in batches, reserving the last in ballot order for
 test('a popular decoy cannot take the spotlight from a player', () => {
   const game = room(4);
   host(game, 'start');
-  game.players.forEach((_, i) => submit(game, i, i ? deck[0].answer : 'Pisica'));
+  game.players.forEach((_, i) => submit(game, i, i ? 'Câinele' : 'Pisica'));
   game.players.forEach((_, i) => vote(game, i, i === 1 ? 'Pisica' : deck[0].decoys[0]));
   assert.deepEqual(card(game).authors, []);
   shown(game, 0);
@@ -314,7 +320,7 @@ test('only the first phone reviews anonymous entries; removal and approval creat
   const game = room(4);
   host(game, 'moderation', 0, true);
   host(game, 'start');
-  ['Secret', 'SECRET', 'Insula 0', 'Păstrat'].forEach((text, i) => submit(game, i, text));
+  ['Secret', 'SECRET', 'Secret', 'Păstrat'].forEach((text, i) => submit(game, i, text));
   const review = view(game, 'p0');
   assert.equal(review.phase, 'review');
   assert.equal(review.deadline, 60_000);
@@ -349,22 +355,27 @@ test('only the first phone reviews anonymous entries; removal and approval creat
   assert.equal(view(game, 'p0').options.some(o => o.disabled), false);
 });
 
-test('review includes the full ballot even when everyone submitted the truth', () => {
+test('if everyone guesses correctly and times out, review and voting still work normally', () => {
   const game = room(2, seeded(42));
   host(game, 'moderation', 0, true);
   host(game, 'start');
   const q = deck.find(item => item.prompt === screen(game).prompt);
-  submit(game, 0, q.answer);
-  submit(game, 1, q.aliases[0]);
+  assert.throws(() => submit(game, 0, q.answer), /Ai ghicit/);
+  assert.throws(() => submit(game, 1, q.aliases[0], 89_999), /Ai ghicit/);
+  assert.equal(screen(game).phase, 'bluff');
+  assert.equal(screen(game).count, 0);
+  assert.equal(tick(game, 90_000), true);
   const review = view(game, 'p0');
   assert.equal(review.phase, 'review');
   assert.equal(review.options.length, 3);
   assert.ok(review.options.some(o => o.text === q.answer));
-  act(game, 'p0', { type: 'approve' }, 1);
+  act(game, 'p0', { type: 'approve' }, 90_001);
   assert.deepEqual(screen(game).options.map(o => o.text).sort(), review.options.map(o => o.text).sort());
-  vote(game, 0, q.answer, 2);
-  vote(game, 1, q.answer, 3);
+  vote(game, 0, q.answer, 90_002);
+  vote(game, 1, q.answer, 90_003);
   assert.equal(card(game).kind, 'truth');
+  host(game, 'next', 90_004);
+  assert.deepEqual(scores(game), [2, 2]);
 });
 
 test('unapproved submissions never reach the wall after review expires', () => {
@@ -388,7 +399,7 @@ test('a removed guess matching a curated decoy stays out when other decoys suffi
   host(game, 'moderation', 0, true);
   host(game, 'start');
   submit(game, 0, 'PLOAIE0');
-  submit(game, 1, deck[0].answer);
+  submit(game, 1, 'PLOAIE0');
   const guess = view(game, 'p0').options.find(o => o.text === 'PLOAIE0');
   act(game, 'p0', { type: 'remove', value: guess.id }, 1);
   act(game, 'p0', { type: 'approve' }, 2);
@@ -403,9 +414,9 @@ test('tied winners keep their avatars and replay defaults to a different regular
   for (let i = 0; i < 10; i++) {
     assert.equal(screen(game).round, i % 5 + 1);
     assert.equal(screen(game).prompt, deck[i].prompt);
-    submit(game, 0, deck[i].answer);
-    submit(game, 1, deck[i].aliases[0]);
-    assert.equal(screen(game).options.length, 3);
+    submit(game, 0, 'O invenție');
+    submit(game, 1, 'Altă invenție');
+    assert.equal(screen(game).options.length, 4);
     vote(game, 0, deck[i].answer);
     vote(game, 1, deck[i].answer);
     assert.equal(card(game).kind, 'truth');
@@ -459,8 +470,13 @@ test('200 seeded games and replays: valid choices, shuffled truth, bounded revea
         assert.ok(!seen.has(prompt));
         seen.add(prompt);
         const submissions = players.map((_, i) =>
-          i === 3 ? q.answer : `Invenție ${Math.floor(random() * size)}`);
-        submissions.forEach((text, i) => submit(game, i, text, ++now));
+          i === 3 ? null : `Invenție ${Math.floor(random() * size)}`);
+        submissions.forEach((text, i) => {
+          if (text === null) assert.throws(() => submit(game, i, q.answer, ++now), /Ai ghicit/);
+          else submit(game, i, text, ++now);
+        });
+        now = screen(game).deadline;
+        assert.equal(tick(game, now), true);
         if (screen(game).phase === 'review') {
           const review = view(game, 'p0').options;
           reviewPositions.add(review.findIndex(o => o.text === q.answer));
@@ -476,7 +492,7 @@ test('200 seeded games and replays: valid choices, shuffled truth, bounded revea
         players.forEach(({ id }, i) => {
           const choices = view(game, id).options.filter(o => !o.disabled);
           assert.ok(choices.length >= 3);
-          assert.ok(!choices.some(o => o.text === submissions[i] && o.text !== q.answer));
+          assert.ok(!choices.some(o => o.text === submissions[i]));
           // Compare an informed vote with first-choice, random and always-submitting-truth play.
           const pick = i === 0 ? q.answer : i === 1 ? choices[0].text
             : choices[Math.floor(random() * choices.length)].text;
