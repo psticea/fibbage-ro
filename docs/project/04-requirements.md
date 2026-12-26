@@ -82,8 +82,10 @@ Added 2026-12-26 · First playable iteration
 ## Sound
 
 - **R5.19**: Give each game phase a short, original sound on the laptop. Keep phones silent by default so the room hears one cue.
-- **R5.20**: Match cues to what appears on screen. Never announce a reveal early, repeat on polling or play a ticking clock or music loop.
+- **R5.20**: Match cues to what appears on screen. Never announce a reveal early, repeat on polling or play a ticking clock.
 - **R5.21**: Provide an accessible mute control that remembers the choice. The game works offline and every cue has a visual equivalent.
+- **R5.22**: After the host's first interaction, play original background music continuously from lobby through replay. Vary the arrangement by phase without restarting the tune, leaving room for conversation and cues.
+- **R5.23**: Keep music local to the presenter. Mute, hiding the tab or leaving the room stops playback. Resume only one accompaniment when the active room is visible and sound is enabled.
 
 ## Non-functional
 

@@ -14,8 +14,9 @@ so phones on the same network can scan the QR code.
 
 Create a room and join first from your phone. The laptop controls the game;
 the first phone can privately review answers if moderation is enabled.
-Short sound cues play on the laptop, not on every phone. Use the sound
-control to mute them. The browser remembers your choice.
+Background music and short cues play on the laptop only. The music changes
+with the game and works offline. **Sunet** mutes both and remembers your
+choice. After a reload, click on the game to enable audio again.
 
 Keep the random avatar or choose an animal, a hat and glasses. Both accessories
 are optional. Tap **Sunt gata!** on each phone, then **Începe jocul** on the laptop.
