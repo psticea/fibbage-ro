@@ -11,6 +11,9 @@ Added 2026-12-26 · First playable iteration
 - **R1.5**: At any stage, the host can confirm **Joc nou** for an empty lobby with a new code and QR. Everyone rejoins. Cancelling keeps the current game.
 - **R1.6**: On a phone, **Schimbă camera** returns to the join screen without ending anyone else's game. A new QR code bypasses the saved room.
 - **R1.7**: After the final scores, **Încă un joc** keeps the room and remaining players, resets scores and uses the other five questions.
+- **R1.8**: Give each player a random avatar on joining. Keep it or choose from 12 characters and 6 accessory options, including none.
+- **R1.9**: Tap **Sunt gata!** to confirm. Show each player's avatar, name and readiness in the lobby. The host starts once at least two players have joined and everyone is ready.
+- **R1.10**: Keep avatars on reconnect and replay. Show them beside names in the standings, never on anonymous answers.
 
 ## AC2: Bluff
 
@@ -71,7 +74,7 @@ Added 2026-12-26 · First playable iteration
 ## Non-functional
 
 - **NFR1**: One server keeps 12 phones and the projection in sync. Run it on the laptop over Wi-Fi without internet after setup, or on one Azure App Service instance.
-- **NFR3**: Join in two steps: scan or enter the code, then choose a name.
+- **NFR3**: Scan or enter the code, choose a name and tap **Sunt gata!**. Customizing the avatar is optional.
 - **NFR5**: On phones, keep all 13 answers readable at 200% text size without clipping or horizontal scrolling. Use tap targets at least 44 × 44 CSS pixels.
 - **NFR6**: In both modes, use at least 4.5:1 text contrast and never rely on colour alone. Check projected results from the farthest seat.
 - **NFR7**: A player using a screen reader can join, bluff, vote and follow the reveal and scores entirely by phone.
