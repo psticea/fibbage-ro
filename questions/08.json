@@ -47,12 +47,12 @@
     "source": "https://www.binghamton.edu/news/story/5131/scuba-diving-lizards-use-bubble-to-breathe-underwater-and-avoid-predators"
   },
   {
-    "prompt": "La Bucium, în Alba, stânca numită Detunata Goală are o soră cu un cojoc des de molizi. Pe ea o cheamă, cât se poate de serios, Detunata ___.",
-    "answer": "Flocoasă",
-    "aliases": ["Detunata Flocoasă", "cea flocoasă", "Detunata cea Flocoasă"],
-    "decoys": ["Pletoasă", "Bărboasă", "Zburlită"],
-    "story": "Una poartă pădure, cealaltă mai deloc, dar amândouă pot să „tune” și pe cer senin când se desprind bolovani uriași și cad peste pietrele de la poale.",
-    "source": "https://agerpres.ro/flux-documentare/2022/08/10/rezervatii-naturale-detunatele-din-apuseni--961793"
+    "prompt": "În Idaho, cutiile cu parașută pentru mutarea unor animale au fost refăcute de teamă că pasagerii le vor roade în zbor. Pasagerii erau ___.",
+    "answer": "castori",
+    "aliases": ["castor", "un castor", "castorii", "doi castori", "castori americani", "o pereche de castori"],
+    "decoys": ["veverițe", "marmote", "iepuri"],
+    "story": "Castorul de probă, Geronimo, a zburat de atâtea ori încât la un moment dat se urca singur în cutie!",
+    "source": "https://www.smithsonianmag.com/air-space-magazine/beavers-on-parachutes-144129480/"
   },
   {
     "prompt": "În deșertul din Utah, până și fulgerul prinde „rădăcini”. Dacă sapi în nisip unde a trăsnit, poți găsi tuburi ramificate din ___.",
@@ -72,7 +72,8 @@
     "aliases": [
       "de-a v-ați ascuns", "de-a v-ați ascunsa", "de-a v-ați ascunsele", "v-ați ascunselea", "v-ați ascuns",
       "de a v-ați ascunselea", "de-a vați ascunselea", "de a vati ascunselea", "de-a v-ați pititea", "de-a ascunselea",
-      "ascunselea", "ascunsa", "de-a ascunsa", "de-a ascunsul", "de-a pititea", "de-a pitulușul", "de-a pititelea", "hide and seek"
+      "ascunselea", "ascunsa", "de-a ascunsa", "de-a ascunsul", "de-a pitita", "pitita",
+      "de-a pititea", "de-a pitulușul", "de-a pititelea", "hide and seek"
     ],
     "decoys": ["de-a prinselea", "de-a baba-oarba", "de-a vânătoarea de comori"],
     "story": "Șobolanii au prins repede șmecheria: au ales cutiile prin care nu se vedea și chiar au „furat” ascunzătorile cercetătoarei.",

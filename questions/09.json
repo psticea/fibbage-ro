@@ -11,16 +11,15 @@
     "source": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/"
   },
   {
-    "prompt": "Un bucureștean a strâns atâtea ___ încât, dacă ar folosi câte unul pe zi când își pregătește cămașa, i-ar ajunge peste 82 de ani.",
-    "answer": "fiare de călcat",
+    "prompt": "În Japonia, Yontama are șapcă, program de lucru și birou într-o fostă casă de bilete. Șefa gării Kishi e, de fapt, ___.",
+    "answer": "o pisică",
     "aliases": [
-      "fier de călcat", "un fier de călcat", "fiare pentru călcat", "fiare de călcat haine",
-      "fiare de călcat rufe", "fiare de călcat vechi", "mașini de călcat", "fiare de călcat cămăși",
-      "fiare de călcat hainele", "fiare de călcat rufele", "fiare de călcat cămășile", "fiere de călcat"
+      "pisică", "pisicuță", "o pisicuță", "o mâță", "mâță", "o pisică tricoloră",
+      "pisică tricoloră", "un motan", "motan", "pisică de casă", "o pisică de casă", "o felină"
     ],
-    "decoys": ["umerașe de lemn", "seturi de butoni", "aparate de scos scame"],
-    "story": "La muzeul lui Ion Chirescu ar lua-o la fugă și ultima cută de pe cămașă: Guinness i-a numărat 30.071 de fiare de călcat!",
-    "source": "https://www.guinnessworldrecords.com/world-records/115603-largest-collection-of-irons"
+    "decoys": ["o cățelușă", "o maimuță", "o bufniță"],
+    "story": "La numirea ei și a colegei sale din altă gară au venit peste 200 de oameni, iar cele două șefe își primesc salariul în mâncare!",
+    "source": "https://www.rustourismnews.com/2026/01/09/cats-appointed-station-masters-in-wakayama-as-japans-famous-railway-tradition-continues/"
   },
   {
     "prompt": "Pe insula scoțiană Barra, după ce pleacă ultimul avion și se închide aeroportul, pistele redevin ___.",

@@ -8,11 +8,11 @@
     "source": "https://olneypancakerace.org/more-information-about-taking-part-in-the-race/"
   },
   {
-    "prompt": "De Paști, la Bistra, în Alba, 12 flăcăi păzesc trei nopți la rând un obiect coborât din turla bisericii, ca să nu-l fure nimeni: ___.",
-    "answer": "toaca",
-    "aliases": ["o toacă", "toaca bisericii", "toaca de la biserică", "toaca de lemn", "o toacă de lemn", "toaca din lemn", "toaca Paștilor", "toaca de Paști", "toaca de Paște"],
-    "decoys": ["clopotul", "crucea", "felinarul"],
-    "story": "Dacă dispare toaca, scândura în care se bate ca să cheme lumea la slujbă, flăcăii trebuie să o răscumpere și să plătească și balul satului!",
+    "prompt": "La Bistra, în Alba, 12 flăcăi au de apărat o scândură, trei nopți la rând. Pentru misiunea asta de Paști, se îmbracă în ___.",
+    "answer": "uniforme militare",
+    "aliases": ["uniformă militară", "uniforme de soldați", "uniforme de armată", "haine militare", "haine de soldați", "haine de armată", "soldați", "militari", "uniforme de soldat", "uniforme de militari", "haine de camuflaj"],
+    "decoys": ["costume de cavaleri", "cojoace întoarse pe dos", "haine de călugări"],
+    "story": "Scândura e chiar toaca bisericii, iar dacă le-o fură cineva, „armata” trebuie să o răscumpere și să plătească balul satului!",
     "source": "https://alba24.ro/obiceiuri-de-pasti-in-alba-pragsorul-la-bistra-traditie-pastrata-de-mai-multe-generatii-in-apuseni-559273.html"
   },
   {
@@ -32,11 +32,11 @@
     "source": "https://observatoruldesibiu.ro/2025/11/19/povestea-din-dealu-frumos-slanina-din-turnul-bisericii/"
   },
   {
-    "prompt": "La un campionat mondial înoți cu mască și tub printr-un șanț săpat în mlaștină. Dacă dai din brațe, ai voie să înoți doar ca ___.",
-    "answer": "un câine",
-    "aliases": ["câine", "câinele", "câinii", "un cățel", "cățelul", "ca un câine", "ca un cățel", "ca și câinele", "ca câinele", "câinește", "stilul câinesc", "înot câinesc"],
-    "decoys": ["o broască", "o țestoasă", "o vidră"],
-    "story": "Regulamentul cere să ții brațele sub apă, așa că mulți concurenți parcurg cei aproape 110 metri dând doar din picioare!",
-    "source": "https://www.green-events.co.uk/bog-snorkelling-rules"
+    "prompt": "La un campionat mondial din Anglia, Sophie, de 10 ani, a bătut cu un băț într-o furcă de grădină și a atras 567 de ___.",
+    "answer": "râme",
+    "aliases": ["râmă", "viermi", "viermi de pământ", "râme de pământ", "viermișori", "râme din pământ"],
+    "decoys": ["greieri", "buburuze", "furnici"],
+    "story": "Vibrațiile seamănă cu cele făcute de o cârtiță la vânătoare, așa că râmele au fugit din pământ direct în cartea recordurilor!",
+    "source": "https://www.guinnessworldrecords.com/news/2026/10/the-wild-world-of-worm-charming-and-the-10-year-old-who-took-the-title-as-champion"
   }
 ]

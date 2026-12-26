@@ -58,7 +58,7 @@
     "source": "https://www.bhg.com/water-lily-weigh-off-2025-11799641"
   },
   {
-    "prompt": "În Piatra Craiului, un ursuleț a fost filmat de foarte, foarte aproape în timp ce tăvălea prin zăpadă ___.",
+    "prompt": "Într-o filmare din Piatra Craiului, pădurea pare că face tumbe. Un ursuleț tocmai găsise ___ și o tăvălea prin zăpadă.",
     "answer": "camera de filmat",
     "aliases": [
       "cameră", "o cameră", "o cameră de filmat", "camera video", "o cameră video", "camera de luat vederi",
@@ -67,8 +67,8 @@
       "chiar camera care îl filma", "chiar camera care-l filma", "camera pădurarilor", "camera ascunsă",
       "camera de filmare", "camera cu care era filmat", "camera capcană", "o cameră ascunsă", "camera Romsilva"
     ],
-    "decoys": ["casca unui schior", "rucsacul unui turist", "sania unui copil"],
-    "story": "Pădurarii montaseră camera ca să vadă ce fac animalele din pădure, iar ursulețul a reușit să se filmeze singur chiar și în toiul tăvălelii!",
+    "decoys": ["oglinda unei mașini", "casca unui schior", "o minge lucioasă"],
+    "story": "Chiar camera tăvălită a înregistrat toată isprava, iar Romsilva a prezentat filmulețul ca pe o încercare de selfie!",
     "source": "https://www.digi24.ro/magazin/stil-de-viata/animale/video-ce-face-un-pui-de-urs-cand-gaseste-o-camera-de-monitorizare-a-faunei-intr-o-padure-din-piatra-craiului-1425711"
   },
   {

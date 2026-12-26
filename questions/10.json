@@ -11,19 +11,15 @@
     "source": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Velcro.html"
   },
   {
-    "prompt": "Cântărea 250 de kilograme, avea motor de avion, dar nu zbura. „Virgilius”, invenția românului Justin Capră, era ___.",
-    "answer": "o mașină cu două roți",
+    "prompt": "După ce a lucrat la hrana astronauților pentru NASA, un inginer a găsit o nouă întrebuințare pentru imprimanta 3D: să tipărească ___.",
+    "answer": "pizza",
     "aliases": [
-      "mașină cu două roți", "o mașină cu 2 roți", "mașină cu 2 roți", "o mașină pe două roți",
-      "mașină pe două roți", "o mașină pe 2 roți", "mașină pe 2 roți", "un automobil cu două roți",
-      "automobil cu două roți", "automobil cu 2 roți", "un automobil cu 2 roți", "un automobil pe două roți",
-      "automobil pe două roți", "un automobil pe 2 roți", "automobil pe 2 roți", "un autoturism cu două roți",
-      "un autoturism pe două roți", "mașină", "o mașină", "automobil", "un automobil", "autoturism",
-      "un autoturism", "mașina Virgilius", "automobilul Virgilius"
+      "o pizza", "pizza cu brânză", "o felie de pizza", "felii de pizza", "pizza la comandă",
+      "pizza personalizată", "o pizza personalizată", "pizza 3D", "pizza de mâncat"
     ],
-    "decoys": ["o sanie cu elice", "o barcă de curse", "un kart cu două locuri"],
-    "story": "Pe inventator îl chema Virgilius Justin Capră, așa că unul dintre cei doi Virgilius avea două picioare, iar celălalt avea 105 cai-putere!",
-    "source": "https://agerpres.ro/documentare/2020/01/17/o-personalitate-pe-zi-inventatorul-justin-capra--434495"
+    "decoys": ["clătite", "lasagna", "sandvișuri"],
+    "story": "În loc de cerneală, imprimanta punea pe rând aluat, sos și brânză, iar la demonstrații inginerul vindea ce tipărea la prânz!",
+    "source": "https://spinoff.nasa.gov/Spinoff2019/ip_2.html"
   },
   {
     "prompt": "La Toronto, un halat furat de la hotel și un omuleț din iarbă artificială au stat la loc de cinste în Muzeul ___.",
@@ -69,17 +65,15 @@
     "source": "https://www.smithsonianmag.com/innovation/accidental-invention-slinky-180973016/"
   },
   {
-    "prompt": "La meci îl poți ridica și cu o mână, dar la Clinceni, lângă București, vreo 200 de oameni au întins pe jos ___ de cinci tone.",
-    "answer": "un steag",
+    "prompt": "În 1947, inginerii de la Harvard au scos ceva dintre piesele unui calculator și au lipit „vinovatul” cu bandă adezivă în jurnal: ___.",
+    "answer": "o molie",
     "aliases": [
-      "steag", "steagul", "drapel", "un drapel", "drapelul", "un tricolor", "tricolor", "tricolorul",
-      "steagul României", "drapelul României", "steagul românesc", "un steag românesc", "un steag uriaș",
-      "un drapel uriaș", "tricolorul României", "un steag tricolor", "steagul tricolor",
-      "un steag al României", "un drapel românesc", "drapelul românesc", "un steag gigant", "un drapel tricolor"
+      "molie", "molia", "un fluture de noapte", "fluture de noapte", "un fluture", "fluture",
+      "insectă", "o insectă", "o insectă adevărată", "un bug", "bug"
     ],
-    "decoys": ["un fular", "un tricou", "un afiș"],
-    "story": "A durat câteva ore să întindă tricolorul pe aerodrom, iar când a suflat vântul, până și cele cinci tone de pânză au vrut să decoleze!",
-    "source": "https://www.cbsnews.com/pictures/worlds-largest-flag-unfurled-in-romania/"
+    "decoys": ["o firimitură de pâine", "un fir de păr", "o agrafă de birou"],
+    "story": "Inginerii numeau deja erorile „bugs”, adică insecte în engleză, dar de data asta eroarea chiar avea aripi!",
+    "source": "https://ids.si.edu/ids/media_view?id=NMAH-92-13129&format=text"
   },
   {
     "prompt": "În război, o fabrică engleză le pregătea aviatorilor o hartă rulată strâns și o busolă minusculă, ambele ascunse în ___.",

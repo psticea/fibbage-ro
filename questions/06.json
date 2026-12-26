@@ -12,12 +12,17 @@
     "source": "https://www.eurekalert.org/news-releases/963482"
   },
   {
-    "prompt": "La Râpa Roșie de lângă Sebeș, parcă a trecut un pieptene uriaș prin pământ. Coloanelor sculptate de ploaie li se spune „piramide ___”.",
-    "answer": "coafate",
-    "aliases": ["piramide coafate", "piramidele coafate", "coafată", "piramidă coafată"],
-    "decoys": ["ondulate", "crețe", "împletite"],
-    "story": "Pe lângă piramidele coafate, apa și vântul au modelat la Râpa Roșie și pălării, ba chiar și un cap de elefant!",
-    "source": "https://alba24.ro/video-rapa-rosie-micul-canion-din-judetul-alba-destinatie-de-weekend-legenda-lui-lica-pisica-si-a-averii-din-gaura-hotilor-852855.html"
+    "prompt": "În legenda de la Râpa Roșie, după un jaf la o bancă din Sebeș, păstorul Lică-Pisică a fost bănuit din cauza unui talent: ___.",
+    "answer": "se strecura prin locuri strâmte",
+    "aliases": [
+      "se strecura", "se putea strecura", "se strecura prin spații înguste", "se strecura prin locuri înguste",
+      "se strecura prin găuri", "încăpea prin găuri mici", "încăpea prin orice gaură", "intra prin găuri mici",
+      "intra pe geam", "intra pe fereastră", "încăpea pe geam", "se strecura pe geam", "încăpea oriunde",
+      "încăpea prin locuri strâmte", "se strecura prin orice crăpătură", "se strecura prin orice gaură"
+    ],
+    "decoys": ["vedea pe întuneric", "mergea fără să facă zgomot", "se cățăra pe ziduri"],
+    "story": "Hoțul ar fi intrat pe o ferestruică prin care abia încăpea un copil, dar la Lică n-au găsit niciun ban!",
+    "source": "https://alba24.ro/rapa-rosie-legenda-lui-lica-pisica-si-a-banilor-de-la-gaura-hotilor-ce-secrete-mai-ascunde-micul-canion-de-langa-sebes-717850.html"
   },
   {
     "prompt": "Misiune pentru 20 de voluntari: să muște din 180 de chipsuri într-o cabină izolată fonic, în timp ce ascultă în căști ___.",
@@ -36,16 +41,16 @@
     "source": "https://www.mentalfloss.com/food/science-behind-why-we-crave-loud-and-crunchy-foods"
   },
   {
-    "prompt": "Un mic „croitor” cu aripi din Delta Dunării își face un săculeț pe post de cuib. Pe lista ornitologilor apar pene, fire de plante și ___.",
-    "answer": "pânză de păianjen",
+    "prompt": "Cercetătorii le-au făcut bondarilor un loc de joacă lângă drumul spre mâncare. Pe unul l-au prins de 117 ori în timp ce ___.",
+    "answer": "rostogolea bile de lemn",
     "aliases": [
-      "pânza păianjenului", "pânze de păianjen", "pânză de păianjeni", "pânze de păianjeni", "pânzele păianjenilor",
-      "fir de păianjen", "fire de păianjen", "fire de pânză de păianjen", "mătase de păianjen",
-      "fire de mătase de păianjen", "ață de păianjen", "pânza păianjenilor"
+      "rostogolea bile", "rostogolea o bilă", "rostogolea o bilă de lemn", "împingea bile de lemn",
+      "împingea o bilă", "se juca cu bile", "se juca cu mingea", "dădea cu mingea", "rostogolea o minge",
+      "bile de lemn", "bile", "mingea", "rostogolea mingiuțe", "împingea o minge"
     ],
-    "decoys": ["păr din coada cailor", "fire de undiță", "fâșii de piele de șarpe"],
-    "story": "Masculul de boicuș își caută pereche cu casa pe jumătate gata: de obicei, femela vine să-l ajute când cuibul arată ca un coșuleț.",
-    "source": "https://pasaridinromania.sor.ro/specii/508/boicus-remiz-pendulinus"
+    "decoys": ["aluneca pe un tobogan", "învârtea o morișcă", "se legăna pe un fir"],
+    "story": "N-au primit nicio recompensă pentru asta, iar bondarii tineri s-au jucat mai mult decât cei bătrâni!",
+    "source": "https://www.eurekalert.org/news-releases/969147"
   },
   {
     "prompt": "Înainte de o probă de vânătoare în acvariu, cercetătorii au lipit între ochii fiecărei sepii o bandă cu arici ca să-i poată pune ___.",

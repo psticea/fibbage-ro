@@ -27,16 +27,14 @@
     "source": "https://www.gotokyo.org/en/spot/ev017/index.html"
   },
   {
-    "prompt": "La Asău, în Bacău, proba brânzei de oaie seamănă cu un joc de țintă: ca să vezi dacă e bună de păstrat, iei o bucățică și ___.",
-    "answer": "o arunci spre un vas de lemn",
+    "prompt": "La Asău, în Bacău, brânza de oaie primește o „haină” cusută de mână. Și haina, și ața sunt făcute din ___.",
+    "answer": "coajă de brad",
     "aliases": [
-      "o arunci", "o azvârli", "o arunci spre o covată", "o arunci spre o covată de lemn",
-      "o arunci spre covată", "o arunci spre un vas", "o arunci spre un vas din lemn", "o arunci spre o covată din lemn",
-      "o arunci spre un bol de lemn", "o arunci înspre o covată", "o arunci înspre un vas de lemn",
-      "o arunci spre un castron de lemn", "o arunci să vezi dacă se lipește"
+      "scoarță de brad", "coaja bradului", "scoarța bradului", "coajă de molid", "scoarță de molid",
+      "scoarță", "scoarță de copac", "coajă de copac", "coajă de brad alb", "brad", "molid"
     ],
-    "decoys": ["o rostogolești printre două ouă", "o lași să cadă într-o cană cu zer", "o treci printr-un inel de sârmă"],
-    "story": "Dacă se lipește de lemn, brânza se păstrează în coajă de brad, dar dacă se sfărâmă, se mănâncă pe loc!",
+    "decoys": ["pănuși de porumb", "lână de oaie", "tulpini de in"],
+    "story": "Coaja se fierbe în zer, iar brânza, odată îmbrăcată, se păstrează la rece, la un metru și jumătate sub pământ!",
     "source": "https://adevarul.ro/stiri-locale/bacau/branza-de-oaie-in-coaja-de-brad-pana-la-inaltare-782942.html"
   },
   {
