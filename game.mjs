@@ -1,0 +1,243 @@
+// Each of five prompts has one blank: invent a convincing answer, then pick the truth.
+// Reading what the family will believe matters: even two identical bluffs can both score.
+// The host starts, extends timers and steps through reveals to scores; phones submit and vote.
+// With moderation on, the first phone can remove entries before approving the ballot.
+const TOTAL = 5;
+const durations = { bluff: 90_000, review: 60_000, vote: 60_000 };
+
+function key(text) {
+  return text.normalize('NFD').toLowerCase().replace(/[\p{M}\s]/gu, '');
+}
+
+function clean(value, limit, label) {
+  const text = typeof value === 'string' ? value.normalize().trim().replace(/\s+/gu, ' ') : '';
+  if (!key(text) || [...text].length > limit) {
+    throw new Error(`${label} trebuie să aibă între 1 și ${limit} de caractere.`);
+  }
+  return text;
+}
+
+function shuffled(items, random) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function validQuestion(q) {
+  const hasText = value => typeof value === 'string' && key(value).length > 0;
+  if (!hasText(q?.prompt) || q.prompt.split('___').length !== 2 ||
+      !hasText(q.answer) || !hasText(q.story) ||
+      !Array.isArray(q.aliases) || !q.aliases.every(hasText) ||
+      !Array.isArray(q.decoys) || q.decoys.length !== 3 || !q.decoys.every(hasText)) {
+    return false;
+  }
+  const truths = new Set([q.answer, ...q.aliases].map(key));
+  const decoys = q.decoys.map(key);
+  return new Set(decoys).size === 3 && !decoys.some(text => truths.has(text));
+}
+
+export function createGame(questions, random = Math.random) {
+  if (!Array.isArray(questions) || questions.length !== 2 * TOTAL ||
+      !questions.every(validQuestion) || typeof random !== 'function') {
+    throw new Error('Jocul are nevoie de zece întrebări valide.');
+  }
+  return {
+    questions: shuffled(questions, random), random, offset: 0,
+    phase: 'lobby', round: 0, players: [], moderation: false, deadline: null,
+    responses: new Map(), options: [], ballot: 0, cardIndex: 0,
+  };
+}
+
+export function join(game, id, name) {
+  if (game.phase !== 'lobby') throw new Error('Jocul a început deja.');
+  if (game.players.length >= 12) throw new Error('Sunt deja 12 jucători.');
+  if (typeof id !== 'string' || !id.trim() || id === 'host' || game.players.some(p => p.id === id)) {
+    throw new Error('Identificatorul jucătorului nu este valid.');
+  }
+  const text = clean(name, 20, 'Numele');
+  if (game.players.some(p => key(p.name) === key(text))) {
+    throw new Error('Acest nume este deja folosit.');
+  }
+  game.players.push({ id, name: text, score: 0 });
+}
+
+function question(game) {
+  return game.questions[game.offset + game.round - 1];
+}
+
+function enter(game, phase, now) {
+  game.phase = phase;
+  game.deadline = durations[phase] ? now + durations[phase] : null;
+  game.responses.clear();
+}
+
+function startRound(game, now) {
+  game.round++;
+  game.options = [];
+  enter(game, 'bluff', now);
+}
+
+function ballot(game, options) {
+  // Assign fresh IDs only after shuffling, never by submission order or answer type.
+  game.ballot++;
+  game.options = shuffled(options, game.random).map((option, index) => ({
+    ...option, id: `${game.ballot.toString(36)}-${index.toString(36)}`,
+  }));
+}
+
+function startVote(game, bluffs, now) {
+  const q = question(game);
+  const options = [...bluffs, { kind: 'truth', text: q.answer, authors: [] }];
+  // Each author loses exactly one choice, even when several wrote the same bluff.
+  const minimum = bluffs.length ? 4 : 3;
+  for (const text of game.decoys) {
+    if (options.length >= minimum) break;
+    if (!options.some(option => key(option.text) === key(text))) {
+      options.push({ kind: 'bluff', text, authors: [] });
+    }
+  }
+  ballot(game, options);
+  enter(game, 'vote', now);
+}
+
+function closeBluffs(game, now) {
+  const q = question(game);
+  const truths = new Set([q.answer, ...q.aliases].map(key));
+  const bluffs = new Map();
+  for (const [id, text] of game.responses) {
+    const normalized = key(text);
+    if (truths.has(normalized)) continue;
+    if (!bluffs.has(normalized)) bluffs.set(normalized, { kind: 'bluff', text, authors: [] });
+    bluffs.get(normalized).authors.push(id);
+  }
+  const entries = [...bluffs.values()];
+  // Prefer unused text even if a submitted copy of a curated decoy is later removed.
+  game.decoys = shuffled(q.decoys, game.random).sort((a, b) =>
+    Number(bluffs.has(key(a))) - Number(bluffs.has(key(b))));
+  if (game.moderation && entries.length) {
+    ballot(game, entries);
+    enter(game, 'review', now);
+  } else {
+    startVote(game, entries, now);
+  }
+}
+
+function reveal(game) {
+  const cards = game.options.map(option => ({ ...option, voters: [] }));
+  for (const [voter, id] of game.responses) {
+    cards.find(card => card.id === id).voters.push(voter);
+  }
+  game.options = cards.filter(card => card.kind === 'bluff' && card.voters.length);
+  game.options.push(cards.find(card => card.kind === 'truth'));
+  game.cardIndex = 0;
+  enter(game, 'reveal');
+}
+
+function next(game, now) {
+  if (game.phase === 'scores') {
+    if (game.round === TOTAL) enter(game, 'finished');
+    else startRound(game, now);
+    return;
+  }
+  if (game.phase !== 'reveal') throw new Error('Nu poți continua încă.');
+  if (++game.cardIndex < game.options.length) return;
+  for (const card of game.options) {
+    for (const player of game.players) {
+      if (card.kind === 'truth' && card.voters.includes(player.id)) player.score += 2;
+      if (card.authors.includes(player.id)) player.score += card.voters.length;
+    }
+  }
+  game.options = [];
+  enter(game, 'scores');
+}
+
+export function tick(game, now) {
+  if (!Number.isFinite(now)) throw new Error('Ora jocului nu este validă.');
+  if (game.deadline === null || now < game.deadline) return false;
+  if (game.phase === 'bluff') closeBluffs(game, now);
+  else if (game.phase === 'review') startVote(game, [], now);
+  else if (game.phase === 'vote') reveal(game);
+  return true;
+}
+
+function checkActor(game, actor) {
+  if (actor !== 'host' && !game.players.some(p => p.id === actor)) {
+    throw new Error('Jucător necunoscut.');
+  }
+}
+
+export function act(game, actor, action, now) {
+  checkActor(game, actor);
+  if (tick(game, now)) throw new Error('Timpul a expirat.');
+  const { type, value } = action ?? {};
+  if (actor === 'host') {
+    if (type === 'moderation' && game.phase === 'lobby' && typeof value === 'boolean') {
+      game.moderation = value;
+      return;
+    }
+    if (type === 'start' && game.phase === 'lobby') {
+      if (game.players.length < 2) throw new Error('Este nevoie de cel puțin doi jucători.');
+      return startRound(game, now);
+    }
+    if (type === 'extend' && game.deadline !== null) {
+      game.deadline += 30_000;
+      return;
+    }
+    if (type === 'next') return next(game, now);
+    if (type === 'replay' && game.phase === 'finished') {
+      game.offset = game.offset === 0 ? TOTAL : 0;
+      game.round = 0;
+      for (const player of game.players) player.score = 0;
+      return startRound(game, now);
+    }
+  } else if (game.phase === 'review' && actor === game.players[0].id) {
+    if (type === 'approve') return startVote(game, game.options, now);
+    if (type === 'remove') {
+      const index = game.options.findIndex(option => option.id === value);
+      if (index < 0) throw new Error('Răspunsul nu există.');
+      game.options.splice(index, 1);
+      return;
+    }
+  } else if ((type === 'bluff' || type === 'vote') && game.phase === type) {
+    if (game.responses.has(actor)) throw new Error('Ai răspuns deja.');
+    if (type === 'bluff') {
+      game.responses.set(actor, clean(value, 40, 'Răspunsul'));
+      if (game.responses.size === game.players.length) closeBluffs(game, now);
+    } else {
+      const option = game.options.find(item => item.id === value);
+      if (!option) throw new Error('Varianta nu există.');
+      if (option.authors.includes(actor)) throw new Error('Nu poți vota propriul răspuns.');
+      game.responses.set(actor, option.id);
+      if (game.responses.size === game.players.length) reveal(game);
+    }
+    return;
+  }
+  throw new Error('Acțiunea nu este permisă acum.');
+}
+
+export function view(game, actor) {
+  checkActor(game, actor);
+  const me = actor === 'host' ? null : actor;
+  const moderator = me === game.players[0]?.id;
+  const voting = game.phase === 'vote';
+  const showOptions = voting || (game.phase === 'review' && moderator);
+  const card = game.phase === 'reveal' ? game.options[game.cardIndex] : null;
+  const nameOf = id => game.players.find(p => p.id === id).name;
+  return {
+    phase: game.phase, round: game.round, total: TOTAL,
+    players: game.players.map(({ id, name, score }) => ({ id, name, score })),
+    me, moderator, moderation: game.moderation,
+    prompt: game.round ? question(game).prompt : '', deadline: game.deadline,
+    submitted: game.responses.has(me), count: game.responses.size,
+    options: showOptions ? game.options.map(({ id, text, authors }) => ({
+      id, text, disabled: voting && authors.includes(me),
+    })) : [],
+    card: card ? {
+      kind: card.kind, text: card.text, authors: card.authors.map(nameOf),
+      voters: card.voters.map(nameOf), story: card.kind === 'truth' ? question(game).story : '',
+    } : null,
+  };
+}
