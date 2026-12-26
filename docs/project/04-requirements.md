@@ -27,14 +27,17 @@ Added 2026-12-26 · First playable iteration
 - **R3.2**: Prevent voting for your own bluff.
 - **R3.3**: Accept one private vote per player before voting time runs out.
 - **R3.4**: If anyone has fewer than three eligible choices, add plausible Romanian decoys to the shared ballot. No player earns bluff points for them.
+- **R3.5**: Number answers identically on phones and the wall. Keep the countdown visible while scrolling and the question easy to reopen.
 
 ## AC4: Reveal
 
 - **R4.1**: Award two points for spotting the truth.
 - **R4.2**: Award one point for each player fooled.
 - **R4.3**: Project bluffs that earned votes one by one, showing who fooled whom. Skip unpicked bluffs, then reveal the truth.
-- **R4.4**: Show scores after the truth each round and announce the winner after the final round.
+- **R4.4**: Show scores after each truth. In round five, announce all winners with the final scores, never on an earlier leaderboard.
 - **R4.5**: Phones never show a reveal or updated score before the projection does.
+- **R4.6**: Unfold each picked bluff like a paper slip: answer and voters first, then the author. Give the truth and the finale their own distinct illustrations.
+- **R4.7**: Mark each player's own score on their phone, separately from first place.
 
 ## AC5: Family play
 
@@ -55,6 +58,11 @@ Added 2026-12-26 · First playable iteration
 - **R5.12**: Choose a surprising fact with one verifiable answer. Record accepted variants, a reliable source and a one-sentence explanation for the reveal.
 - **R5.13**: Supply three believable but false alternatives. All four answers must fit the grammar, stay within 40 characters and give no clue by length or wording.
 
+## Graphics and motion
+
+- **R5.14**: Carry the cut-paper village and swallow into play. Show anonymous progress on the wall as answers arrive, without covering text or controls.
+- **R5.15**: Use short transitions between phases and one clear, playful reveal. Never replay animations on a routine refresh or interrupt typing, scrolling or voting.
+
 ## Non-functional
 
 - **NFR1**: One server keeps 12 phones and the projection in sync. Run it on the laptop over Wi-Fi without internet after setup, or on one Azure App Service instance.
@@ -62,3 +70,5 @@ Added 2026-12-26 · First playable iteration
 - **NFR5**: On phones, keep all 13 answers readable at 200% text size without clipping or horizontal scrolling. Use tap targets at least 44 × 44 CSS pixels.
 - **NFR6**: In both modes, use at least 4.5:1 text contrast and never rely on colour alone. Check projected results from the farthest seat.
 - **NFR7**: A player using a screen reader can join, bluff, vote and follow the reveal and scores entirely by phone.
+- **NFR8**: At 1366 × 768 and 1920 × 1080, keep the timer, progress and extra-time control visible with 13 answers of up to 40 characters each.
+- **NFR9**: Keep routine transitions under 300 ms. No flashing or endless motion. Reduced motion preserves every result without movement.
