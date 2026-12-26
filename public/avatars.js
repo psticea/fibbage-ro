@@ -89,11 +89,15 @@ export const animals = {
       + pair(oval(40, 63, 21, 22, cream, 3) + cut('M33 89l7 6 7-4', 'none', 3)) + beak,
   },
   frog: {
-    name: 'Broscuță',
-    art: cut('M16 60Q14 27 42 33L60 39 78 33Q106 27 104 60C142 112-22 112 16 60Z', '#78be69')
-      + pair(oval(41, 59, 15, 17, cream))
-      + cut('M30 79Q56 103 90 79Q61 91 30 79Z', red, 3)
-      + pair(oval(22, 75, 6, 4, pink)),
+    name: 'Broscuță flămândă',
+    art: cut('M14 61C10 32 36 21 60 41C81 20 109 32 105 61C133 114-17 118 14 61Z', '#78be69')
+      + pair(oval(21, 76, 6, 4, pink))
+      + cut('M27 79Q58 89 91 78Q59 119 27 79Z', ink, 3)
+      + cut('M45 91C76 71 73 115 99 94C107 85 119 98 106 107C75 127 67 99 45 91Z', '#ff6382', 3.5)
+      + cut('M58 91Q67 92 74 101', 'none', 2.5)
+      + cut('M105 94C79 87 99 71 105 94C109 70 126 85 105 94Z', '#bde8f4', 2.5)
+      + oval(105, 94, 7, 4.5, ink),
+    eyes: pair(oval(41, 59, 18, 18, cream, 3) + oval(49, 65, 7, 8, ink) + oval(47, 62, 2, 2, cream)),
   },
   hedgehog: {
     name: 'Arici',
@@ -124,10 +128,13 @@ export const hats = {
       + cut('M35 34v8m13-8v8m13-7v8m13-7v8m12-7v7', 'none', 3),
   },
   beret: {
-    name: 'Bască',
-    art: cut('M68 18 71 8', 'none', 6)
-      + cut('M31 45Q-5 40 28 23Q100-4 99 30Q97 39 87 41Z', '#cf3551')
-      + cut('M30 45 88 40', 'none', 6) + oval(39, 30, 7, 5, gold),
+    name: 'Hamburger',
+    art: cut('M29 31H91Q92 44 82 44H38Q27 44 29 31Z', '#f6a544')
+      + cut('M32 23H88C100 23 100 36 88 36H32C20 36 20 23 32 23Z', '#884a33', 3)
+      + cut('M30 21H90L73 40 60 29 42 32Z', gold, 2.5)
+      + cut('M31 16H90Q107 24 90 28Q81 23 74 28Q65 32 56 26Q46 22 39 28Q32 32 22 26Z', '#78be69', 3)
+      + cut('M28 20C31-3 88-5 92 20Z', '#f6a544')
+      + cut('M40 14l5-3m8 2 3-4m10 0 4 3m7 0 4 2', 'none', 2.5),
   },
   top: {
     name: 'Joben',
@@ -139,7 +146,12 @@ export const hats = {
 export const glasses = {
   none: { name: 'Fără ochelari', art: '' },
   round: { name: 'Rotunzi', art: pair(oval(41, 64, 15, 15, 'none', 5)) },
-  square: { name: 'Pătrați', art: pair(cut('M24 51H56V76H26Z', 'none', 5)) },
+  square: {
+    name: 'Ouă ochiuri',
+    art: pair(cut('M19 58Q20 46 34 49C47 39 58 51 54 62C61 77 45 85 34 79C18 83 11 69 19 58Z', 'white')
+      + oval(42, 64, 11, 11, '#ff9b18', 2.5) + oval(40, 62, 8, 8, gold)
+      + oval(37, 60, 3.5, 2.5, 'white')),
+  },
   sun: {
     name: 'De soare',
     art: pair(cut('M20 54H56Q57 77 41 78Q23 80 20 54Z', ink)
@@ -170,7 +182,8 @@ function svg(art, viewBox) {
 }
 
 export function portrait({ character, hat = 'none', glasses: frames = 'none' }) {
-  const face = animals[character].art + eyes + hats[hat].art;
+  const animal = animals[character];
+  const face = animal.art + (frames === 'none' ? animal.eyes ?? eyes : eyes) + hats[hat].art;
   return svg(face + (frames === 'none' ? '' : bridge + glasses[frames].art), '0 0 120 120');
 }
 
