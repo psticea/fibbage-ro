@@ -1,3 +1,5 @@
+import { createMusic } from './music.js';
+
 // Offset (ms), pitch (Hz), length (ms), optional landing pitch for the swallow.
 const cues = {
   lobby:    [[0, 440, 240], [108, 587, 145, 740]],
@@ -49,7 +51,11 @@ function synthesize(name) {
 
 const preference = 'vorba-vine.muted';
 let muted = false;
+let away = false;
 let context;
+let music;
+let scene;
+let pendingCue;
 let source;
 let frame;
 try {
@@ -58,22 +64,53 @@ try {
   console.warn('Nu putem citi preferința pentru sunet.', error);
 }
 
-function stop() {
-  cancelAnimationFrame(frame);
+function enabled() {
+  return !muted && !away && !document.hidden;
+}
+
+function stopCue() {
+  pendingCue = false;
   source?.stop();
   source = null;
 }
 
-document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-window.addEventListener('pagehide', stop);
+function syncMusic() {
+  if (!scene || !enabled() || context?.state !== 'running') {
+    music?.stop();
+    return;
+  }
+  try {
+    music ??= createMusic(context);
+    music.play(scene);
+  } catch (error) {
+    console.warn('Nu putem reda muzica.', error);
+  }
+}
+
+function pause() {
+  stopCue();
+  music?.stop();
+}
+
+function restore() {
+  if (context) unlockSound();
+}
+
+document.addEventListener('visibilitychange', () => document.hidden ? pause() : restore());
+window.addEventListener('pagehide', () => { away = true; pause(); });
+window.addEventListener('pageshow', () => { away = false; restore(); });
 
 export function unlockSound() {
-  if (muted || document.hidden || !window.AudioContext) return;
+  if (!enabled() || !window.AudioContext) return;
   try {
-    context ??= new AudioContext();
-    if (context.state === 'suspended') {
+    if (!context) {
+      context = new AudioContext();
+      context.onstatechange = syncMusic;
+    }
+    if (context.state !== 'running') {
       context.resume().catch(error => console.warn('Sunet blocat de browser.', error));
     }
+    syncMusic();
   } catch (error) {
     console.warn('Sunet indisponibil.', error);
   }
@@ -83,7 +120,7 @@ export function bindSoundControl(check) {
   check.checked = !muted;
   check.onchange = () => {
     muted = !check.checked;
-    if (muted) stop();
+    if (muted) pause();
     else unlockSound();
     try {
       localStorage.setItem(preference, String(muted));
@@ -93,24 +130,33 @@ export function bindSoundControl(check) {
   };
 }
 
-export function soundScene(name, target) {
-  stop();
-  if (!target || !context || muted || document.hidden) return;
+export function soundScene(name, target, announce) {
+  cancelAnimationFrame(frame);
+  stopCue();
+  if (!target) {
+    scene = null;
+    syncMusic();
+    return;
+  }
+  pendingCue = Boolean(announce && enabled() && context);
   // Follow the visible scene, including ties and reduced motion, not a second clock.
   function whenVisible() {
-    if (!target.isConnected || document.hidden) return;
+    if (!target.isConnected) return;
     const style = getComputedStyle(target);
     if (style.visibility !== 'visible' || Number(style.opacity) === 0) {
       if (target.getAnimations().length) frame = requestAnimationFrame(whenVisible);
       return;
     }
-    if (context.state !== 'running') return;
+    scene = name;
+    syncMusic();
+    if (!pendingCue || !enabled() || context.state !== 'running') return;
     try {
       const sound = context.createBufferSource();
       sound.buffer = synthesize(name);
       sound.connect(context.destination);
       sound.start();
       source = sound;
+      music?.duck(sound.buffer.duration);
     } catch (error) {
       console.warn('Nu putem reda sunetul.', error);
     }

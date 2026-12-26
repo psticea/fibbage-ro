@@ -10,9 +10,11 @@ let busy;
 let previous;
 let timer;
 
-screen.addEventListener('click', event => {
-  if (event.target.closest('.create, .host')) unlockSound();
-});
+function hostGesture(event) {
+  if (screen.classList.contains('host') || event.target.closest('.create')) unlockSound();
+}
+document.addEventListener('click', hostGesture);
+document.addEventListener('keydown', hostGesture);
 
 function el(tag, className, ...children) {
   const node = document.createElement(tag);
@@ -723,9 +725,8 @@ export function render(state, dispatch) {
     if (game && ['bluff', 'vote', 'review'].includes(phase) && !game.submitted) {
       notice.textContent = screen.querySelector('.play label, .play h2, .review-panel p, .message')?.innerText || '';
     }
-    const audible = role === 'host' && previous && !state.silent;
-    soundScene(scene?.stage || phase, audible && screen.querySelector(
-      '.lobby-layout, .play, .bluff-list, .truth, .scores .results, .award'));
+    soundScene(scene?.stage || phase, role === 'host' && screen.querySelector(
+      '.lobby-layout, .play, .bluff-list, .truth, .scores .results, .award'), previous && !state.silent);
     previous = key;
   }
   if (game?.sets) updateSetPicker(game);

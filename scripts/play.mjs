@@ -24,6 +24,19 @@ async function screen(width, height, phone = false) {
     if (message.type() === 'error') errors.push(message.text());
   });
   await page.addInitScript(() => {
+    // Meter each music mix at the speakers, separately from the direct, short cues.
+    window.mixes = [];
+    const { connect } = GainNode.prototype;
+    GainNode.prototype.connect = function (target, ...args) {
+      if (target === this.context.destination) {
+        const meter = this.context.createAnalyser();
+        meter.fftSize = 4096;
+        window.mixes.push(meter);
+        connect.call(this, meter);
+        return meter.connect(target);
+      }
+      return connect.call(this, target, ...args);
+    };
     // Observe actual Web Audio output, not just the UI's intent to play a cue.
     window.cues = [];
     let playing;
@@ -53,6 +66,17 @@ async function screen(width, height, phone = false) {
 
 async function checkCues(page, expected) {
   assert.deepEqual(await page.evaluate(() => window.cues.splice(0)), expected);
+}
+
+async function checkMusic(page, starts, audible = starts > 0) {
+  await page.waitForFunction(({ starts, audible }) => window.mixes.length >= starts &&
+    window.mixes.every((meter, i) => {
+      const samples = new Float32Array(meter.fftSize);
+      meter.getFloatTimeDomainData(samples);
+      const peak = samples.reduce((max, value) => Math.max(max, Math.abs(value)), 0);
+      return audible && i === starts - 1 ? peak > .001 && peak < .15 : peak === 0;
+    }), { starts, audible });
+  assert.equal(await page.evaluate(() => window.mixes.length), starts, 'Music restarted or layered');
 }
 
 async function fits(page) {
@@ -171,6 +195,7 @@ try {
   const names = ['Ana', 'Toma', 'Ștefan'];
   await wall.goto(origin);
   await checkCues(wall, []);
+  await checkMusic(wall, 0);
   await wall.locator('.create').click();
   const qr = wall.locator('img[src*="/api/qr"]');
   await qr.waitFor();
@@ -180,17 +205,37 @@ try {
   const sound = wall.getByRole('checkbox', { name: 'Sunet', exact: true });
   await wall.waitForFunction(() => window.cues.length);
   await checkCues(wall, ['lobby']);
+  await checkMusic(wall, 1);
+  await wall.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await checkMusic(wall, 1, false);
+  await wall.evaluate(() => {
+    window.dispatchEvent(new Event('pagehide'));
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await checkMusic(wall, 1, false);
+  await wall.evaluate(() => {
+    window.dispatchEvent(new Event('pageshow'));
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await checkMusic(wall, 2);
   const target = await sound.locator('..').boundingBox();
   assert.ok(target.width >= 44 && target.height >= 44);
   await sound.press('Space');
   assert.ok(!await sound.isChecked());
+  await checkMusic(wall, 2, false);
   assert.equal(await picker.locator('option').count(), 11);
   await picker.selectOption('11');
   await wall.locator('#question-set:enabled').waitFor();
   await wall.reload();
   assert.equal(await picker.inputValue(), '11');
   assert.ok(!await sound.isChecked());
+  await checkMusic(wall, 0);
   await sound.check();
+  await checkMusic(wall, 1);
   await Promise.all(phones.map(async (page, i) => {
     await page.goto(i ? `${origin}/?code=${code}` : origin);
     if (!i) await page.locator('#code').fill(code);
@@ -242,6 +287,8 @@ try {
   await pick('Șapcă').check();
   await confirm(first);
   await wall.locator('.names .ready').filter({ hasText: names[0] }).getByRole('img', { name: chosen }).waitFor();
+  await checkMusic(wall, 1);
+  await Promise.all(phones.map(page => checkMusic(page, 0)));
   await wall.locator('.start').click();
   const seen = new Set();
   for (let round = 1; round <= 6; round++) {
@@ -254,7 +301,14 @@ try {
     assert.ok(q, `Missing prompt: ${text}`);
     assert.ok(!seen.has(q.prompt), 'Repeat on replay');
     seen.add(q.prompt);
-    if (round === 6) break;
+    if (round === 6) {
+      await wall.waitForFunction(() => window.cues.includes('bluff'));
+      await checkCues(wall, ['bluff']);
+      await checkMusic(wall, 1);
+      await sound.uncheck();
+      await checkMusic(wall, 1, false);
+      break;
+    }
     if (round === 4) await wall.emulateMedia({ reducedMotion: 'reduce' });
     if (round === 5) await wall.emulateMedia({ reducedMotion: 'no-preference' });
     if (round === 1) {
@@ -274,6 +328,7 @@ try {
     }
     await wall.waitForFunction(() => window.cues.includes('vote'));
     await checkCues(wall, ['bluff', 'vote']);
+    await checkMusic(wall, 1);
     const picks = round === 1 ? [answers[1], answers[0], answers[0]]
       : round === 2 ? [q.answer, q.answer, answers[0]]
       : [q.answer, round === 3 ? q.answer : answers[0], q.answer];
@@ -340,6 +395,7 @@ try {
     const cues = [];
     if (![2, 3].includes(round)) cues.push('bluffs');
     await checkCues(wall, [...cues, 'truth', round === 5 ? 'finished' : 'scores']);
+    await checkMusic(wall, 1);
     await readable(first, '.personal strong, .personal h1', 18);
     assert.equal(await first.locator('.personal h1').innerText(), 'Locul 1');
     assert.deepEqual(await first.locator('.personal strong').allInnerTexts(),
@@ -353,6 +409,9 @@ try {
       await wall.reload();
       await wall.locator('.results .primary:enabled').waitFor();
       assert.equal(await wall.locator('.counting').count(), 0);
+      await checkMusic(wall, 0);
+      await wall.locator('h1').click();
+      await checkMusic(wall, 1);
       await third.locator('.recap summary').click();
       assert.equal(await third.locator('.recap li').count(), 3);
       await third.locator('.recap').getByText(q.story).waitFor();
@@ -369,7 +428,6 @@ try {
       assert.match(await picker.locator('option[value="11"]').innerText(), /test.*5 întrebări.*1 joc$/);
       await picker.selectOption('06');
       await wall.locator('#question-set:enabled').waitFor();
-      await sound.uncheck();
     }
     await wall.locator('.results .primary').click();
     if (round === 1) {
@@ -423,6 +481,7 @@ try {
   }));
   await wall.locator('.host.review').waitFor();
   await wall.waitForFunction(() => window.cues.includes('review'));
+  await checkMusic(wall, 1);
   await first.locator('.review-panel .primary').click();
   await wall.locator('.choice').nth(12).waitFor();
   for (const [width, height, minimum] of [[1920, 1080, 28], [1366, 768, 22]]) {
@@ -440,6 +499,7 @@ try {
   await Promise.all(family.map((page, i) =>
     page.locator('button.choice').filter({ hasText: entries[(i + 1) % family.length] }).click()));
   await wall.locator('.bluff-list .author').last().waitFor();
+  await checkMusic(wall, 1);
   assert.equal(await wall.locator('.bluff-list tbody tr').count(), 12);
   assert.equal(await wall.locator('.bluff-list .writer .avatar').count(), 12);
   await first.locator('.recap summary').waitFor();
@@ -459,8 +519,17 @@ try {
   await narrow.locator('.personal').waitFor();
   await checkCues(wall, ['scores']);
   await Promise.all(family.map(page => checkCues(page, [])));
+  await Promise.all(family.map(page => checkMusic(page, 0)));
   assert.equal(await wall.locator('.standings li').count(), 12);
   await readable(wall, '.standings strong, .gain', 22, true);
+  await Promise.all(family.map(page => page.close()));
+  await wall.getByRole('button', { name: 'Joc nou', exact: true }).click();
+  await wall.getByRole('button', { name: 'Creează o cameră nouă' }).click();
+  await checkMusic(wall, 1);
+  await wall.getByRole('button', { name: 'Ieși din cameră' }).click();
+  await wall.locator('dialog button[value="leave"]').click();
+  await wall.locator('.create').waitFor();
+  await checkMusic(wall, 1, false);
   assert.deepEqual(errors, []);
   console.log('Five rounds, reconnect, scores, replay, restart and a 12-player reveal passed.');
 } finally {
