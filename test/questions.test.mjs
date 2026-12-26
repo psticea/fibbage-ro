@@ -37,6 +37,9 @@ for (const [answer, equivalents, bluff] of [
     const game = createGame([question, ...questions.filter(q => q !== question)], () => 0.999);
     const entries = [...equivalents, bluff];
     entries.forEach((_, i) => join(game, `p${i}`, `Jucător ${i}`));
+    for (const { id, avatar } of game.players) {
+      act(game, id, { type: 'avatar', value: { ...avatar, ready: true } }, 0);
+    }
     act(game, 'host', { type: 'start' }, 0);
 
     equivalents.forEach((value, i) => {

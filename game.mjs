@@ -2,6 +2,8 @@
 // Reading what the family will believe matters: even two identical bluffs can both score.
 // The room guesses who wrote the most convincing bluff. The host opens that slip, then the scores.
 // With moderation on, the first phone can remove entries before approving the ballot.
+import { animals, hats, glasses } from './public/avatars.js';
+
 const TOTAL = 5;
 const durations = { bluff: 90_000, review: 60_000, vote: 60_000 };
 
@@ -61,7 +63,10 @@ export function join(game, id, name) {
   if (game.players.some(p => key(p.name) === key(text))) {
     throw new Error('Acest nume este deja folosit.');
   }
-  game.players.push({ id, name: text, score: 0 });
+  const pick = choices => choices[Math.floor(game.random() * choices.length)];
+  const unused = Object.keys(animals).filter(key => !game.players.some(p => p.avatar.character === key));
+  const avatar = { character: pick(unused), hat: pick(Object.keys(hats)), glasses: pick(Object.keys(glasses)) };
+  game.players.push({ id, name: text, score: 0, avatar, ready: false });
 }
 
 function question(game) {
@@ -195,6 +200,7 @@ export function act(game, actor, action, now) {
     }
     if (type === 'start' && game.phase === 'lobby') {
       if (game.players.length < 2) throw new Error('Este nevoie de cel puțin doi jucători.');
+      if (!game.players.every(p => p.ready)) throw new Error('Nu toți jucătorii sunt gata.');
       return startRound(game, now);
     }
     if (type === 'extend' && game.deadline !== null) {
@@ -208,6 +214,16 @@ export function act(game, actor, action, now) {
       for (const player of game.players) player.score = 0;
       return startRound(game, now);
     }
+  } else if (game.phase === 'lobby' && type === 'avatar') {
+    const { character, hat, glasses: frames, ready } = value ?? {};
+    const valid = (choices, key) => typeof key === 'string' && Object.hasOwn(choices, key);
+    if (!valid(animals, character) || !valid(hats, hat) || !valid(glasses, frames) || typeof ready !== 'boolean') {
+      throw new Error('Alege un personaj și accesorii din listă.');
+    }
+    const player = game.players.find(p => p.id === actor);
+    player.avatar = { character, hat, glasses: frames };
+    player.ready = ready;
+    return;
   } else if (game.phase === 'review' && actor === game.players[0].id) {
     if (type === 'approve') {
       const approved = game.options.filter(option => option.authors.length);
@@ -246,7 +262,9 @@ export function view(game, actor) {
   const nameOf = id => game.players.find(p => p.id === id).name;
   return {
     phase: game.phase, round: game.round, total: TOTAL,
-    players: game.players.map(({ id, name, score }) => ({ id, name, score })),
+    players: game.players.map(({ id, name, score, avatar, ready }) => ({
+      id, name, score, avatar: { ...avatar }, ready,
+    })),
     me, moderator, moderation: game.moderation,
     prompt: game.round ? question(game).prompt : '', deadline: game.deadline,
     duration: game.deadline === null ? null : game.deadline - game.startedAt,

@@ -1,3 +1,5 @@
+import { animals, hats, glasses, portrait, thumbnail } from './avatars.js';
+
 const screen = document.querySelector('#screen');
 const notice = document.querySelector('#notice');
 const error = document.querySelector('#error');
@@ -96,23 +98,102 @@ exit.onclose = () => {
   if (['create', 'switch', 'leave'].includes(exit.returnValue) && !busy) send(exit.returnValue);
 };
 
-function roster(game) {
-  const list = el('ul', 'names');
-  for (const player of game.players) {
-    list.append(el('li', player.id === game.me ? 'me' : '', player.name,
-      player.id === game.me ? ' (tu)' : ''));
+function avatarImage(avatar) {
+  const image = el('span', 'avatar', portrait(avatar));
+  image.setAttribute('role', 'img');
+  image.setAttribute('aria-label', [animals[avatar.character], hats[avatar.hat], glasses[avatar.glasses]]
+    .map(option => option.name).join(', '));
+  return image;
+}
+
+const groups = [
+  ['character', 'Personaj', animals],
+  ['hat', 'Pălării', hats],
+  ['glasses', 'Ochelari', glasses],
+];
+
+function picker() {
+  const form = el('form', 'picker', el('div', 'preview'));
+  for (const [key, title, choices] of groups) {
+    const row = el('div', 'swatches');
+    const legend = el('legend', '', title, el('span', 'selection'));
+    for (const [id, { name }] of Object.entries(choices)) {
+      const radio = el('input');
+      radio.type = 'radio';
+      radio.name = key;
+      radio.value = id;
+      radio.setAttribute('aria-label', name);
+      const label = el('label', '', radio, thumbnail(choices, id));
+      label.title = name;
+      row.append(label);
+    }
+    form.append(el('fieldset', '', legend, row));
   }
-  return list;
+  const toggle = button('Sunt gata!', null, 'primary');
+  form.append(el('p', 'confirmation'), toggle);
+  form.onchange = () => {
+    const avatar = Object.fromEntries(new FormData(form));
+    preview(form, avatar);
+    send('avatar', { ...avatar, ready: false });
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!busy) send('avatar', { ...Object.fromEntries(new FormData(form)), ready: !form.classList.contains('ready') });
+  };
+  return form;
+}
+
+function preview(form, avatar) {
+  const image = form.querySelector('.preview');
+  const key = JSON.stringify(avatar);
+  if (image.dataset.avatar === key) return;
+  image.dataset.avatar = key;
+  image.replaceChildren(avatarImage(avatar));
+  for (const [key, , choices] of groups) {
+    const radios = form.elements.namedItem(key);
+    radios.value = avatar[key];
+    radios[0].closest('fieldset').querySelector('.selection').textContent = `: ${choices[avatar[key]].name}`;
+  }
+}
+
+function updatePicker(me) {
+  const form = screen.querySelector('.picker');
+  preview(form, me.avatar);
+  if (form.classList.contains('ready') === me.ready) return;
+  form.classList.toggle('ready', me.ready);
+  const confirmation = me.ready ? 'Ești gata! Gazda dă startul de pe laptop.' : '';
+  form.querySelector('.confirmation').textContent = confirmation;
+  notice.textContent = confirmation;
+  const toggle = form.querySelector('button');
+  toggle.textContent = me.ready ? 'Schimbă avatarul' : 'Sunt gata!';
+  toggle.classList.toggle('primary', !me.ready);
+  if (me.ready && form.contains(document.activeElement)) toggle.focus();
+  if (!me.ready && toggle === document.activeElement) form.querySelector('input:checked').focus();
+}
+
+function updateRoster(game) {
+  const list = screen.querySelector('.names');
+  const key = JSON.stringify(game.players);
+  if (list.dataset.roster === key) return;
+  list.dataset.roster = key;
+  list.replaceChildren();
+  for (const { id, name, avatar, ready } of game.players) {
+    const row = el('li', id === game.me ? 'me' : '', avatarImage(avatar),
+      el('span', '', name + (id === game.me ? ' (tu)' : '')),
+      el('small', '', ready ? 'Gata' : 'Încă alege'));
+    row.classList.toggle('ready', ready);
+    list.append(row);
+  }
 }
 
 function lobby(state, host) {
   const { game, code, joinUrl } = state;
-  const people = el('section', 'people', el('h2', 'total'), roster(game));
+  const people = el('section', 'people', el('h2', 'total'), el('ul', 'names'));
   people.querySelector('h2').setAttribute('aria-live', 'polite');
   if (!host) {
     const me = game.players.find(p => p.id === game.me);
     return el('div', 'waiting', el('h1', '', `Salut, ${me.name}!`),
-      el('p', '', 'Gazda dă startul de pe laptop.'),
+      picker(),
       el('p', 'moderator-note'), people,
       el('p', 'rules', 'Inventează un răspuns credibil. Apoi ghicește adevărul dintre toate răspunsurile.'),
       points());
@@ -146,14 +227,11 @@ function lobbyTitle(size) {
 
 function updateLobby(game) {
   const size = game.players.length;
+  const ready = game.players.filter(p => p.ready).length;
   const total = screen.querySelector('.total');
-  const label = `${size} din 12 jucători`;
+  const label = `${size} din 12 jucători${size ? ` · ${ready} gata` : ''}`;
   if (total.textContent !== label) total.textContent = label;
-  const names = screen.querySelector('.names');
-  if (names.childElementCount !== size || [...names.children].some((item, i) =>
-    item.textContent !== game.players[i].name + (game.players[i].id === game.me ? ' (tu)' : ''))) {
-    names.replaceWith(roster(game));
-  }
+  updateRoster(game);
   const check = screen.querySelector('#moderation');
   const note = screen.querySelector('.moderator-note');
   if (check) {
@@ -161,12 +239,13 @@ function updateLobby(game) {
     const title = lobbyTitle(size);
     if (heading.textContent !== title) heading.textContent = title;
     check.checked = game.moderation;
-    screen.querySelector('.start').disabled = size < 2;
+    screen.querySelector('.start').disabled = size < 2 || ready !== size;
     note.textContent = size
       ? `Doar ${game.players[0].name} poate verifica răspunsurile pe telefon.`
       : 'Ca să verifici răspunsurile în privat, intră primul de pe telefonul tău.';
     if (size < 2) note.append(' E nevoie de cel puțin 2 jucători.');
   } else {
+    if (!busy) updatePicker(game.players.find(p => p.id === game.me));
     note.textContent = game.moderator && game.moderation
       ? 'Tu verifici răspunsurile înainte de vot, doar pe telefonul tău.' : '';
   }
@@ -414,9 +493,9 @@ function scores(game, host) {
   if (final && winners.length > 1) result.append(el('p', 'winners', winners.map(p => p.name).join(', ')));
   const list = el('ol', 'standings paper');
   let place;
-  players.forEach(({ id, name, score }, index) => {
+  players.forEach(({ id, name, score, avatar }, index) => {
     if (!index || players[index - 1].score !== score) place = index + 1;
-    const row = el('li', place === 1 ? 'first' : '', el('b', '', `${place}.`),
+    const row = el('li', place === 1 ? 'first' : '', el('b', '', `${place}.`), avatarImage(avatar),
       el('span', '', name + (game.me === id ? ' (tu)' : '')), el('strong', '', `${score} p.`));
     if (game.me === id) row.classList.add('me');
     list.append(row);

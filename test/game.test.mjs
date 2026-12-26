@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { act, createGame, join, shown, tick, view } from '../game.mjs';
+import { animals, hats, glasses } from '../public/avatars.js';
 
 const deck = Array.from({ length: 10 }, (_, i) => ({
   prompt: `Întrebarea ${i}: lipsește ___.`,
@@ -14,7 +15,12 @@ const deck = Array.from({ length: 10 }, (_, i) => ({
 function room(size, random = () => 0.999) {
   const game = createGame(deck, random);
   for (let i = 0; i < size; i++) join(game, `p${i}`, `Nume ${i}`);
+  for (const player of game.players) ready(game, player);
   return game;
+}
+
+function ready(game, player) {
+  act(game, player.id, { type: 'avatar', value: { ...player.avatar, ready: true } }, 0);
 }
 
 function host(game, type, now = 0, value) {
@@ -59,6 +65,8 @@ test('the laptop is not a player; the lobby accepts up to 12 distinct phone play
   assert.throws(() => host(game, 'moderation', 0, 'false'));
   assert.throws(() => host(game, 'next'));
   assert.throws(() => host(game, 'replay'));
+  assert.equal(new Set(game.players.map(p => p.avatar.character)).size, 12);
+  for (const player of game.players) ready(game, player);
   host(game, 'start');
   assert.throws(() => host(game, 'start'));
   assert.throws(() => host(game, 'moderation', 0, true));
@@ -66,6 +74,36 @@ test('the laptop is not a player; the lobby accepts up to 12 distinct phone play
   assert.throws(() => submit(game, 12, 'Ana'));
   assert.throws(() => host(game, 'bluff', 0, 'Ana'));
   assert.equal(screen(game).players.length, 12);
+});
+
+test('phones get random usable avatars and all must confirm, including after editing again', () => {
+  const game = room(0, seeded(42));
+  join(game, 'p0', 'Ana');
+  join(game, 'p1', 'Dan');
+  const [ana, dan] = screen(game).players;
+  assert.equal(ana.ready, false);
+  assert.ok(Object.hasOwn(animals, ana.avatar.character));
+  assert.ok(Object.hasOwn(hats, ana.avatar.hat));
+  assert.ok(Object.hasOwn(glasses, ana.avatar.glasses));
+  assert.notDeepEqual(ana.avatar, room(1, seeded(89)).players[0].avatar);
+  ready(game, dan);
+  assert.throws(() => host(game, 'start'), /gata/);
+  const avatar = { character: 'owl', hat: 'straw', glasses: 'heart' };
+  const choose = changes => act(game, 'p0', { type: 'avatar', value: { ...avatar, ready: true, ...changes } }, 0);
+  for (const invalid of [{ hat: 'heart' }, { glasses: 'straw' }, { character: 'constructor' },
+    { glasses: ['sun'] }, { hat: null }, { ready: 'true' }]) {
+    assert.throws(() => choose(invalid), /personaj/);
+  }
+  assert.throws(() => host(game, 'avatar', 0, { ...avatar, ready: true }));
+  assert.deepEqual(screen(game).players[0], ana);
+  choose();
+  assert.deepEqual(screen(game).players[0], { ...ana, avatar, ready: true });
+  choose({ ready: false });
+  assert.throws(() => host(game, 'start'), /gata/);
+  choose({ hat: 'none' });
+  assert.deepEqual(view(game, 'p1').players[0].avatar, { ...avatar, hat: 'none' });
+  host(game, 'start');
+  assert.throws(() => choose({ glasses: 'none' }));
 });
 
 test('reject invalid decks that cannot supply distinct choices', () => {
@@ -317,6 +355,7 @@ test('a removed guess matching a curated decoy stays out when other decoys suffi
 
 test('five rounds finish with tied winners, then replay uses only the other five prompts', () => {
   const game = room(2);
+  const players = screen(game).players;
   host(game, 'start');
   for (let i = 0; i < 10; i++) {
     assert.equal(screen(game).round, i % 5 + 1);
@@ -335,7 +374,7 @@ test('five rounds finish with tied winners, then replay uses only the other five
       assert.deepEqual(scores(game), [10, 10]);
       assert.throws(() => host(game, 'next'));
       host(game, 'replay');
-      assert.deepEqual(scores(game), [0, 0]);
+      assert.deepEqual(screen(game).players, players);
       assert.equal(view(game, 'p0').me, 'p0');
     } else {
       assert.equal(screen(game).phase, 'scores');

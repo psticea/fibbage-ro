@@ -9,6 +9,8 @@ let timer;
 let polling;
 let lastView;
 let reconnecting = false;
+let savingAvatar = false;
+let queuedAction;
 
 function draw() {
   render({ ...state }, send);
@@ -98,6 +100,11 @@ async function acknowledgeProjection(controller) {
 
 async function send(type, value) {
   if (state.busy) return;
+  // Keep the picker responsive. Each change (including Ready) carries all three choices.
+  if (savingAvatar) {
+    queuedAction = { type, value };
+    return;
+  }
   clearTimeout(timer);
   polling?.abort();
   if (type === 'switch') {
@@ -118,7 +125,8 @@ async function send(type, value) {
   const sync = type === 'sync' || type === 'shown';
   const previous = lastView;
   const error = state.error;
-  if (!sync) {
+  savingAvatar = type === 'avatar' && !value.ready;
+  if (!sync && !savingAvatar) {
     state.busy = true;
     state.error = '';
     draw();
@@ -138,6 +146,12 @@ async function send(type, value) {
     clearTimeout(timeout);
     if (controller === polling) {
       state.busy = false;
+      savingAvatar = false;
+      if (queuedAction) {
+        const next = queuedAction;
+        queuedAction = null;
+        if (state.game?.phase === 'lobby') return send(next.type, next.value);
+      }
       if (!sync || previous !== lastView || error !== state.error || !state.game) draw();
       if (acknowledge) acknowledgeProjection(controller);
       else if (session) timer = setTimeout(() => send('sync'), 750);

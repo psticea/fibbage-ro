@@ -39,6 +39,18 @@ test('one projected room and twelve private phones stay in sync', async t => {
   await all((phone, i) => send(phone, 'join', `Jucător ${i}`));
   await send({ code }, 'join', 'În plus', 400);
   await send({ code }, 'sync', null, 401);
+  await send(host, 'start', null, 400);
+  const me = phone => phone.game.players.find(p => p.id === phone.game.me);
+  const avatar = { character: 'rabbit', hat: 'cap', glasses: 'round' };
+  await send(phones[0], 'avatar', { ...avatar, ready: false });
+  const rejoined = { ticket: phones[0].ticket, code };
+  await send(rejoined, 'sync');
+  assert.deepEqual(me(rejoined).avatar, avatar);
+  assert.equal(me(rejoined).ready, false);
+  await all(phone => send(phone, 'avatar', { ...me(phone).avatar, ready: true }));
+  await send(rejoined, 'sync');
+  assert.equal(me(rejoined).ready, true);
+  assert.deepEqual(me(rejoined).avatar, avatar);
   await send(host, 'start');
   assert.equal(host.game.players.length, 12);
   const { answer, story } = questions.find(q => q.prompt === host.game.prompt);
@@ -110,6 +122,7 @@ test('one projected room and twelve private phones stay in sync', async t => {
   for (const { name, score } of phones[0].game.players) {
     assert.equal(score, name === 'Jucător 1' ? 1 : name === 'Jucător 2' ? 0 : 2);
   }
+  assert.deepEqual(me(phones[0]).avatar, avatar);
   const replacement = await send(host, 'create');
   assert.notEqual(replacement.code, code);
   assert.equal(replacement.game.phase, 'lobby');

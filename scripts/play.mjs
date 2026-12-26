@@ -58,7 +58,45 @@ try {
   for (const [i, page] of phones.entries()) {
     await page.locator('.entry .primary').click();
     await wall.getByText(names[i], { exact: true }).first().waitFor();
+    await page.getByRole('button', { name: 'Sunt gata!' }).waitFor();
+    assert.ok(await wall.locator('.start').isDisabled());
+    assert.ok(await page.locator('.picker input').evaluateAll(inputs =>
+      inputs.length === 24 && inputs.every(input => {
+        const { width, height } = input.getBoundingClientRect();
+        return width >= 44 && height >= 44;
+      })));
+    await fits(page);
   }
+  const pick = name => first.getByRole('radio', { name, exact: true });
+  const confirm = page => page.getByRole('button', { name: 'Sunt gata!' }).click();
+  const change = first.getByRole('button', { name: 'Schimbă avatarul' });
+  const chosen = 'Bufniță, Șapcă, Rotunzi';
+  await pick('Bufniță').check();
+  await pick('Șapcă').check();
+  await pick('Rotunzi').check();
+  await pick('Rotunzi').focus();
+  await confirm(second);
+  await first.locator('.names .ready').waitFor();
+  assert.ok(await pick('Rotunzi').evaluate(input => input === document.activeElement));
+  assert.equal(await first.locator('.preview .avatar').getAttribute('aria-label'), chosen);
+  await first.reload();
+  for (const name of ['Bufniță', 'Șapcă', 'Rotunzi']) assert.ok(await pick(name).isChecked());
+  await Promise.all([confirm(first), confirm(third)]);
+  await change.waitFor();
+  await first.reload();
+  await change.waitFor();
+  await wall.locator('.start:enabled').waitFor();
+  await change.click();
+  await wall.locator('.start:disabled').waitFor();
+  await pick('Fără ochelari').check();
+  assert.ok(await pick('Șapcă').isChecked());
+  await pick('Fără ochelari').press('ArrowRight');
+  assert.ok(await pick('Rotunzi').isChecked());
+  await pick('Fără pălărie').check();
+  assert.ok(await pick('Rotunzi').isChecked());
+  await pick('Șapcă').check();
+  await confirm(first);
+  await wall.locator('.names .ready').filter({ hasText: names[0] }).getByRole('img', { name: chosen }).waitFor();
   await wall.locator('.start').click();
   const seen = new Set();
   for (let round = 1; round <= 6; round++) {
@@ -93,6 +131,7 @@ try {
       const options = page.locator('button.choice');
       await options.first().waitFor();
       assert.equal(await options.count(), 4);
+      assert.equal(await page.locator('.choices .avatar').count(), 0);
       assert.ok(await options.filter({ hasText: answers[i] }).isDisabled());
       await fits(page);
       await options.filter({ hasText: picks[i] }).click();
@@ -131,6 +170,8 @@ try {
     await third.getByText(q.story, { exact: false }).first().waitFor();
     await wall.locator('.result .primary').click();
     await wall.locator('.standings').first().waitFor();
+    await wall.locator('.standings li').filter({ hasText: names[0] }).getByRole('img', { name: chosen }).waitFor();
+    await first.locator('.standings .me').getByRole('img', { name: chosen }).waitFor();
     await fits(wall);
     if (round === 1) {
       await third.locator('.standings').waitFor();
@@ -150,8 +191,8 @@ try {
   }
   await wall.getByRole('button', { name: 'Joc nou', exact: true }).click();
   await wall.getByRole('button', { name: 'Rămân în joc' }).click();
-  await first.locator('#bluff').waitFor();
   await Promise.all(phones.map(async page => {
+    await page.locator('#bluff').waitFor();
     await page.getByRole('button', { name: 'Schimbă camera' }).click();
     await page.locator('dialog button[value="switch"]').click();
     await page.locator('#code').waitFor();
@@ -167,13 +208,17 @@ try {
   await first.goto(`${origin}/?code=${fresh}`);
   await first.locator('#name').fill(names[0]);
   await first.locator('.entry .primary').click();
+  await confirm(first);
+  await change.waitFor();
   await wall.locator('.names').getByText(names[0], { exact: true }).waitFor();
+  assert.ok(await wall.locator('.start').isDisabled());
   await wall.setViewportSize({ width: 1366, height: 768 });
   const family = [...phones, ...await Promise.all(Array.from({ length: 9 }, () => screen(360, 780, true)))];
   await Promise.all(family.slice(1).map(async (page, i) => {
     await page.goto(`${origin}/?code=${fresh}`);
     await page.locator('#name').fill(`Jucător ${i + 2}`);
     await page.locator('.entry .primary').click();
+    await confirm(page);
   }));
   await wall.getByText('Suntem toți!').waitFor();
   await wall.locator('.start').click();
