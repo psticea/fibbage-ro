@@ -22,7 +22,36 @@ async function screen(width, height, phone = false) {
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
   });
+  await page.addInitScript(() => {
+    // Observe actual Web Audio output, not just the UI's intent to play a cue.
+    window.cues = [];
+    let playing;
+    const { start, stop } = AudioBufferSourceNode.prototype;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      const screen = document.querySelector('#screen');
+      const scene = screen.querySelector('.result')?.classList[1].slice(6) || screen.classList[1];
+      const beat = screen.querySelector('.award, .scene-guess .author, .scene-author .author, .truth');
+      if (beat && !beat.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
+        window.cues.push('too early');
+      }
+      if (playing && playing.end > this.context.currentTime) window.cues.push('overlap');
+      const samples = this.buffer.getChannelData(0);
+      const peak = samples.reduce((max, value) => Math.max(max, Math.abs(value)), 0);
+      if (peak < .01 || peak > .15 || this.buffer.duration > .85) window.cues.push('bad level or length');
+      start.apply(this, args);
+      playing = { source: this, end: this.context.currentTime + this.buffer.duration };
+      window.cues.push(scene);
+    };
+    AudioBufferSourceNode.prototype.stop = function (...args) {
+      if (playing?.source === this) playing = null;
+      stop.apply(this, args);
+    };
+  });
   return page;
+}
+
+async function checkCues(page, expected) {
+  assert.deepEqual(await page.evaluate(() => window.cues.splice(0)), expected);
 }
 
 async function fits(page) {
@@ -56,17 +85,27 @@ try {
   await third.emulateMedia({ reducedMotion: 'reduce' });
   const names = ['Ana', 'Toma', 'Ștefan'];
   await wall.goto(origin);
+  await checkCues(wall, []);
   await wall.locator('.create').click();
   const qr = wall.locator('img[src*="/api/qr"]');
   await qr.waitFor();
   const code = new URL(await qr.getAttribute('src'), origin).searchParams.get('code');
   assert.match(code, /^[A-Z]{4}$/);
   const picker = wall.locator('#question-set');
+  const sound = wall.getByRole('checkbox', { name: 'Sunet', exact: true });
+  await wall.waitForFunction(() => window.cues.length);
+  await checkCues(wall, ['lobby']);
+  const target = await sound.locator('..').boundingBox();
+  assert.ok(target.width >= 44 && target.height >= 44);
+  await sound.press('Space');
+  assert.ok(!await sound.isChecked());
   assert.equal(await picker.locator('option').count(), 11);
   await picker.selectOption('11');
   await wall.locator('#question-set:enabled').waitFor();
   await wall.reload();
   assert.equal(await picker.inputValue(), '11');
+  assert.ok(!await sound.isChecked());
+  await sound.check();
   const sets = loadQuestionSets();
   await Promise.all(phones.map(async (page, i) => {
     await page.goto(i ? `${origin}/?code=${code}` : origin);
@@ -149,6 +188,8 @@ try {
       await input.waitFor({ state: 'hidden' });
       if (round === 1 && !i) await page.reload();
     }
+    await wall.waitForFunction(() => window.cues.includes('vote'));
+    await checkCues(wall, ['bluff', 'vote']);
     const picks = round === 1 ? [answers[1], answers[0], answers[0]]
       : round === 2 ? [q.answer, q.answer, answers[0]]
       : [q.answer, round === 3 ? q.answer : answers[0], q.answer];
@@ -170,14 +211,15 @@ try {
     }
     if (round !== 3) {
       const open = wall.getByRole('button', { name: 'Deschide biletul' });
+      if (round === 2) {
+        // Reconnect before the first flap opens and the wall acknowledges the reveal.
+        await wall.waitForFunction(() => document.querySelector('.scene-guess'));
+        await wall.reload();
+        await third.reload();
+      }
       await open.waitFor();
       assert.ok(await open.isDisabled());
       await wall.locator('.scene-guess').getByText('Cine a inventat asta?').waitFor();
-      if (round === 2) {
-        await wall.reload();
-        await open.waitFor();
-        await third.reload();
-      }
       if (round !== 1) await third.locator('.recap summary').click();
       await third.locator('.pending').getByText(answers[0], { exact: false }).waitFor();
       assert.ok(await wall.locator('.result').evaluate(panel =>
@@ -203,6 +245,11 @@ try {
     await wall.locator('.standings').first().waitFor();
     await wall.locator('.standings li').filter({ hasText: names[0] }).getByRole('img', { name: chosen }).waitFor();
     await first.locator('.standings .me').getByRole('img', { name: chosen }).waitFor();
+    const cues = [];
+    if (round === 1) cues.push('bluffs');
+    if (![2, 3].includes(round)) cues.push('guess');
+    if (round !== 3) cues.push('author');
+    await checkCues(wall, [...cues, 'truth', round === 5 ? 'finished' : 'scores']);
     await readable(first, '.standings strong', 18);
     await readable(wall, '.standings strong', round === 1 ? 22 : 28, true);
     if (round === 1) {
@@ -219,6 +266,7 @@ try {
       assert.match(await picker.locator('option[value="11"]').innerText(), /test.*5 întrebări.*1 joc$/);
       await picker.selectOption('06');
       await wall.locator('#question-set:enabled').waitFor();
+      await sound.uncheck();
     }
     await wall.locator('.results .primary').click();
     if (round === 1) {
@@ -241,8 +289,11 @@ try {
   const fresh = await wall.locator('.room b').innerText();
   assert.notEqual(fresh, code);
   assert.match(await picker.locator('option[value="06"]').innerText(), /7 întrebări.*1 joc$/);
+  await checkCues(wall, []);
   await wall.reload();
   assert.equal(await wall.locator('.room b').innerText(), fresh);
+  assert.ok(!await sound.isChecked());
+  await sound.check();
   await first.goto(`${origin}/?code=${fresh}`);
   await first.locator('#name').fill(names[0]);
   await first.locator('.entry .primary').click();
@@ -259,12 +310,17 @@ try {
     await confirm(page);
   }));
   await wall.getByText('Suntem toți!').waitFor();
+  await wall.locator('#moderation').click();
+  await wall.locator('#moderation:checked').waitFor();
   await wall.locator('.start').click();
   const entries = family.map((_, i) => `Coșul cu numărul ${i + 1} din grădina bunicii`);
   await Promise.all(family.map(async (page, i) => {
     await page.locator('#bluff').fill(entries[i]);
     await page.locator('#bluff').press('Enter');
   }));
+  await wall.locator('.host.review').waitFor();
+  await wall.waitForFunction(() => window.cues.includes('review'));
+  await first.locator('.review-panel .primary').click();
   await wall.locator('.choice').nth(12).waitFor();
   for (const [width, height, minimum] of [[1920, 1080, 28], [1366, 768, 22]]) {
     await wall.setViewportSize({ width, height });
@@ -294,6 +350,8 @@ try {
   await wall.locator('.scene-author').getByText('Autor: Ana').waitFor();
   await wall.locator('.sunrise').waitFor();
   await first.locator('.sunrise').waitFor();
+  await checkCues(wall, ['bluff', 'review', 'vote', 'bluffs', 'guess', 'author', 'truth']);
+  await Promise.all(family.map(page => checkCues(page, [])));
   assert.deepEqual(errors, []);
   console.log('Five rounds, reconnect, scores, replay, restart and a 12-player reveal passed.');
 } finally {

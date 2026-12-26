@@ -12,8 +12,8 @@ let reconnecting = false;
 let savingAvatar = false;
 let queuedAction;
 
-function draw() {
-  render({ ...state }, send);
+function draw(silent = false) {
+  render({ ...state, silent }, send);
 }
 
 function save(room) {
@@ -123,6 +123,7 @@ async function send(type, value) {
   const controller = new AbortController();
   polling = controller;
   const sync = type === 'sync' || type === 'shown';
+  const recovering = reconnecting;
   const previous = lastView;
   const error = state.error;
   savingAvatar = type === 'avatar' && !value.ready;
@@ -152,7 +153,7 @@ async function send(type, value) {
         queuedAction = null;
         if (state.game?.phase === 'lobby') return send(next.type, next.value);
       }
-      if (!sync || previous !== lastView || error !== state.error || !state.game) draw();
+      if (!sync || previous !== lastView || error !== state.error || !state.game) draw(recovering);
       if (acknowledge) acknowledgeProjection(controller);
       else if (session) timer = setTimeout(() => send('sync'), 750);
     }

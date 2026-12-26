@@ -1,4 +1,5 @@
 import { animals, hats, glasses, portrait, thumbnail } from './avatars.js';
+import { bindSoundControl, soundScene, unlockSound } from './sound.js';
 
 const screen = document.querySelector('#screen');
 const notice = document.querySelector('#notice');
@@ -8,6 +9,10 @@ let send;
 let busy;
 let previous;
 let timer;
+
+screen.addEventListener('click', event => {
+  if (event.target.closest('.create, .host')) unlockSound();
+});
 
 function el(tag, className, ...children) {
   const node = document.createElement(tag);
@@ -583,7 +588,13 @@ function page(state) {
   if (!game) return el('div', 'waiting', art('swallow'), el('h1', '', 'Privește ecranul mare!'), roomButton('switch'));
   const host = role === 'host';
   const header = el('header', '', host ? art('logo', 'Vorba vine!') : roomButton('switch'));
-  if (host) header.append(roomButton('create'));
+  if (host) {
+    const sound = el('input');
+    sound.type = 'checkbox';
+    sound.id = 'sound';
+    bindSoundControl(sound);
+    header.append(roomButton('create'), el('label', 'check', sound, 'Sunet'));
+  }
   if (game.sets) header.append(setPicker(game));
   if (game.phase === 'lobby') {
     if (!host) header.append(el('span', '', `Camera ${code}`));
@@ -610,6 +621,7 @@ export function render(state, dispatch) {
   const beat = role === 'host' ? [scene?.stage, scene?.cards[0].text] : scene?.stage === 'truth';
   const key = JSON.stringify([role, code, phase, game?.round, game?.submitted, beat]);
   if (previous !== key) {
+    const moreBluffs = scene?.stage === 'bluffs' && screen.querySelector('.scene-bluffs');
     clearInterval(timer);
     notice.textContent = '';
     if (exit.open && phase !== 'reveal') exit.close();
@@ -624,6 +636,9 @@ export function render(state, dispatch) {
     if (game && ['bluff', 'vote', 'review'].includes(phase) && !game.submitted) {
       notice.textContent = screen.querySelector('.play label, .play h2, .review-panel p, .message')?.innerText || '';
     }
+    const audible = role === 'host' && previous && !state.silent && !moreBluffs;
+    soundScene(scene?.stage || phase, audible && screen.querySelector(
+      '.lobby-layout, .play, .batch, .scene-guess .author, .scene-author .author, .truth, .scores .results, .award'));
     previous = key;
   }
   if (game?.sets) updateSetPicker(game);
@@ -632,7 +647,7 @@ export function render(state, dispatch) {
   if (scene && role === 'player') updateRecap(game);
   if (error.textContent !== state.error) error.textContent = state.error;
   screen.setAttribute('aria-busy', String(busy));
-  for (const control of screen.querySelectorAll('button, input')) {
+  for (const control of screen.querySelectorAll('button, input:not(#sound)')) {
     if (busy) control.setAttribute('aria-disabled', 'true');
     else control.removeAttribute('aria-disabled');
     if (control.type === 'text') control.readOnly = busy;
