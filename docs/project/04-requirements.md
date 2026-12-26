@@ -22,11 +22,11 @@ Added 2026-12-26 · First playable iteration
 
 - **R2.1**: Show the same fill-in-the-blank fact on the projection and phones.
 - **R2.2**: Each player submits one private bluff by phone before time runs out.
-- **R2.3**: If a bluff matches the truth, confirm it normally and list the truth only once. The player can vote for it but earns no bluff points for it.
+- **R2.3**: Reject a correct answer or accepted variant privately: „Ai ghicit! Acum inventează alt răspuns.” Keep the input open and the original timer running. Only a valid bluff counts as submitted.
 - **R2.4**: Ignore case and Romanian diacritics when matching answers.
 - **R2.5**: Show duplicate bluffs once and credit all authors.
 - **R2.6**: Let the host privately remove inappropriate bluffs before voting without restarting the round.
-- **R2.7**: Match equivalent wording offline using each question's accepted variants. For Alba Iulia, merge „un bloc de locuințe” with „chiar blocul lor”, but keep „o casă” separate.
+- **R2.7**: Match variants offline per question. Reject „elicopter” and “helicopter” for the limousine, and „un bloc de locuințe” for Alba Iulia. Allow distinct bluffs such as „o casă” for Alba Iulia.
 
 ## AC3: Vote
 

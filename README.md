@@ -3,6 +3,8 @@
 A Romanian bluffing game for 2–12 players. Each phone sends a made-up answer,
 then votes for the truth. Earn two points for finding it and one per person
 you fool. The presenter chooses the set on the laptop before each game.
+If you accidentally type the truth, only your phone tells you. Try a different
+bluff before time runs out.
 
 ## Play locally
 
