@@ -1,0 +1,49 @@
+[
+  {
+    "prompt": "Ca să țină elefanții departe de recolte, fermierii din două sate din Kenya au agățat între stâlpii gardurilor ___.",
+    "answer": "stupi de albine",
+    "aliases": [
+      "stupi", "stupi cu albine", "albine", "niște stupi", "niște stupi de albine",
+      "stup", "un stup", "stup de albine", "un stup de albine", "stup cu albine", "un stup cu albine"
+    ],
+    "decoys": ["clopote de aramă", "oglinzi rotunde", "săculeți cu piper"],
+    "story": "Elefanții se tem de înțepături în vârful trompei, iar fermierii se aleg și cu miere din gard!",
+    "source": "https://www.biology.ox.ac.uk/node/4170326"
+  },
+  {
+    "prompt": "La Horezu, „stiloul” cu care meșterii pictează pe lut are ca peniță o pană de gâscă și ca rezervor de vopsea ___.",
+    "answer": "un corn de vită",
+    "aliases": [
+      "corn de vită", "cornul de vită", "corn de vacă", "un corn de vacă", "cornul de vacă", "cornul unei vaci",
+      "corn de bou", "un corn de bou", "cornul unui bou", "corn de taur", "un corn de taur", "cornul unui taur",
+      "un corn", "corn"
+    ],
+    "decoys": ["o coajă de ou", "un tub de trestie", "o tărtăcuță uscată"],
+    "story": "Culoarea curge din corn prin pană și, din câteva mișcări, pe farfurie poate să apară un cocoș!",
+    "source": "https://agerpres.ro/documentare/2018/06/27/romania-in-anul-patrimoniului-cultural-ceramica-de-horezu--139130"
+  },
+  {
+    "prompt": "În America de Nord, trei depozite au loc pentru o rezervă dulce de 218.000 de butoaie de ___ pentru anii cu recoltă slabă.",
+    "answer": "sirop de arțar",
+    "aliases": ["sirop din arțar", "sirop de arțar canadian", "sirop de arțar pur", "siropul de arțar", "sirop canadian de arțar", "sirop din sevă de arțar"],
+    "decoys": ["suc de mere", "miere de albine", "dulceață de afine"],
+    "story": "În Québec există o adevărată rezervă strategică pentru clătite: în anii buni, surplusul de sirop umple butoaiele pentru anii mai slabi!",
+    "source": "https://ppaq.ca/en/sale-purchase-maple-syrup/worlds-only-reserve-maple-syrup/"
+  },
+  {
+    "prompt": "Pentru o expoziție din Buzău despre o călătorie pe jos în jurul lumii, o meșteră a făcut de mână 497 de perechi de ___.",
+    "answer": "opinci",
+    "aliases": ["opinci de piele", "opinci din piele", "opinci tradiționale", "opinci românești", "opinci țărănești", "opincă", "opincuțe"],
+    "decoys": ["sandale", "cizme", "bocanci"],
+    "story": "Dumitru Dan povestea că el și prietenii lui au tocit atâtea perechi de opinci încercând să facă înconjurul lumii pe jos, în costum popular!",
+    "source": "https://cjbuzau.ro/muzeul-judetean-buzau-colectii-inedite-colectia-dumitru-dan/"
+  },
+  {
+    "prompt": "Pe capacul cupei de la Wimbledon tronează un fruct de metal pe care altădată doar englezii bogați și-l permiteau la masă: ___.",
+    "answer": "un ananas",
+    "aliases": ["ananas", "ananasul", "ananas de metal", "un ananas de metal", "ananas metalic", "un ananas metalic"],
+    "decoys": ["o portocală", "o rodie", "un mango"],
+    "story": "Când campionul ridică trofeul de tenis, ține deasupra capului un ananas care nu se va coace niciodată: cupa e din argint aurit!",
+    "source": "https://www.wimbledon.com/en_GB/news/wimbledon_2026_food_and_drink_feature"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "prompt": "La sărbătorile din Namur, în Belgia, jucătorii încearcă să-și dezechilibreze adversarii în timp ce toți stau pe ___.",
+    "answer": "picioroange",
+    "aliases": ["catalige", "cataligă", "piciorong", "picioroange de lemn", "două picioroange", "pe picioroange", "picioare de lemn", "catalige de lemn"],
+    "decoys": ["monocicluri", "butoaie", "role"],
+    "story": "Recunoști echipa după picioroange: unele sunt galbene cu negru, celelalte roșii cu alb, iar tobele dau ritmul întrecerii!",
+    "source": "https://ich.unesco.org/en/RL/namur-stilt-jousting-01590"
+  },
+  {
+    "prompt": "De Paști, în Presaca Ampoiului din Alba, doi flăcăi neînsurați câștigă o masă dacă îl prind din fugă pe ___ de anul trecut.",
+    "answer": "ultimul mire",
+    "aliases": ["mirele", "mirele de anul trecut", "ultimul mire de anul trecut", "cel mai recent mire", "ultimul însurat", "ultimul care s-a însurat anul trecut", "ultimul care s-a căsătorit anul trecut", "ultimul bărbat însurat anul trecut", "ultimul mire din anul trecut", "mire", "ultimul bărbat însurat", "ultimul care s-a însurat"],
+    "decoys": ["primul naș", "primul mire", "ultimul naș"],
+    "story": "Dacă îl prind, mirele le face cinste, dar dacă scapă, urmăritorii trebuie să-l ospăteze pe el!",
+    "source": "https://alba24.ro/obiceiuri-de-paste-vechi-de-sute-de-ani-pastrate-inca-in-judetul-alba-fugareste-mirele-udata-statul-la-vase-toaca-pastilor-s-293368.html"
+  },
+  {
+    "prompt": "Înainte de Crăciun, la un concurs din Oaxaca, în Mexic, artiștii scot din pământ materialul pentru sculpturi: ___.",
+    "answer": "ridichi",
+    "aliases": ["ridichi roșii", "ridichi uriașe", "ridichi gigantice", "ridichi de lună", "ridiche", "o ridiche", "o ridiche uriașă", "ridichile"],
+    "decoys": ["morcovi", "cartofi", "sfecle"],
+    "story": "Unele ridichi cresc mai lungi de 75 de centimetri, iar concurenții sculptează din ele până și scene întregi de Crăciun!",
+    "source": "https://www.smithsonianmag.com/travel/why-radish-carving-has-become-popular-holiday-event-oaxaca-180971096/"
+  },
+  {
+    "prompt": "Pe unele covoare de perete din România și Republica Moldova puteai „citi”, fără nicio literă, ___ femeia care le-a țesut.",
+    "answer": "din ce zonă venea",
+    "aliases": ["de unde era", "de unde venea", "de unde era țesătoarea", "de unde venea țesătoarea", "locul de origine al țesătoarei", "originea țesătoarei", "locul de unde era țesătoarea", "zona din care era țesătoarea", "zona de origine", "de unde era femeia care le-a țesut", "satul țesătoarei", "zona țesătoarei", "regiunea de origine", "din ce sat era", "din ce zonă era", "originea ei"],
+    "decoys": ["câți copii avea", "cu cine se măritase", "ce meserie avea"],
+    "story": "Desenul era ca un accent pe care îl vezi în loc să-l auzi: anumite modele spuneau din ce parte a lumii venea țesătoarea!",
+    "source": "https://ich.unesco.org/en/RL/traditional-wall-carpet-craftsmanship-in-romania-and-the-republic-of-moldova-01167"
+  },
+  {
+    "prompt": "În noaptea de São João, pe străzile din Porto, chiar și un necunoscut te poate saluta atingându-te pe cap cu ___.",
+    "answer": "un ciocan de jucărie",
+    "aliases": ["ciocan", "un ciocan", "ciocan de jucărie", "un ciocan de plastic", "ciocan de plastic", "ciocănel", "un ciocănel", "un ciocănel de plastic", "ciocănel de plastic", "un ciocănel de jucărie", "un ciocan din plastic", "un ciocan care piuie"],
+    "decoys": ["un pește de pluș", "o lingură de lemn", "un evantai de hârtie"],
+    "story": "Ciocănelele de plastic piuie la fiecare atingere, așa că pe stradă se aude imediat cine pe cine a salutat!",
+    "source": "https://portugaljourneys.com/portos-sao-joao-what-to-expect-from-portugals-iconic-midsummer-festival/"
+  }
+]

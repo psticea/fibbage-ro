@@ -1,0 +1,42 @@
+[
+  {
+    "prompt": "La o cursă din orașul englez Olney, concurentele aleargă în șorț și cu batic pe cap, ducând în mână ___.",
+    "answer": "o tigaie cu o clătită",
+    "aliases": ["clătită", "o clătită", "clătite", "tigaie", "o tigaie", "o tigaie cu clătite", "tigaie cu o clătită", "o tigaie cu clătită", "tigaie cu clătită", "tigaie cu clătite", "o clătită în tigaie"],
+    "decoys": ["o lingură cu un ou", "un polonic cu supă", "un coș cu mere"],
+    "story": "Înainte să dea startul, organizatorul le cere tuturor să arunce clătitele în sus din tigaie!",
+    "source": "https://olneypancakerace.org/more-information-about-taking-part-in-the-race/"
+  },
+  {
+    "prompt": "De Paști, la Bistra, în Alba, dacă li se fură toaca de la biserică, cei 12 paznici trebuie să scoată bani și pentru ___.",
+    "answer": "balul satului",
+    "aliases": ["balul", "un bal", "bal", "balul de Paști", "balul de Paște", "balul de Prăgșor", "balul Prăgșorului", "petrecerea", "petrecerea satului", "o petrecere", "organizarea balului", "petrecerea de Paști", "petrecerea de Paște", "o petrecere pentru tot satul"],
+    "decoys": ["masa sătenilor", "ouăle copiilor", "varul bisericii"],
+    "story": "Paznicii plătesc ca să recupereze toaca, plătesc și balul, apoi tot ei merg cu muzicanții din casă în casă să invite fetele!",
+    "source": "https://alba24.ro/obiceiuri-de-pasti-in-alba-pragsorul-la-bistra-traditie-pastrata-de-mai-multe-generatii-in-apuseni-559273.html"
+  },
+  {
+    "prompt": "În Armenia, ca să lipească aluatul subțire de peretele cuptorului, brutăresele îl întind mai întâi pe ___.",
+    "answer": "o pernă",
+    "aliases": ["pernă", "pernă ovală", "o pernă ovală", "o pernuță", "pernuță", "o pernă specială", "o pernă de copt"],
+    "decoys": ["o sită", "un capac", "o paletă"],
+    "story": "Cu o bătaie de pernă, aluatul ajunge pe peretele cuptorului de lut, iar în mai puțin de un minut lipia poate fi gata!",
+    "source": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985"
+  },
+  {
+    "prompt": "În Dealu Frumos, în turnul bisericii folosit drept cămară, a rămas agățată mai bine de 35 de ani o bucată de ___.",
+    "answer": "slănină",
+    "aliases": ["slană", "slănină de porc", "slănină afumată", "slănină sărată", "o bucată de slănină", "slană afumată", "slăninuță"],
+    "decoys": ["cașcaval", "pastramă", "salam"],
+    "story": "Când a plecat în Germania, Andreas și-a lăsat slănina în turn „pentru orice eventualitate”, iar fiul lui revine în sat în fiecare an!",
+    "source": "https://observatoruldesibiu.ro/2025/11/19/povestea-din-dealu-frumos-slanina-din-turnul-bisericii/"
+  },
+  {
+    "prompt": "La un campionat mondial din Țara Galilor, înotătorii cu mască, tub și labe de înot au de străbătut ___.",
+    "answer": "o mlaștină",
+    "aliases": ["baltă mlăștinoasă", "mlaștină", "într-o mlaștină", "turbărie", "o turbărie", "mocirlă", "o mocirlă", "baltă de noroi"],
+    "decoys": ["un râu subteran", "o mină inundată", "un lac cu gheață"],
+    "story": "Până și brațele au o regulă în mlaștină: trebuie să rămână sub apă și au voie să se miște doar ca la înotul câinesc!",
+    "source": "https://www.green-events.co.uk/world-bog-snorkelling-championships"
+  }
+]

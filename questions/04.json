@@ -1,0 +1,42 @@
+[
+  {
+    "prompt": "La Agnita, lolele te sperie cu pocnete de bici, dar dacă ghicești cine e sub mască, primești ceva dulce: ___.",
+    "answer": "o gogoașă",
+    "aliases": ["gogoașă", "gogoși", "o gogoașă cu zahăr", "o gogoașă pudrată", "o pancovă", "pancovă"],
+    "decoys": ["un corn cu gem", "o acadea", "o turtă dulce"],
+    "story": "Gogoașa e pentru tine, dar toată gălăgia de la Fuga Lolelor, cu bice și tălăngi, e pentru alungarea spiritelor rele!",
+    "source": "https://www.sibiu-turism.ro/Ce-facem-Evenimente-Traditii-si-obiceiuri-Fuga-lolelor.aspx"
+  },
+  {
+    "prompt": "În Finlanda există un campionat la care concurenții sar peste obstacole ținând între picioare ___.",
+    "answer": "un căluț pe băț",
+    "aliases": ["căluț pe băț", "un cal pe băț", "cal pe băț", "un cal de jucărie", "cal de jucărie", "căluț de jucărie", "un căluț de jucărie", "un cal de lemn", "cal de lemn", "un căluț de lemn", "căluț de lemn", "un cap de cal pe un băț", "un băț cu cap de cal", "hobbyhorse", "un căluț", "căluț"],
+    "decoys": ["o minge de rugby", "un urs de pluș", "o pernă de voiaj"],
+    "story": "Unii își fac singuri căluții și îi înscriu chiar și la probe de dresaj, unde tot călărețul trebuie să învețe pașii!",
+    "source": "https://finland.fi/life-society/finnish-hobbyhorse-phenomenon-gains-new-ground-gallop/"
+  },
+  {
+    "prompt": "La Rimetea, în Alba, în alaiul mascat care alungă iarna, până și rochiile de mireasă sunt purtate de ___.",
+    "answer": "băieții din sat",
+    "aliases": ["băieți", "băieții", "băieți din sat", "băieți deghizați", "flăcăi", "flăcăii", "flăcăii satului", "flăcăii din sat", "feciori", "feciorii satului", "bărbați", "bărbații din sat", "tineri din sat", "băieți neînsurați"],
+    "decoys": ["bunicii satului", "tații mirilor", "fetele din satul vecin"],
+    "story": "Băieții joacă toate rolurile, de la clovni la mirese, și se înțeleg prin gesturi ca să nu-i dea de gol vocea!",
+    "source": "https://alba24.ro/video-reportaj-inmormantarea-farsangului-la-rimetea-cum-arata-astazi-un-ritual-stravechi-de-alungare-a-iernii-1123627.html"
+  },
+  {
+    "prompt": "La un curs din Tokyo, în loc să ascunzi crăpăturile unei cești sparte, le transformi în desene cu un amestec de lac și praf de ___.",
+    "answer": "aur",
+    "aliases": ["aur pur", "aur fin", "aur de 24 de karate", "pulbere de aur", "praf de aur", "aur măcinat", "aur de 24 karate"],
+    "decoys": ["cupru", "perle", "sticlă"],
+    "story": "La final iei acasă o ceașcă pe care fiecare crăpătură strălucește ca o bijuterie, fiindcă aurul e de 24 de karate!",
+    "source": "https://www.japan.travel/en/experiences-in-japan/5871/"
+  },
+  {
+    "prompt": "La unele sărbători din Catalonia, în ritmul muzicii se ridică în piață turnuri de până la zece etaje făcute din ___.",
+    "answer": "oameni",
+    "aliases": ["persoane", "oameni vii", "oameni cățărați unii pe alții", "oameni unul peste altul", "oameni unii peste alții", "oameni pe umeri", "adulți și copii", "acrobați", "oameni pe umerii altor oameni"],
+    "decoys": ["butoaie", "lăzi de lemn", "scaune"],
+    "story": "Cei din turn stau pe umerii celor de dedesubt, iar ultimele trei etaje, tocmai sus de tot, sunt numai din copii!",
+    "source": "https://ich.unesco.org/en/RL/human-towers-00364"
+  }
+]
