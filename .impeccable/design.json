@@ -11,7 +11,7 @@
       { "name": "swoop", "value": ".28s cubic-bezier(.18,.77,.28,1)", "purpose": "Swallow arrival" },
       { "name": "arrive", "value": ".22s ease-out", "purpose": "Phase change" },
       { "name": "deliver", "value": ".25s ease-out", "purpose": "Bluff landing" },
-      { "name": "unfold", "value": ".32s .42s cubic-bezier(.18,.77,.28,1)", "purpose": "Reveal the authors after the voters" }
+      { "name": "unfold", "value": ".32s .65s cubic-bezier(.18,.77,.28,1)", "purpose": "Unfold authors or the guessing question after the voters; no delay on host-opened slips" }
     ],
     "breakpoints": [{ "name": "wide", "value": "48em" }]
   }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { act, createGame, join, tick, view } from '../game.mjs';
+import { act, createGame, join, shown, tick, view } from '../game.mjs';
 
 const deck = Array.from({ length: 10 }, (_, i) => ({
   prompt: `Întrebarea ${i}: lipsește ___.`,
@@ -31,6 +31,7 @@ function vote(game, player, text, now = 0) {
 }
 
 const screen = game => view(game, 'host');
+const card = game => screen(game).reveal.cards[0];
 const scores = game => screen(game).players.map(p => p.score);
 
 test('the laptop is not a player; the lobby accepts up to 12 distinct phone players', () => {
@@ -38,7 +39,7 @@ test('the laptop is not a player; the lobby accepts up to 12 distinct phone play
   assert.deepEqual(screen(game), {
     phase: 'lobby', round: 0, total: 5, players: [], me: null, moderator: false,
     moderation: false, prompt: '', deadline: null, duration: null, submitted: false,
-    count: 0, options: [], card: null,
+    count: 0, options: [], reveal: null,
   });
   assert.throws(() => join(game, 'host', 'Ana'));
   assert.throws(() => join(game, '', 'Ana'));
@@ -99,7 +100,7 @@ test('correct answers and aliases merge silently; all duplicate authors earn poi
   assert.equal(ballot.phase, 'vote');
   assert.equal(ballot.deadline, 60_106);
   assert.equal(ballot.count, 0);
-  assert.equal(ballot.card, null);
+  assert.equal(ballot.reveal, null);
   assert.deepEqual(ballot.options.map(o => o.text).sort(),
     ['Șarpe', deck[0].answer, 'a'.repeat(40), 'Nimic'].sort());
   for (const option of ballot.options) {
@@ -125,25 +126,36 @@ test('correct answers and aliases merge silently; all duplicate authors earn poi
   assert.equal(screen(game).phase, 'reveal');
   assert.equal(screen(game).deadline, null);
   assert.deepEqual(screen(game).options, []);
-  assert.deepEqual(screen(game).card, {
+  assert.equal(screen(game).reveal.stage, 'guess');
+  assert.equal(card(game).authors, null);
+  assert.equal(view(game, 'p2').reveal.cards[0].authors, null);
+  shown(game, 114);
+  assert.equal(tick(game, 60_114), false);
+  assert.throws(() => act(game, 'p0', { type: 'next' }, 60_115));
+  host(game, 'next', 60_115);
+  assert.deepEqual(card(game), {
     kind: 'bluff', text: 'Șarpe', authors: ['Nume 0', 'Nume 1'],
     voters: ['Nume 2', 'Nume 3'], story: '',
   });
   assert.deepEqual(scores(game), [0, 0, 0, 0, 0, 0]);
-  assert.throws(() => act(game, 'p0', { type: 'next' }, 114));
-  host(game, 'next', 114);
-  assert.deepEqual(screen(game).card, {
+  assert.throws(() => host(game, 'next', 60_116));
+  shown(game, 60_117);
+  assert.equal(tick(game, 63_116), false);
+  assert.equal(tick(game, 63_117), true);
+  assert.deepEqual(card(game), {
     kind: 'truth', text: deck[0].answer, authors: [],
     voters: ['Nume 0', 'Nume 1', 'Nume 4', 'Nume 5'], story: deck[0].story,
   });
   assert.deepEqual(scores(game), [0, 0, 0, 0, 0, 0]);
-  host(game, 'next', 115);
+  host(game, 'next', 63_118);
   assert.equal(screen(game).phase, 'scores');
-  assert.equal(screen(game).card, null);
+  assert.equal(screen(game).reveal, null);
+  assert.equal(view(game, 'p2').reveal.cards.length, 2);
   assert.deepEqual(scores(game), [4, 4, 0, 0, 2, 2]);
-  host(game, 'next', 116);
+  host(game, 'next', 63_119);
+  assert.equal(view(game, 'p2').reveal, null);
   assert.equal(screen(game).round, 2);
-  assert.equal(screen(game).deadline, 90_116);
+  assert.equal(screen(game).deadline, 153_119);
   assert.deepEqual(scores(game), [4, 4, 0, 0, 2, 2]);
 });
 
@@ -168,17 +180,53 @@ test('extensions and exact deadlines pass missing responses, not future turns; p
   tick(game, 209_999);
   assert.equal(screen(game).phase, 'vote');
   tick(game, 210_000);
-  assert.deepEqual(screen(game).card, {
+  assert.deepEqual(card(game), {
     kind: 'bluff', text: 'Ploaie 0', authors: [], voters: ['Nume 1'], story: '',
   });
   assert.throws(() => host(game, 'extend', 210_001));
   tick(game, 300_000);
-  assert.equal(screen(game).card.kind, 'bluff');
-  host(game, 'next', 300_001);
-  assert.equal(screen(game).card.kind, 'truth');
-  assert.deepEqual(screen(game).card.voters, []);
-  host(game, 'next', 300_002);
+  assert.equal(card(game).kind, 'bluff');
+  shown(game, 300_001);
+  tick(game, 303_001);
+  assert.equal(card(game).kind, 'truth');
+  assert.deepEqual(card(game).voters, []);
+  host(game, 'next', 303_002);
   assert.deepEqual(scores(game), [0, 0]);
+});
+
+test('twelve tied bluffs play in batches, reserving the last in ballot order for guessing', () => {
+  const game = room(12);
+  host(game, 'start');
+  const bluffs = game.players.map((_, i) => `Varianta ${i}`);
+  bluffs.forEach((text, i) => submit(game, i, text));
+  bluffs.forEach((_, i) => vote(game, i, bluffs[(i + 1) % 12]));
+  let now = 0;
+  for (let start = 0; start < 11; start += 3) {
+    assert.equal(screen(game).reveal.stage, 'bluffs');
+    assert.deepEqual(screen(game).reveal.cards.map(c => c.text), bluffs.slice(start, Math.min(11, start + 3)));
+    assert.equal(tick(game, now += 10_000), false);
+    shown(game, now);
+    assert.equal(tick(game, now += 4000), true);
+  }
+  assert.equal(screen(game).reveal.stage, 'guess');
+  assert.equal(card(game).text, bluffs[11]);
+  host(game, 'next', ++now);
+  shown(game, now);
+  tick(game, now + 3000);
+  assert.equal(card(game).kind, 'truth');
+  assert.equal(view(game, 'p0').reveal.cards.length, 13);
+});
+
+test('a popular decoy cannot take the spotlight from a player', () => {
+  const game = room(4);
+  host(game, 'start');
+  game.players.forEach((_, i) => submit(game, i, i ? deck[0].answer : 'Pisica'));
+  game.players.forEach((_, i) => vote(game, i, i === 1 ? 'Pisica' : deck[0].decoys[0]));
+  assert.deepEqual(card(game).authors, []);
+  shown(game, 0);
+  tick(game, 4000);
+  assert.equal(screen(game).reveal.stage, 'guess');
+  assert.equal(card(game).text, 'Pisica');
 });
 
 test('only the first phone reviews anonymous entries; removal and approval create a fresh ballot', () => {
@@ -235,7 +283,7 @@ test('review includes the full ballot even when everyone submitted the truth', (
   assert.deepEqual(screen(game).options.map(o => o.text).sort(), review.options.map(o => o.text).sort());
   vote(game, 0, q.answer, 2);
   vote(game, 1, q.answer, 3);
-  assert.equal(screen(game).card.kind, 'truth');
+  assert.equal(card(game).kind, 'truth');
 });
 
 test('unapproved submissions never reach the wall after review expires', () => {
@@ -250,8 +298,8 @@ test('unapproved submissions never reach the wall after review expires', () => {
   assert.equal(screen(game).options.length, 3);
   assert.ok(!JSON.stringify(screen(game)).includes('Secret'));
   tick(game, 210_000);
-  assert.equal(screen(game).card.kind, 'truth');
-  assert.deepEqual(screen(game).card.voters, []);
+  assert.equal(card(game).kind, 'truth');
+  assert.deepEqual(card(game).voters, []);
 });
 
 test('a removed guess matching a curated decoy stays out when other decoys suffice', () => {
@@ -278,7 +326,7 @@ test('five rounds finish with tied winners, then replay uses only the other five
     assert.equal(screen(game).options.length, 3);
     vote(game, 0, deck[i].answer);
     vote(game, 1, deck[i].answer);
-    assert.equal(screen(game).card.kind, 'truth');
+    assert.equal(card(game).kind, 'truth');
     host(game, 'next');
     if (i % 5 === 4) {
       assert.equal(screen(game).phase, 'finished');
@@ -356,13 +404,29 @@ test('200 seeded games and replays: valid choices, shuffled truth, bounded revea
             });
           }
         });
-        while (picked.size) {
-          const { card } = screen(game);
-          assert.equal(card.kind, 'bluff');
-          assert.ok(picked.delete(card.text));
-          host(game, 'next', ++now);
+        const humanPicks = [...picked].filter(text => submissions.includes(text));
+        let actions = 0;
+        while (screen(game).reveal.stage !== 'truth') {
+          const { stage, cards } = screen(game).reveal;
+          shown(game, ++now);
+          if (stage === 'guess') {
+            assert.equal(picked.size, 1);
+            assert.ok(humanPicks.includes(cards[0].text));
+            assert.equal(cards[0].authors, null);
+            host(game, 'next', ++now);
+            actions++;
+          } else {
+            for (const result of cards) {
+              assert.equal(result.kind, 'bluff');
+              assert.ok(picked.delete(result.text));
+            }
+            now += 4000;
+            assert.equal(tick(game, now), true);
+          }
         }
-        assert.equal(screen(game).card.text, q.answer);
+        assert.equal(actions, humanPicks.length ? 1 : 0);
+        assert.equal(picked.size, 0);
+        assert.equal(card(game).text, q.answer);
         host(game, 'next', ++now);
         assert.deepEqual(scores(game), expected);
         if (round < 5) host(game, 'next', ++now);

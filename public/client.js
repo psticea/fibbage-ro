@@ -58,9 +58,13 @@ async function request(type, value, signal) {
     state.error = '';
   }
   if (!data.game) {
-    // Keep the last vote locked until the shared screen has shown the result.
-    if (state.game?.phase === 'vote') state.game.submitted = true;
-    else if (!state.game) state.role = data.role;
+    // Retire the ballot immediately, even on the last vote or a missed deadline.
+    // Between reveals leave the last acknowledged slip available to read.
+    if (!state.game?.reveal) {
+      lastView = null;
+      state.game = null;
+      state.role = data.role;
+    }
     return;
   }
   const snapshot = JSON.stringify(data.game);

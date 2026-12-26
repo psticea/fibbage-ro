@@ -271,7 +271,7 @@ function timed(game, host, header) {
     const writing = phase === 'bluff';
     if (waiting) {
       area.append(art('swallow'), el('h1', 'message', writing ? 'Răspuns trimis!' : 'Vot înregistrat!'),
-        el('p', '', 'Așteptăm să termine și ceilalți.'));
+        el('p', '', writing ? 'Așteptăm să termine și ceilalți.' : 'Privește ecranul mare!'));
     } else if (writing) {
       area.append(host ? el('p', 'message', 'Inventați un răspuns pe telefon.') : bluffForm());
     } else {
@@ -322,28 +322,80 @@ function updateTimed(game) {
   tick();
 }
 
-function reveal({ card, prompt, round, total }, host) {
-  const { kind, text, authors, voters, story } = card;
-  const truth = kind === 'truth';
+function votersText({ voters, kind }) {
+  if (!voters.length) return 'Nimeni nu a ales acest răspuns.';
+  return `${voters.length === 1 ? 'A' : 'Au'} ${kind === 'truth' ? 'ghicit' : 'ales'}: ${voters.join(', ')}`;
+}
+
+function authorText({ authors }) {
+  if (!authors) return 'Cine a inventat asta?';
+  if (!authors.length) return 'O invenție a jocului.';
+  return `${authors.length === 1 ? 'Autor' : 'Autori'}: ${authors.join(', ')}`;
+}
+
+function bluffSlip(card, heading) {
   const face = el('div', 'face paper',
-    el('h1', '', truth ? 'Adevărul!' : 'O invenție!', el('strong', '', answerLabel(text))));
-  const slip = el('div', `slip ${kind}`, face);
-  if (truth) {
-    face.prepend(art('sunrise'));
-    face.append(el('p', 'story', story));
+    el(heading, '', el('strong', '', answerLabel(card.text))), el('p', 'voters', votersText(card)));
+  return el('div', 'slip bluff', face, el('p', 'author paper', authorText(card)));
+}
+
+function recap() {
+  return el('details', 'recap', el('summary', '', 'Răspunsurile dezvăluite'), el('ol'));
+}
+
+function updateRecap(game) {
+  const list = screen.querySelector('.recap ol');
+  if (!list) return;
+  const cards = game.reveal.cards;
+  const updates = [];
+  // Keep the disclosure, scroll position and earlier results intact as slips arrive.
+  const pending = list.querySelector('.pending');
+  if (pending && game.reveal.stage === 'author') {
+    const author = authorText(cards.at(-1));
+    pending.lastElementChild.textContent = author;
+    pending.classList.remove('pending');
+    updates.push(author);
   }
-  face.append(el('p', 'voters', voters.length
-    ? `${voters.length === 1 ? 'A' : 'Au'} ${truth ? 'ghicit' : 'ales acest răspuns'}: ${voters.join(', ')}`
-    : 'Nimeni nu a ales acest răspuns.'));
-  if (!truth) {
-    slip.append(el('p', 'author paper', authors.length
-      ? `${authors.length === 1 ? 'Autor' : 'Autori'}: ${authors.join(', ')}`
-      : 'Un răspuns inventat de joc.'));
+  for (const card of cards.slice(list.childElementCount)) {
+    const truth = card.kind === 'truth';
+    if (truth && game.phase === 'reveal') break;
+    const label = `${truth ? 'Adevărul' : 'Invenție'}: ${answerLabel(card.text)}`;
+    const detail = truth ? card.story : authorText(card);
+    list.append(el('li', card.authors ? '' : 'pending', el('strong', '', label),
+      el('p', '', votersText(card)), el('p', '', detail)));
+    updates.push(`${label}. ${votersText(card)}. ${detail}`);
   }
-  const content = el('div', 'result', question(prompt, 'p'), slip);
-  if (host) {
-    const label = round === total ? 'Vezi rezultatul final' : 'Vezi clasamentul';
-    content.append(button(truth ? label : 'Mai departe', () => send('next'), 'primary'));
+  if (updates.length && game.phase === 'reveal' && game.reveal.stage !== 'truth') {
+    notice.textContent = updates.join(' ');
+  }
+}
+
+function reveal({ reveal: { stage, cards }, prompt, round, total }, host) {
+  const content = el('div', `result scene-${stage}`, question(prompt, 'p'));
+  if (stage === 'truth') {
+    const card = cards.at(-1);
+    content.append(el('div', 'slip truth', el('div', 'face paper', art('sunrise'),
+      el('h1', '', 'Adevărul!', el('strong', '', answerLabel(card.text))),
+      el('p', 'story', card.story), el('p', 'voters', votersText(card)))));
+    if (host) {
+      const label = round === total ? 'Vezi rezultatul final' : 'Vezi clasamentul';
+      content.append(button(label, () => send('next'), 'primary'));
+    } else if (cards.length > 1) content.append(recap());
+  } else if (!host) {
+    content.append(art('swallow'), el('h1', '', 'Privește ecranul mare!'), recap());
+  } else if (stage === 'bluffs') {
+    content.append(el('h1', '', cards.length === 1 ? 'O invenție!' : 'Invenții care au prins!'),
+      el('div', 'batch', ...cards.map(card => bluffSlip(card, 'h2'))));
+  } else {
+    content.append(art('swallow'), bluffSlip(cards[0], 'h1'));
+    if (stage === 'guess') {
+      const open = button('Deschide biletul', () => send('next'), 'primary');
+      open.disabled = true;
+      setTimeout(() => { open.disabled = false; }, 2500);
+      content.append(open);
+    } else {
+      content.append(el('p', 'coming', 'Urmează adevărul…'));
+    }
   }
   return content;
 }
@@ -378,13 +430,14 @@ function scores(game, host) {
     result.append(el('p', '', 'Gazda poate porni un nou joc de pe laptop.'));
   }
   if (final && host) result.append(roomButton('leave'));
+  if (!host) result.append(recap());
   return result;
 }
 
 function page(state) {
   const { role, game, code } = state;
   if (role === 'home') return home(code);
-  if (!game) return el('div', 'waiting', el('h1', '', 'Se încarcă jocul…'), roomButton('switch'));
+  if (!game) return el('div', 'waiting', art('swallow'), el('h1', '', 'Privește ecranul mare!'), roomButton('switch'));
   const host = role === 'host';
   const header = el('header', '', host ? art('logo', 'Vorba vine!') : roomButton('switch'));
   if (host) header.append(roomButton('create'));
@@ -409,16 +462,18 @@ export function render(state, dispatch) {
   const { role, game, code } = state;
   const phase = game?.phase;
   // Keep live controls mounted during polling, submissions, and other players' turns.
-  const key = JSON.stringify([role, code, phase, game?.round, game?.submitted, game?.card?.text]);
+  const scene = game?.reveal;
+  const beat = role === 'host' ? [scene?.stage, scene?.cards[0].text] : scene?.stage === 'truth';
+  const key = JSON.stringify([role, code, phase, game?.round, game?.submitted, beat]);
   if (previous !== key) {
     clearInterval(timer);
     notice.textContent = '';
-    if (exit.open) exit.close();
+    if (exit.open && phase !== 'reveal') exit.close();
     screen.className = `${role} ${phase || ''}`;
     screen.replaceChildren(page(state));
     const title = screen.querySelector('h1');
     title.tabIndex = -1;
-    if (previous || (role === 'home' && code)) {
+    if (!exit.open && (previous || (role === 'home' && code))) {
       window.scrollTo(0, 0);
       (role === 'home' && code ? screen.querySelector('#name') : title).focus({ preventScroll: true });
     }
@@ -429,6 +484,7 @@ export function render(state, dispatch) {
   }
   if (phase === 'lobby') updateLobby(game);
   if (['bluff', 'vote', 'review'].includes(phase)) updateTimed(game);
+  if (scene && role === 'player') updateRecap(game);
   if (error.textContent !== state.error) error.textContent = state.error;
   screen.setAttribute('aria-busy', String(busy));
   for (const control of screen.querySelectorAll('button, input')) {

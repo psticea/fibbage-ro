@@ -64,7 +64,9 @@ The phone has one column. The projection has room for the QR code next to the ro
 
 ## Elevation & Depth
 
-Hard ink shadows lift paper and buttons off the sky. Flat slips on the wall are not buttons. Phase changes settle in 220 ms. On the wall, the bluff lands, the voters appear, then the lower flap unfolds to name the authors at 740 ms. Play once per card, never on a poll. Reduced motion shows the entire result at once.
+Hard ink shadows lift paper and buttons off the sky. Flat slips on the wall are not buttons. Phase changes settle in 220 ms. Up to three picked bluffs land together, the voters appear, then the lower flaps unfold. Play once per group, never on a poll. Reduced motion removes movement, not the guessing pause.
+
+Save the most-voted player invention for the swallow. Break ties by taking the last tied slip in shuffled ballot order. Ask “Cine a inventat asta?” and let the host open the slip to name all its authors. The sunrise follows automatically. Game-written decoys never get the guessing pause. Phones cue everyone to look up and keep a readable recap through scores, adding results only after the wall has shown them.
 
 ## Components
 

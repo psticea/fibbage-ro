@@ -367,7 +367,27 @@ header .room-action { margin: 0; padding-inline: .2em; }
 .truth strong { text-decoration: underline .16em var(--sun); text-underline-offset: .08em; }
 .story { font-size: 1.08em; }
 .host .slip strong { font-size: 2em; }
-.host .result { gap: min(1.25em, 3vh); }
+.host.reveal .stage { gap: 2vh; }
+.host .result { gap: min(1em, 2vh); }
+.host .result .context { max-width: 68ch; }
+.result .swallow, .waiting .swallow { width: min(52%, 12rem, 30vh); aspect-ratio: 410 / 235; }
+.host .result .swallow { width: min(12em, 22vh); margin-bottom: -.35em; }
+.host .slip.bluff .face { padding-block: 1em .7em; gap: .55em; }
+.host .slip.bluff strong { margin: 0; }
+.batch { display: flex; justify-content: center; width: 100%; gap: 1em; margin-top: .6em; }
+.batch .slip { display: flex; flex-direction: column; min-width: 0; }
+.batch .face { flex: 1; justify-content: center; }
+.batch h2 { padding-inline: .6em; }
+.host .batch h2 strong { font-size: 1.25em; }
+.batch .author { font-size: 1.08em; }
+.scene-guess .author { font-family: Grandstander, "Trebuchet MS", sans-serif; }
+.scene-guess .author, .scene-author .author { font-size: 1.45em; padding-block: .55em; }
+.coming { display: grid; align-items: center; min-height: max(52px, 2.8em); font-size: 1.15em; font-weight: bold; }
+.recap { width: 100%; }
+.recap summary { min-height: 48px; padding-block: .6em; font-weight: bold; text-decoration: underline; text-underline-offset: .2em; }
+.recap ol { text-align: left; padding-inline: .5em; }
+.recap li { padding-block: .7em; border-top: 2px dashed #447895; }
+.recap p { margin-top: .2em; }
 .champion { width: min(95%, 19em, 43vh); aspect-ratio: 520 / 168; }
 .winners { font-size: 1.35em; font-weight: 700; line-height: 1.15; text-wrap: balance; }
 .standings {
@@ -434,6 +454,7 @@ header .room-action { margin: 0; padding-inline: .2em; }
 }
 
 @media (max-width: 47.99em) {
+  .batch { flex-direction: column; align-items: center; }
   .welcome { width: min(100%, 23rem); grid-template-columns: minmax(0, 1fr); gap: .7rem; }
   .poster { flex-direction: row-reverse; justify-content: center; }
   .poster .logo { width: 55%; }
@@ -465,9 +486,11 @@ header .room-action { margin: 0; padding-inline: .2em; }
   .street span::before { transition: opacity .2s ease-out; }
   .poster .swallow { animation: swoop .28s cubic-bezier(.18,.77,.28,1); }
   .play, .results, .player .slip, .host .truth { animation: arrive .22s ease-out; }
-  .host .slip.bluff { animation: deliver .25s ease-out; }
-  .host .slip.bluff .voters { animation: arrive .2s .15s backwards; }
-  .host .author { animation: unfold .32s .42s cubic-bezier(.18,.77,.28,1) backwards; }
+  .host .scene-guess .swallow { animation: swoop .28s cubic-bezier(.18,.77,.28,1); }
+  .host :is(.scene-guess, .batch) .slip { animation: deliver .25s ease-out; }
+  .host :is(.scene-guess, .batch) .voters { animation: arrive .2s .3s backwards; }
+  .host :is(.scene-guess, .batch) .author { animation: unfold .32s .65s cubic-bezier(.18,.77,.28,1) backwards; }
+  .host .scene-author .author { animation: unfold .32s cubic-bezier(.18,.77,.28,1); }
   @keyframes swoop {
     from { transform: translate(-8%, -12%) rotate(7deg); }
     70% { transform: translateY(4%) rotate(-2deg); }

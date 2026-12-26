@@ -30,6 +30,12 @@ async function fits(page) {
     `Horizontal overflow at ${page.viewportSize().width}px`);
 }
 
+async function visibleResult(wall) {
+  await fits(wall);
+  assert.ok(await wall.locator('.result').evaluate(node => node.getBoundingClientRect().bottom <= innerHeight),
+    'The reveal must fit the projection without scrolling');
+}
+
 try {
   const [wall, first, second, third] = await Promise.all([
     screen(1280, 800), screen(393, 852, true), screen(360, 780, true), screen(430, 932, true),
@@ -63,6 +69,8 @@ try {
     assert.ok(!seen.has(q.prompt), 'Repeat on replay');
     seen.add(q.prompt);
     if (round === 6) break;
+    if (round === 4) await wall.emulateMedia({ reducedMotion: 'reduce' });
+    if (round === 5) await wall.emulateMedia({ reducedMotion: 'no-preference' });
     if (round === 1) {
       await wall.locator('.extend').click();
       await first.locator('.clock').filter({ hasText: /^(1:5\d|2:00)$/ }).waitFor();
@@ -70,7 +78,7 @@ try {
         Number(clock.style.getPropertyValue('--remaining')));
       assert.ok(fraction > 0.9 && fraction <= 1);
     }
-    const answers = ['O cutie cu nasturi', 'Un urs cu pălărie', 'O bicicletă'];
+    const answers = ['O cutie cu nasturi', round === 2 ? 'O cutie cu nasturi' : 'Un urs cu pălărie', 'O bicicletă'];
     for (const [i, page] of phones.entries()) {
       const input = page.locator('#bluff');
       await input.fill(answers[i]);
@@ -78,24 +86,58 @@ try {
       await input.waitFor({ state: 'hidden' });
       if (round === 1 && !i) await page.reload();
     }
-    await Promise.all(phones.map(async (page, i) => {
+    const picks = round === 1 ? [answers[1], answers[0], answers[0]]
+      : round === 2 ? [q.answer, q.answer, answers[0]]
+      : [q.answer, round === 3 ? q.answer : answers[0], q.answer];
+    for (const [i, page] of phones.entries()) {
       const options = page.locator('button.choice');
       await options.first().waitFor();
       assert.equal(await options.count(), 4);
       assert.ok(await options.filter({ hasText: answers[i] }).isDisabled());
       await fits(page);
-      await options.filter({ hasText: i === 1 ? answers[0] : q.answer }).click();
-    }));
-    await wall.locator('.result').getByText(answers[0], { exact: false }).first().waitFor();
-    await third.locator('.result').getByText(answers[0], { exact: false }).first().waitFor();
-    assert.ok(await wall.locator('.result').evaluate(panel =>
-      panel.getAnimations({ subtree: true }).every(animation => animation.playState !== 'running')));
-    await wall.locator('.result .primary').click();
+      await options.filter({ hasText: picks[i] }).click();
+      if (!i) await page.getByText('Privește ecranul mare!').waitFor();
+    }
+    if (round === 1) {
+      await wall.locator('.batch').getByText(answers[1]).waitFor();
+      assert.equal(await wall.locator('.result button').count(), 0);
+      await third.locator('.recap summary').click();
+      await third.locator('.recap').getByText('Autor: Toma').waitFor();
+    }
+    if (round !== 3) {
+      const open = wall.getByRole('button', { name: 'Deschide biletul' });
+      await open.waitFor();
+      assert.ok(await open.isDisabled());
+      await wall.locator('.scene-guess').getByText('Cine a inventat asta?').waitFor();
+      if (round === 2) {
+        await wall.reload();
+        await open.waitFor();
+        await third.reload();
+      }
+      if (round !== 1) await third.locator('.recap summary').click();
+      await third.locator('.pending').getByText(answers[0], { exact: false }).waitFor();
+      assert.ok(await wall.locator('.result').evaluate(panel =>
+        panel.getAnimations({ subtree: true }).every(animation => animation.playState !== 'running')));
+      assert.ok(!(await third.locator('.recap').textContent()).includes('Autor: Ana'));
+      await open.click();
+      const author = round === 2 ? 'Autori: Ana, Toma' : 'Autor: Ana';
+      await wall.locator('.scene-author').getByText(author).waitFor();
+      await third.locator('.recap').getByText(author).waitFor();
+      assert.equal(await third.locator('#notice').textContent(), author);
+      await fits(third);
+      assert.equal(await third.locator('.recap').getByText(answers[0], { exact: false }).count(), 1);
+    }
     await wall.getByText(q.story, { exact: false }).first().waitFor();
     await third.getByText(q.story, { exact: false }).first().waitFor();
     await wall.locator('.result .primary').click();
     await wall.locator('.standings').first().waitFor();
     await fits(wall);
+    if (round === 1) {
+      await third.locator('.standings').waitFor();
+      await third.locator('.recap summary').click();
+      assert.equal(await third.locator('.recap li').count(), 3);
+      await third.locator('.recap').getByText(q.story).waitFor();
+    }
     if (round === 5) {
       await wall.locator('#screen.finished').waitFor();
       await third.locator('#screen.finished').waitFor();
@@ -126,8 +168,38 @@ try {
   await first.locator('#name').fill(names[0]);
   await first.locator('.entry .primary').click();
   await wall.locator('.names').getByText(names[0], { exact: true }).waitFor();
+  await wall.setViewportSize({ width: 1366, height: 768 });
+  const family = [...phones, ...await Promise.all(Array.from({ length: 9 }, () => screen(360, 780, true)))];
+  await Promise.all(family.slice(1).map(async (page, i) => {
+    await page.goto(`${origin}/?code=${fresh}`);
+    await page.locator('#name').fill(`Jucător ${i + 2}`);
+    await page.locator('.entry .primary').click();
+  }));
+  await wall.getByText('Suntem toți!').waitFor();
+  await wall.locator('.start').click();
+  const entries = family.map((_, i) => `Coșul cu numărul ${i + 1} din grădina bunicii`);
+  await Promise.all(family.map(async (page, i) => {
+    await page.locator('#bluff').fill(entries[i]);
+    await page.locator('#bluff').press('Enter');
+  }));
+  await Promise.all(family.map((page, i) =>
+    page.locator('button.choice').filter({ hasText: entries[i < 3 ? i + 1 : 0] }).click()));
+  await wall.locator('.batch .author').last().waitFor();
+  assert.equal(await wall.locator('.batch .slip').count(), 3);
+  await first.locator('.recap summary').waitFor();
+  await visibleResult(wall);
+  await wall.locator('.scene-guess').getByText(entries[0]).waitFor();
+  await first.reload();
+  await first.locator('.recap summary').click();
+  await first.locator('.pending').waitFor();
+  assert.equal(await first.locator('.recap li').count(), 4);
+  await visibleResult(wall);
+  await wall.getByRole('button', { name: 'Deschide biletul' }).click();
+  await wall.locator('.scene-author').getByText('Autor: Ana').waitFor();
+  await wall.locator('.sunrise').waitFor();
+  await first.locator('.sunrise').waitFor();
   assert.deepEqual(errors, []);
-  console.log('Five rounds, reconnect, reveals, scores, replay and a mid-game restart passed.');
+  console.log('Five rounds, reconnect, scores, replay, restart and a 12-player reveal passed.');
 } finally {
   await browser.close();
   server.close();

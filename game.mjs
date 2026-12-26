@@ -1,6 +1,6 @@
 // Each of five prompts has one blank: invent a convincing answer, then pick the truth.
 // Reading what the family will believe matters: even two identical bluffs can both score.
-// The host starts, extends timers and steps through reveals to scores; phones submit and vote.
+// The room guesses who wrote the most convincing bluff. The host opens that slip, then the scores.
 // With moderation on, the first phone can remove entries before approving the ballot.
 const TOTAL = 5;
 const durations = { bluff: 90_000, review: 60_000, vote: 60_000 };
@@ -47,7 +47,7 @@ export function createGame(questions, random = Math.random) {
   return {
     questions: shuffled(questions, random), random, offset: 0,
     phase: 'lobby', round: 0, players: [], moderation: false, deadline: null,
-    responses: new Map(), options: [], ballot: 0, cardIndex: 0,
+    responses: new Map(), options: [], ballot: 0, reveal: null,
   };
 }
 
@@ -78,6 +78,7 @@ function enter(game, phase, now) {
 function startRound(game, now) {
   game.round++;
   game.options = [];
+  game.reveal = null;
   enter(game, 'bluff', now);
 }
 
@@ -121,28 +122,55 @@ function reveal(game) {
   for (const [voter, id] of game.responses) {
     cards.find(card => card.id === id).voters.push(voter);
   }
-  game.options = cards.filter(card => card.kind === 'bluff' && card.voters.length);
+  // Stable ties use the already shuffled ballot, not submission order. Decoys never headline.
+  const rank = card => card.authors.length ? card.voters.length : 0;
+  game.options = cards.filter(card => card.kind === 'bluff' && card.voters.length)
+    .sort((a, b) => rank(a) - rank(b));
   game.options.push(cards.find(card => card.kind === 'truth'));
-  game.cardIndex = 0;
   enter(game, 'reveal');
+  showFrom(game, 0);
+}
+
+function showFrom(game, start) {
+  const truth = game.options.length - 1;
+  const spotlight = game.options[truth - 1]?.authors.length ? truth - 1 : truth;
+  if (start < spotlight) {
+    game.reveal = { stage: 'bluffs', start, end: Math.min(start + 3, spotlight) };
+  } else {
+    game.reveal = { stage: start === truth ? 'truth' : 'guess', start, end: start + 1 };
+  }
+}
+
+// Start reading time only once the projection has actually displayed this group.
+export function shown(game, now) {
+  const scene = game.reveal;
+  if (scene?.stage === 'bluffs') scene.advanceAt = now + 1400 + 800 * (scene.end - scene.start);
+  if (scene?.stage === 'author') scene.advanceAt = now + 3000;
 }
 
 function next(game, now) {
   if (game.phase === 'scores') return startRound(game, now);
   if (game.phase !== 'reveal') throw new Error('Nu poți continua încă.');
-  if (++game.cardIndex < game.options.length) return;
+  if (game.reveal.stage === 'guess') {
+    game.reveal.stage = 'author';
+    return;
+  }
+  if (game.reveal.stage !== 'truth') throw new Error('Dezvăluirea continuă automat.');
   for (const card of game.options) {
     for (const player of game.players) {
       if (card.kind === 'truth' && card.voters.includes(player.id)) player.score += 2;
       if (card.authors.includes(player.id)) player.score += card.voters.length;
     }
   }
-  game.options = [];
   enter(game, game.round === TOTAL ? 'finished' : 'scores');
 }
 
 export function tick(game, now) {
   if (!Number.isFinite(now)) throw new Error('Ora jocului nu este validă.');
+  if (game.reveal?.advanceAt <= now) {
+    showFrom(game, game.reveal.end);
+    return true;
+  }
   if (game.deadline === null || now < game.deadline) return false;
   if (game.phase === 'bluff') closeBluffs(game, now);
   else if (game.phase === 'review') startBallot(game, 'vote', [], now);
@@ -214,7 +242,7 @@ export function view(game, actor) {
   const moderator = me === game.players[0]?.id;
   const voting = game.phase === 'vote';
   const showOptions = voting || (game.phase === 'review' && moderator);
-  const card = game.phase === 'reveal' ? game.options[game.cardIndex] : null;
+  const scene = me || game.phase === 'reveal' ? game.reveal : null;
   const nameOf = id => game.players.find(p => p.id === id).name;
   return {
     phase: game.phase, round: game.round, total: TOTAL,
@@ -226,9 +254,14 @@ export function view(game, actor) {
     options: showOptions ? game.options.map(({ id, text, authors }) => ({
       id, text, disabled: voting && authors.includes(me),
     })) : [],
-    card: card ? {
-      kind: card.kind, text: card.text, authors: card.authors.map(nameOf),
-      voters: card.voters.map(nameOf), story: card.kind === 'truth' ? question(game).story : '',
+    reveal: scene ? {
+      stage: scene.stage,
+      // Phones keep the already projected slips for anyone who missed a beat.
+      cards: game.options.slice(me ? 0 : scene.start, scene.end).map(card => ({
+        kind: card.kind, text: card.text,
+        authors: scene.stage === 'guess' && card === game.options[scene.start] ? null : card.authors.map(nameOf),
+        voters: card.voters.map(nameOf), story: card.kind === 'truth' ? question(game).story : '',
+      })),
     } : null,
   };
 }
