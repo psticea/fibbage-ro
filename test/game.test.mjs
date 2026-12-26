@@ -186,7 +186,8 @@ test('only the first phone reviews anonymous entries; removal and approval creat
   const review = view(game, 'p0');
   assert.equal(review.phase, 'review');
   assert.equal(review.deadline, 60_000);
-  assert.deepEqual(review.options.map(o => o.text).sort(), ['Păstrat', 'Secret']);
+  assert.deepEqual(review.options.map(o => o.text).sort(),
+    ['Păstrat', 'Secret', deck[0].answer, deck[0].decoys[0]].sort());
   for (const option of review.options) {
     assert.deepEqual(option, { id: option.id, text: option.text, disabled: false });
   }
@@ -201,14 +202,37 @@ test('only the first phone reviews anonymous entries; removal and approval creat
   }
   act(game, 'p0', remove, 1);
   assert.throws(() => act(game, 'p0', remove, 2));
-  assert.equal(view(game, 'p0').options.length, 1);
+  assert.equal(view(game, 'p0').options.length, 3);
+  const truth = review.options.find(o => o.text === deck[0].answer);
+  act(game, 'p0', { type: 'remove', value: truth.id }, 2);
+  assert.ok(!view(game, 'p0').options.some(o => o.text === truth.text));
   act(game, 'p0', { type: 'approve' }, 3);
   const ballot = screen(game);
   assert.equal(ballot.phase, 'vote');
   assert.equal(ballot.deadline, 60_003);
   assert.ok(!ballot.options.some(o => o.text === 'Secret' || review.options.some(r => r.id === o.id)));
+  assert.ok(ballot.options.some(o => o.text === truth.text));
+  assert.equal(view(game, 'p3').options.filter(o => !o.disabled).length, 3);
   assert.equal(view(game, 'p3').options.find(o => o.text === 'Păstrat').disabled, true);
   assert.equal(view(game, 'p0').options.some(o => o.disabled), false);
+});
+
+test('review includes the full ballot even when everyone submitted the truth', () => {
+  const game = room(2, seeded(42));
+  host(game, 'moderation', 0, true);
+  host(game, 'start');
+  const q = deck.find(item => item.prompt === screen(game).prompt);
+  submit(game, 0, q.answer);
+  submit(game, 1, q.aliases[0]);
+  const review = view(game, 'p0');
+  assert.equal(review.phase, 'review');
+  assert.equal(review.options.length, 3);
+  assert.ok(review.options.some(o => o.text === q.answer));
+  act(game, 'p0', { type: 'approve' }, 1);
+  assert.deepEqual(screen(game).options.map(o => o.text).sort(), review.options.map(o => o.text).sort());
+  vote(game, 0, q.answer, 2);
+  vote(game, 1, q.answer, 3);
+  assert.equal(screen(game).card.kind, 'truth');
 });
 
 test('unapproved submissions never reach the wall after review expires', () => {
@@ -233,7 +257,7 @@ test('a removed guess matching a curated decoy stays out when other decoys suffi
   host(game, 'start');
   submit(game, 0, 'PLOAIE0');
   submit(game, 1, deck[0].answer);
-  const [guess] = view(game, 'p0').options;
+  const guess = view(game, 'p0').options.find(o => o.text === 'PLOAIE0');
   act(game, 'p0', { type: 'remove', value: guess.id }, 1);
   act(game, 'p0', { type: 'approve' }, 2);
   assert.equal(screen(game).options.length, 3);
@@ -278,6 +302,7 @@ function seeded(seed) {
 test('200 seeded games and replays: valid choices, shuffled truth, bounded reveals and scoring', () => {
   const firstPrompts = new Set();
   const positions = new Set();
+  const reviewPositions = new Set();
   const totals = [0, 0, 0, 0];
   for (let seed = 1; seed <= 200; seed++) {
     const random = seeded(seed);
@@ -299,7 +324,11 @@ test('200 seeded games and replays: valid choices, shuffled truth, bounded revea
           i === 3 ? q.answer : `Invenție ${Math.floor(random() * size)}`);
         submissions.forEach((text, i) => submit(game, i, text, ++now));
         if (screen(game).phase === 'review') {
+          const review = view(game, 'p0').options;
+          reviewPositions.add(review.findIndex(o => o.text === q.answer));
+          assert.ok(review.every(o => !o.disabled));
           act(game, 'p0', { type: 'approve' }, ++now);
+          assert.deepEqual(screen(game).options.map(o => o.text).sort(), review.map(o => o.text).sort());
         }
         const ballot = screen(game);
         assert.equal(ballot.phase, 'vote');
@@ -338,6 +367,6 @@ test('200 seeded games and replays: valid choices, shuffled truth, bounded revea
     }
     assert.equal(seen.size, 10);
   }
-  assert.ok(firstPrompts.size > 1 && positions.size > 1);
+  assert.ok(firstPrompts.size > 1 && positions.size > 1 && reviewPositions.size > 1);
   assert.ok(totals[0] > 1.2 * Math.max(...totals.slice(1)));
 });

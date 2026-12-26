@@ -80,15 +80,7 @@ function startRound(game, now) {
   enter(game, 'bluff', now);
 }
 
-function ballot(game, options) {
-  // Assign fresh IDs only after shuffling, never by submission order or answer type.
-  game.ballot++;
-  game.options = shuffled(options, game.random).map((option, index) => ({
-    ...option, id: `${game.ballot.toString(36)}-${index.toString(36)}`,
-  }));
-}
-
-function startVote(game, bluffs, now) {
+function startBallot(game, phase, bluffs, now) {
   const q = question(game);
   const options = [...bluffs, { kind: 'truth', text: q.answer, authors: [] }];
   // Each author loses exactly one choice, even when several wrote the same bluff.
@@ -99,8 +91,12 @@ function startVote(game, bluffs, now) {
       options.push({ kind: 'bluff', text, authors: [] });
     }
   }
-  ballot(game, options);
-  enter(game, 'vote', now);
+  // Both ballots hide submission order and use the same curated choices unless bluffs change.
+  game.ballot++;
+  game.options = shuffled(options, game.random).map((option, index) => ({
+    ...option, id: `${game.ballot.toString(36)}-${index.toString(36)}`,
+  }));
+  enter(game, phase, now);
 }
 
 function closeBluffs(game, now) {
@@ -113,16 +109,10 @@ function closeBluffs(game, now) {
     if (!bluffs.has(normalized)) bluffs.set(normalized, { kind: 'bluff', text, authors: [] });
     bluffs.get(normalized).authors.push(id);
   }
-  const entries = [...bluffs.values()];
   // Prefer unused text even if a submitted copy of a curated decoy is later removed.
   game.decoys = shuffled(q.decoys, game.random).sort((a, b) =>
     Number(bluffs.has(key(a))) - Number(bluffs.has(key(b))));
-  if (game.moderation && entries.length) {
-    ballot(game, entries);
-    enter(game, 'review', now);
-  } else {
-    startVote(game, entries, now);
-  }
+  startBallot(game, game.moderation ? 'review' : 'vote', [...bluffs.values()], now);
 }
 
 function reveal(game) {
@@ -158,7 +148,7 @@ export function tick(game, now) {
   if (!Number.isFinite(now)) throw new Error('Ora jocului nu este validă.');
   if (game.deadline === null || now < game.deadline) return false;
   if (game.phase === 'bluff') closeBluffs(game, now);
-  else if (game.phase === 'review') startVote(game, [], now);
+  else if (game.phase === 'review') startBallot(game, 'vote', [], now);
   else if (game.phase === 'vote') reveal(game);
   return true;
 }
@@ -194,7 +184,10 @@ export function act(game, actor, action, now) {
       return startRound(game, now);
     }
   } else if (game.phase === 'review' && actor === game.players[0].id) {
-    if (type === 'approve') return startVote(game, game.options, now);
+    if (type === 'approve') {
+      const approved = game.options.filter(option => option.authors.length);
+      return startBallot(game, 'vote', approved, now);
+    }
     if (type === 'remove') {
       const index = game.options.findIndex(option => option.id === value);
       if (index < 0) throw new Error('Răspunsul nu există.');
