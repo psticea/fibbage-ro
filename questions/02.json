@@ -1,49 +1,68 @@
 [
   {
-    "prompt": "Ca să țină elefanții departe de recolte, fermierii din două sate din Kenya au agățat între stâlpii gardurilor ___.",
-    "answer": "stupi de albine",
+    "prompt": "La Alba Iulia, cam 2.000 de ___ s-au luat la întrecere pe râul Ampoi, iar înainte de start se vindeau cu 10 lei bucata.",
+    "answer": "rățuște de plastic",
     "aliases": [
-      "stupi", "stupi cu albine", "albine", "niște stupi", "niște stupi de albine",
-      "stup", "un stup", "stup de albine", "un stup de albine", "stup cu albine", "un stup cu albine"
+      "rățuște", "rațe", "rățuște din plastic", "rațe de plastic", "rațe din plastic",
+      "rățuște de jucărie", "rațe de jucărie", "rățuște de baie", "rațe de baie",
+      "rățuște galbene", "rațe galbene", "rățuște galbene de plastic", "rățuște galbene din plastic",
+      "rățuște de cauciuc", "rațe de cauciuc", "rățuște din cauciuc", "rațe din cauciuc"
     ],
-    "decoys": ["clopote de aramă", "oglinzi rotunde", "săculeți cu piper"],
-    "story": "Elefanții se tem de înțepături în vârful trompei, iar fermierii se aleg și cu miere din gard!",
-    "source": "https://www.biology.ox.ac.uk/node/4170326"
+    "decoys": ["bărcuțe de lemn", "mingi de ping-pong", "broscuțe de plută"],
+    "story": "Niciuna n-a dat din picioare, dar cele 900 de rățuște vândute au ajutat la strângerea de bani pentru spitalul din oraș!",
+    "source": "https://alba24.ro/video-cursa-de-ratuste-la-alba-iulia-in-scopuri-caritabile-banii-merg-la-dotarea-unei-sectii-a-spitalului-judetean-alba-1140333.html"
   },
   {
-    "prompt": "La Horezu, „stiloul” cu care meșterii pictează pe lut are ca peniță o pană de gâscă și ca rezervor de vopsea ___.",
-    "answer": "un corn de vită",
+    "prompt": "În 1952, un șofer traversa un pod din Londra când acesta a început să se ridice. A sărit de pe o jumătate pe alta cu ___.",
+    "answer": "un autobuz cu etaj",
     "aliases": [
-      "corn de vită", "cornul de vită", "corn de vacă", "un corn de vacă", "cornul de vacă", "cornul unei vaci",
-      "corn de bou", "un corn de bou", "cornul unui bou", "corn de taur", "un corn de taur", "cornul unui taur",
-      "un corn", "corn"
+      "autobuz", "un autobuz", "autobuzul", "autobuz cu etaj", "autobuzul cu etaj",
+      "autobuz etajat", "un autobuz etajat", "autobuzul etajat", "autobuz cu două etaje",
+      "un autobuz cu două etaje", "autobuzul cu două etaje", "autobuz cu 2 etaje", "un autobuz cu 2 etaje",
+      "un autobuz roșu", "autobuz roșu", "un autobuz londonez", "un autobuz cu pasageri", "un autobuz roșu cu etaj",
+      "autobuzul 78", "un double-decker", "double-decker", "double decker"
     ],
-    "decoys": ["o coajă de ou", "un tub de trestie", "o tărtăcuță uscată"],
-    "story": "Culoarea curge din corn prin pană și, din câteva mișcări, pe farfurie poate să apară un cocoș!",
-    "source": "https://agerpres.ro/documentare/2018/06/27/romania-in-anul-patrimoniului-cultural-ceramica-de-horezu--139130"
+    "decoys": ["o mașină de pompieri", "un camion cu remorcă", "o dubă de poștă"],
+    "story": "Autobuzul de pe linia 78 avea 20 de pasageri la bord, iar pentru curaj șoferul a primit zece lire și o zi liberă!",
+    "source": "https://www.towerbridge.org.uk/stories/bus-jump"
   },
   {
-    "prompt": "În America de Nord, trei depozite au loc pentru o rezervă dulce de 218.000 de butoaie de ___ pentru anii cu recoltă slabă.",
-    "answer": "sirop de arțar",
-    "aliases": ["sirop din arțar", "sirop de arțar canadian", "sirop de arțar pur", "siropul de arțar", "sirop canadian de arțar", "sirop din sevă de arțar"],
-    "decoys": ["suc de mere", "miere de albine", "dulceață de afine"],
-    "story": "În Québec există o adevărată rezervă strategică pentru clătite: în anii buni, surplusul de sirop umple butoaiele pentru anii mai slabi!",
-    "source": "https://ppaq.ca/en/sale-purchase-maple-syrup/worlds-only-reserve-maple-syrup/"
+    "prompt": "O jucărie americană își trage numele de la leguma în care copiii înfigeau ochi, nas și urechi de plastic: ___.",
+    "answer": "un cartof",
+    "aliases": [
+      "cartof", "cartoful", "cartofi", "un cartof adevărat", "cartof adevărat", "un cartof crud", "cartof crud",
+      "o barabulă", "barabulă", "un crumpen", "crumpen", "un cartofior", "cartofior",
+      "o picioică", "picioică", "o piciocă", "piciocă", "domnul cartof", "Mr. Potato Head", "Mr Potato Head"
+    ],
+    "decoys": ["o ceapă", "un morcov", "o sfeclă"],
+    "story": "După ce părinții s-au plâns că legumele uitate prin casă putrezesc, până și capul Domnului Cartof a ajuns să fie din plastic!",
+    "source": "https://www.museumofplay.org/blog/why-stop-at-potatoes/"
   },
   {
-    "prompt": "Pentru o expoziție din Buzău despre o călătorie pe jos în jurul lumii, o meșteră a făcut de mână 497 de perechi de ___.",
-    "answer": "opinci",
-    "aliases": ["opinci de piele", "opinci din piele", "opinci tradiționale", "opinci românești", "opinci țărănești", "opincă", "opincuțe"],
-    "decoys": ["sandale", "cizme", "bocanci"],
-    "story": "Dumitru Dan povestea că el și prietenii lui au tocit atâtea perechi de opinci încercând să facă înconjurul lumii pe jos, în costum popular!",
-    "source": "https://cjbuzau.ro/muzeul-judetean-buzau-colectii-inedite-colectia-dumitru-dan/"
+    "prompt": "În 2020, un meșter din Cluj a croit din aproape un metru pătrat de piele ___ ca să țină oamenii la distanță unii de alții.",
+    "answer": "o pereche de pantofi cu bot lung",
+    "aliases": [
+      "pantofi", "pantofi de piele", "pantofi din piele", "o pereche de pantofi", "o pereche de pantofi de piele",
+      "pantofi lungi", "pantofi foarte lungi", "o pereche de pantofi lungi", "o pereche de pantofi cu botul lung",
+      "o pereche de pantofi cu vârfuri lungi", "pantofi cu bot lung", "pantofi cu botul foarte lung",
+      "pantofi cu botul lung", "pantofi cu vârf lung", "pantofi cu vârful lung", "pantofi cu vârfuri lungi",
+      "pantofi cu vârful alungit", "pantofi cu vârfurile lungi", "pantofi uriași", "pantofi imenși",
+      "pantofi mari", "pantofi gigantici", "o pereche de pantofi uriași", "pantofi mărimea 75",
+      "pantofi numărul 75", "pantofi de distanțare socială", "încălțăminte cu vârful lung"
+    ],
+    "decoys": ["o pălărie cu boruri cât roata", "un rucsac lat cât o bancă", "o fustă largă pe cercuri"],
+    "story": "Cizmarul zicea că, dacă se întâlnesc doi oameni încălțați cu pantofii lui mărimea 75, între ei rămâne aproape un metru și jumătate!",
+    "source": "https://www.romania-actualitati.ro/stiri/life-style/reuters-cizmar-roman-asigura-distantarea-sociala-cu-pantofi-de-marimea-75-id136683.html"
   },
   {
-    "prompt": "Pe capacul cupei de la Wimbledon tronează un fruct de metal pe care altădată doar englezii bogați și-l permiteau la masă: ___.",
-    "answer": "un ananas",
-    "aliases": ["ananas", "ananasul", "ananas de metal", "un ananas de metal", "ananas metalic", "un ananas metalic"],
-    "decoys": ["o portocală", "o rodie", "un mango"],
-    "story": "Când campionul ridică trofeul de tenis, ține deasupra capului un ananas care nu se va coace niciodată: cupa e din argint aurit!",
-    "source": "https://www.wimbledon.com/en_GB/news/wimbledon_2026_food_and_drink_feature"
+    "prompt": "În Islanda, turiștii puteau alege unul dintre cei trei ___ care răspundeau la e-mailuri pășind pe o tastatură uriașă.",
+    "answer": "cai",
+    "aliases": [
+      "cai islandezi", "cai din Islanda", "cai dresați", "cai adevărați", "căluți", "căluți islandezi",
+      "caii", "cal", "un cal", "calul", "un cal islandez", "cal islandez", "trei cai", "3 cai"
+    ],
+    "decoys": ["reni", "câini", "berbeci"],
+    "story": "În reclama islandeză, iapa Steluța scria repede cu copitele, dar mai trăgea câte un pui de somn în timpul programului!",
+    "source": "https://www.visiticeland.com/outhorse-your-email/"
   }
 ]
