@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { act, createGame, join, view } from '../game.mjs';
 
 const questions = JSON.parse(readFileSync(new URL('../questions.json', import.meta.url), 'utf8'));
 
@@ -22,6 +23,39 @@ test('the deck has ten distinct prompts and truths, including alternative spelli
   assert.equal(new Set(prompts).size, prompts.length, 'Repeated prompt');
   assert.equal(new Set(truths).size, truths.length, 'Repeated answer or alias');
 });
+
+for (const [answer, equivalents, bluff] of [
+  ['chiar blocul lor', ['Un bloc de locuințe', 'UN BLOC de LOCUINTE', 'un bloc', 'chiar blocul lor'], 'o casă'],
+  ['un pinguin', ['pinguinul regal'], 'un pinguin imperial'],
+  ['o muzicuță', ['o armonica de gura'], 'o armonică de mână'],
+  ['stupi de albine', ['un stup cu albine'], 'faguri de miere'],
+  ['sirop de arțar', ['sirop din sevă de arțar'], 'sevă de arțar'],
+]) {
+  test(`only equivalent answers merge silently into "${answer}"`, () => {
+    const question = questions.find(q => q.answer === answer);
+    assert.ok(question);
+    const game = createGame([question, ...questions.filter(q => q !== question)], () => 0.999);
+    const entries = [...equivalents, bluff];
+    entries.forEach((_, i) => join(game, `p${i}`, `Jucător ${i}`));
+    act(game, 'host', { type: 'start' }, 0);
+
+    equivalents.forEach((value, i) => {
+      act(game, `p${i}`, { type: 'bluff', value }, 1);
+      const phone = view(game, `p${i}`);
+      assert.equal(phone.submitted, true);
+      assert.deepEqual(phone.options, []);
+    });
+    const author = `p${equivalents.length}`;
+    act(game, author, { type: 'bluff', value: bluff }, 2);
+
+    const ballot = view(game, 'host');
+    assert.equal(ballot.phase, 'vote');
+    const choices = ballot.options.map(o => o.text).filter(text => !question.decoys.includes(text));
+    assert.deepEqual(choices.sort(), [answer, bluff].sort());
+    equivalents.forEach((_, i) => assert.deepEqual(view(game, `p${i}`).options, ballot.options));
+    assert.deepEqual(view(game, author).options.filter(o => o.disabled).map(o => o.text), [bluff]);
+  });
+}
 
 for (const [index, question] of questions.entries()) {
   test(`question ${index + 1}: ${question.prompt}`, () => {
