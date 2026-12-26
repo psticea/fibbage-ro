@@ -30,6 +30,18 @@ async function fits(page) {
     `Horizontal overflow at ${page.viewportSize().width}px`);
 }
 
+async function readable(page, selector, minimum, projection = false) {
+  await fits(page);
+  const text = page.locator(selector);
+  await text.first().waitFor();
+  const problems = await text.evaluateAll((nodes, { minimum, projection }) => nodes.filter(node => {
+    const { left, right, top, bottom } = node.getBoundingClientRect();
+    return parseFloat(getComputedStyle(node).fontSize) < minimum || left < 0 || right > innerWidth
+      || (projection && (top < 0 || bottom > innerHeight));
+  }).map(node => node.innerText), { minimum, projection });
+  assert.deepEqual(problems, [], `Small or off-screen text at ${page.viewportSize().width}px`);
+}
+
 async function visibleResult(wall) {
   await fits(wall);
   assert.ok(await wall.locator('.result').evaluate(node => node.getBoundingClientRect().bottom <= innerHeight),
@@ -247,6 +259,19 @@ try {
     await page.locator('#bluff').fill(entries[i]);
     await page.locator('#bluff').press('Enter');
   }));
+  await wall.locator('.choice').nth(12).waitFor();
+  for (const [width, height, minimum] of [[1920, 1080, 28], [1366, 768, 22]]) {
+    await wall.setViewportSize({ width, height });
+    await readable(wall, '.question, .choice > span, .clock, .progress, .extend', minimum, true);
+  }
+  const narrow = family.at(-1);
+  await narrow.locator('.choice').nth(12).waitFor();
+  await narrow.evaluate(() => {
+    const root = document.documentElement;
+    root.style.fontSize = `${2 * parseFloat(getComputedStyle(root).fontSize)}px`;
+  });
+  await readable(narrow, '.choice > span, .clock, .reminder summary', 36);
+  await narrow.evaluate(() => document.documentElement.style.removeProperty('font-size'));
   await Promise.all(family.map((page, i) =>
     page.locator('button.choice').filter({ hasText: entries[i < 3 ? i + 1 : 0] }).click()));
   await wall.locator('.batch .author').last().waitFor();

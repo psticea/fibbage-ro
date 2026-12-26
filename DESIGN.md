@@ -12,16 +12,16 @@ colors:
   perforation: "#447895"
   ruling: "#8494a2"
   disabledPaper: "#deebed"
-  disabledInk: "#405575"
+  disabledInk: "#344b69"
   waiting: "#ffebb1"
   paperHover: "#fff0ba"
   sunHover: "#ffda61"
-  placeholder: "#626f84"
+  placeholder: "#344b69"
   ticketSeam: "#798495"
 typography:
   body:
     fontFamily: "Trebuchet MS, Segoe UI, sans-serif"
-    fontSize: "112.5%"
+    fontSize: "125%"
     lineHeight: 1.4
   headline:
     fontFamily: "Grandstander, Trebuchet MS, Segoe UI, sans-serif"
@@ -58,9 +58,11 @@ Print in midnight blue on pale sky or ivory paper. Sunflower marks the main acti
 
 Use the cut lettering in `public/logo.svg` for the title only. Local Grandstander Bold (Latin and Latin Extended) carries questions, headings and primary actions. Keep answers and instructions in a clear sans serif. Left-align choices and let long words wrap.
 
+Start at 125% of the reader's text setting on phones. Scale wall text with `--room-type`, including the full ballot and final standings. At default settings, keep prompts, answers and scores at least 18 CSS px on phones, 22 at 1366 × 768 and 28 at 1920 × 1080. Use at least 7:1 contrast for these, even for the player's own disabled answer, and 4.5:1 for other text. Check the projection from the farthest seat.
+
 ## Layout
 
-The phone has one column. The projection has room for the QR code next to the roster, a grid of answers, or two columns of scores. Stamp the same numbers on both ballots. Keep the timed header in view, with a question disclosure on phones and the tally and extra time on the wall. Let long lists scroll with the page. The village sits below the content, never over it.
+The phone has one column. The projection has room for the QR code next to the roster, a grid of answers, or two columns of scores. Stamp the same numbers on both ballots. Keep the timed header in view, with a question disclosure on phones and the tally and extra time on the wall. At larger phone text settings, give the question and each player's name their own lines. Let long lists scroll with the page. The village sits below the content, never over it.
 
 ## Elevation & Depth
 
