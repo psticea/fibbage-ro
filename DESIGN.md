@@ -62,7 +62,7 @@ Start at 125% of the reader's text setting on phones. Scale wall text with `--ro
 
 ## Layout
 
-The phone has one column. The projection has room for the QR code next to the roster, a grid of answers, or two columns of scores. Stamp the same numbers on both ballots. Keep the timed header in view, with a question disclosure on phones and the tally and extra time on the wall. At larger phone text settings, give the question and each player's name their own lines. Let long lists scroll with the page. The village sits below the content, never over it.
+The phone has one column. The projection has room for the QR code next to the roster, a grid of answers, or a single vertical list of scores. Stamp the same numbers on both ballots. Keep the timed header in view, with a question disclosure on phones and the tally and extra time on the wall. At larger phone text settings, give the question and each player's name their own lines. Let long lists scroll with the page. The village sits below the content, never over it.
 
 ## Elevation & Depth
 
@@ -70,10 +70,12 @@ Hard ink shadows lift paper and buttons off the sky. Flat slips on the wall are 
 
 Save the most-voted player invention for the swallow. Break ties by taking the last tied slip in shuffled ballot order. Ask “Cine a inventat asta?” and let the host open the slip to name all its authors. The sunrise follows automatically. Game-written decoys never get the guessing pause. Phones cue everyone to look up and keep a readable recap through scores, adding results only after the wall has shown them.
 
-For the finale, bring the players' dressed-up portraits onto an embroidered paper podium, third place through first. Share a step for a tie and skip unoccupied ranks. The swallow asks “Cine ia cupa?” until first place lands with the cup and a single burst of paper confetti. Move the podium aside for the full standings and replay controls. Keep each beat hidden from sight and screen readers until its turn. Phones, returning hosts and reduced-motion projections go straight to the settled result.
+Between questions, pin up the previous top six places, including everyone tied for sixth. Show the round's gains, then slide the same paper rows into their new order. Bring newcomers in as outgoing rows leave, without showing lower places. Mark every leader in sunflower and announce a change or tie. Hold until the host chooses “Următoarea întrebare”.
+
+For the finale, skip the intermediate standings. Bring the players' dressed-up portraits onto an embroidered paper podium, third place through first. Share a step for a tie and skip unoccupied ranks. The swallow asks “Cine ia cupa?” until first place lands with the cup and a single burst of paper confetti. Move the podium aside for the full standings and replay controls. Keep each beat hidden from sight and screen readers until its turn. Returning hosts and reduced-motion projections go straight to the settled result.
 
 ## Components
 
-Use native labeled inputs and buttons. Never replace the focused input or ballot when another player responds. Keep the phone owner's row in reversed ink with “(tu)”, independent of rank. Name all tied winners in the finale. Only the first phone shows private review controls.
+Use native labeled inputs and buttons. Never replace the focused input or ballot when another player responds. After the projection settles, each phone shows only its owner's portrait, actual place, round gain and total, even at the finish. Keep the answer recap in its own disclosure. Name all tied winners on the final projection. Only the first phone shows private review controls.
 
 The countdown pairs steady tabular digits with a shrinking sunflower strip. A warning mark replaces the swallow in the final ten seconds. Extensions adjust both the time and the strip.

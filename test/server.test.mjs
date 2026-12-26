@@ -131,9 +131,14 @@ test('one projected room and twelve private phones stay in sync', async t => {
   assert.equal(phones[0].game, null);
   await send(host, 'shown');
   await send(phones[0], 'sync');
-  for (const { name, score } of phones[0].game.players) {
+  for (const { name, score } of host.game.players) {
     assert.equal(score, name === 'Jucător 1' ? 1 : name === 'Jucător 2' ? 0 : 2);
   }
+  assert.deepEqual(phones[0].game.players.map(p => [p.id, p.place, p.previousScore, p.score]),
+    [[phones[0].game.me, 1, 0, 2]]);
+  await send(phones[2], 'sync');
+  assert.equal(me(phones[2]).place, 12);
+  assert.deepEqual(phones[2].game.reveal.cards.at(-1), previous.game.reveal.cards[0]);
   assert.deepEqual(me(phones[0]).avatar, avatar);
   const replacement = await send(host, 'create');
   assert.notEqual(replacement.code, code);

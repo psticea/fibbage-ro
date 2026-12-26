@@ -410,6 +410,8 @@ test('tied winners keep their avatars and replay defaults to a different regular
     vote(game, 1, deck[i].answer);
     assert.equal(card(game).kind, 'truth');
     host(game, 'next');
+    assert.deepEqual(view(game, 'p0').players.map(p => [p.place, p.previousScore, p.score]),
+      [[1, (i % 5) * 2, (i % 5 + 1) * 2]]);
     if (i % 5 === 4) {
       assert.equal(screen(game).phase, 'finished');
       assert.equal(view(game, 'p0').phase, 'finished');
@@ -450,6 +452,7 @@ test('200 seeded games and replays: valid choices, shuffled truth, bounded revea
       host(game, command, now);
       firstPrompts.add(screen(game).prompt);
       const expected = Array(size).fill(0);
+      let lastPlaces = Array(size).fill(1);
       for (let round = 1; round <= 5; round++) {
         const { prompt, players } = screen(game);
         const q = deck.find(item => item.prompt === prompt);
@@ -511,6 +514,12 @@ test('200 seeded games and replays: valid choices, shuffled truth, bounded revea
         assert.equal(card(game).text, q.answer);
         host(game, 'next', ++now);
         assert.deepEqual(scores(game), expected);
+        const standings = screen(game).players;
+        assert.deepEqual(standings.map(p => p.previousScore), players.map(p => p.score));
+        const ordered = expected.toSorted((a, b) => b - a);
+        assert.deepEqual(standings.map(p => p.place), expected.map(score => ordered.indexOf(score) + 1));
+        if (round < 5) assert.deepEqual(standings.map(p => p.previousPlace), lastPlaces);
+        lastPlaces = standings.map(p => p.place);
         if (round < 5) host(game, 'next', ++now);
       }
       assert.equal(screen(game).phase, 'finished');

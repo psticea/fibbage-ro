@@ -488,16 +488,20 @@ function points() {
   return el('p', 'points', '+2 puncte dacă ghicești adevărul. +1 punct pentru fiecare jucător păcălit.');
 }
 
-function finale(places, list, host) {
+function finale(players) {
+  const places = new Map();
+  const list = el('ol', 'standings paper');
+  for (const player of players) {
+    const { place, name, score, avatar } = player;
+    if (!places.has(place)) places.set(place, []);
+    places.get(place).push(player);
+    list.append(el('li', place === 1 ? 'first' : '', el('b', '', `${place}.`),
+      avatarImage(avatar), el('span', '', name), el('strong', '', `${score} p.`)));
+  }
   const winners = places.get(1);
   const title = winners.length === 1 ? `${winners[0].name} a câștigat!`
     : places.size === 1 ? 'Ați câștigat cu toții!' : 'Egalitate pe primul loc!';
   const heading = el('h1', '', el('span', 'award', art('champion'), title));
-  if (!host) {
-    if (winners.length > 1) heading.append(el('span', 'winners', winners.map(p => p.name).join(', ')));
-    return el('div', 'results', heading, list, el('p', '', 'Gazda poate porni un nou joc de pe laptop.'), recap());
-  }
-
   const podium = el('div', 'podium');
   const stage = el('div', 'ceremony', heading, podium);
   heading.prepend(el('span', 'suspense', art('swallow'), 'Cine ia cupa?'));
@@ -535,27 +539,88 @@ function finale(places, list, host) {
   return result;
 }
 
-function scores(game, host) {
-  const final = game.phase === 'finished';
-  const players = [...game.players].sort((a, b) => b.score - a.score);
-  const places = new Map();
-  const list = el('ol', 'standings paper');
-  let place;
-  players.forEach((player, index) => {
-    const { id, name, score, avatar } = player;
-    if (!index || players[index - 1].score !== score) place = index + 1;
-    if (final) {
-      if (!places.has(place)) places.set(place, []);
-      places.get(place).push(player);
-    }
-    const row = el('li', place === 1 ? 'first' : '', el('b', '', `${place}.`), avatarImage(avatar),
-      el('span', '', name + (game.me === id ? ' (tu)' : '')), el('strong', '', `${score} p.`));
-    if (game.me === id) row.classList.add('me');
+function personalResult({ players: [player], phase }) {
+  const { avatar, name, place, previousScore, score } = player;
+  const final = phase === 'finished';
+  const slip = el('div', 'personal paper', el('div', 'preview', avatarImage(avatar)),
+    el('b', '', name), el('h1', '', `Locul ${place}`),
+    el('div', 'tally-points',
+      el('p', '', final ? 'Ultima rundă' : 'Runda asta', el('strong', 'gain', `+${score - previousScore}`)),
+      el('p', '', 'Total', el('strong', '', `${score} p.`))));
+  const result = el('div', 'results', slip);
+  if (final) result.append(el('p', '', 'Gazda poate porni un nou joc de pe laptop.'));
+  result.append(recap());
+  return result;
+}
+
+function lead(players) {
+  const leaders = players.filter(p => p.place === 1);
+  if (leaders.length === players.length) return 'Toți la egalitate!';
+  if (leaders.length > 1) return 'Egalitate pe primul loc!';
+  if (leaders[0].previousPlace > 1) return 'Lider nou!';
+  return `${leaders[0].name} conduce!`;
+}
+
+function roundScores(players, round) {
+  const animate = previous && matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  // Stable sorts from join order keep ties exactly where the last board left them.
+  const before = animate ? players.filter(p => p.previousPlace <= 6)
+    .sort((a, b) => a.previousPlace - b.previousPlace) : [];
+  const after = players.filter(p => p.place <= 6).sort((a, b) => a.place - b.place);
+  const announcement = el('span', '', lead(players));
+  const heading = el('h1', '', announcement);
+  const list = el('ol', 'standings');
+  list.style.setProperty('--rows', after.length);
+  if (before.length > after.length) {
+    list.classList.add('shortening');
+    list.style.setProperty('--extra', before.length - after.length);
+  }
+  const sheet = el('div', 'score-sheet paper',
+    el('div', 'score-labels', el('span', '', players.length > 6 ? 'Primele 6 locuri' : 'Jucători'),
+      el('span', '', `Runda ${round}`), el('span', '', 'Total')), list);
+  const next = button('Următoarea întrebare', () => send('next'), 'primary');
+  const result = el('div', 'results', heading, sheet, next);
+  for (const player of [...after, ...before.filter(p => p.place > 6)]) {
+    const { place, previousPlace, name, avatar, score, previousScore } = player;
+    const from = before.indexOf(player);
+    const to = after.indexOf(player);
+    const leaving = to === -1;
+    const rank = el('b', '', el('span', '', `${leaving ? previousPlace : place}.`));
+    const total = el('strong', '', el('span', '', `${leaving ? previousScore : score} p.`));
+    const row = el('li', place === 1 ? 'first' : '', rank, avatarImage(avatar), el('span', '', name),
+      el('span', score === previousScore ? 'gain zero' : 'gain', `+${score - previousScore}`), total);
     list.append(row);
-  });
-  if (final) return finale(places, list, host);
-  return el('div', 'results', el('h1', '', 'Clasament'), list, points(),
-    host ? button('Următoarea întrebare', () => send('next'), 'primary') : recap());
+    if (!animate) continue;
+    row.style.gridRow = 1 + (leaving ? from : to);
+    if (leaving) row.classList.add('leaving');
+    else if (from === -1) row.classList.add('entering');
+    else {
+      row.style.setProperty('--shift', `${(from - to) * 100}%`);
+      if (to < from) row.classList.add('climbing');
+      rank.prepend(el('span', 'old', `${previousPlace}.`));
+      total.prepend(el('span', 'old', `${previousScore} p.`));
+    }
+  }
+  if (animate) {
+    heading.prepend(el('span', 'old', round === 1 ? 'Prima rundă' : 'Clasament'));
+    heading.setAttribute('aria-live', 'polite');
+    next.disabled = true;
+    result.classList.add('counting');
+    const settle = () => {
+      result.classList.remove('counting');
+      result.querySelectorAll('.old, .leaving').forEach(node => node.remove());
+      next.disabled = false;
+    };
+    announcement.addEventListener('animationend', settle);
+    announcement.addEventListener('animationcancel', settle);
+  }
+  return result;
+}
+
+function scores(game, host) {
+  if (!host) return personalResult(game);
+  if (game.phase === 'finished') return finale([...game.players].sort((a, b) => a.place - b.place));
+  return roundScores(game.players, game.round);
 }
 
 function setPicker(game) {

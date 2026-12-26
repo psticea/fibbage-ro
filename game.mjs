@@ -95,6 +95,7 @@ function begin(game, now) {
 
 function startRound(game, now) {
   game.round++;
+  for (const player of game.players) player.previousScore = player.score;
   game.options = [];
   game.reveal = null;
   enter(game, 'bluff', now);
@@ -276,14 +277,20 @@ export function view(game, actor) {
   const showOptions = voting || (game.phase === 'review' && moderator);
   const scene = me || game.phase === 'reveal' ? game.reveal : null;
   const nameOf = id => game.players.find(p => p.id === id).name;
+  const results = game.phase === 'scores' || game.phase === 'finished';
+  const players = results && me ? game.players.filter(p => p.id === me) : game.players;
+  const place = (field, score) => 1 + game.players.filter(p => p[field] > score).length;
   return {
     phase: game.phase, round: game.round, total: game.questions.length || game.selected.questions.length,
     ...(!me && ['lobby', 'finished'].includes(game.phase) && {
       selectedSet: game.selected.id,
       sets: game.sets.map(({ id, questions, test, plays }) => ({ id, total: questions.length, test, plays })),
     }),
-    players: game.players.map(({ id, name, score, avatar, ready }) => ({
-      id, name, score, avatar: { ...avatar }, ready,
+    players: players.map(({ id, name, score, previousScore, avatar, ready }) => ({
+      id, name, avatar: { ...avatar }, ready,
+      ...((!me || id === me) && { score }),
+      ...(results && { previousScore, place: place('score', score) }),
+      ...(game.phase === 'scores' && !me && { previousPlace: place('previousScore', previousScore) }),
     })),
     me, moderator, moderation: game.moderation,
     prompt: game.round ? question(game).prompt : '', deadline: game.deadline,

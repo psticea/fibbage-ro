@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
+import { createGame, join, view } from '../game.mjs';
 import { createApp } from '../server.mjs';
 import { loadQuestionSets } from '../questions/index.mjs';
 
@@ -77,7 +78,91 @@ async function visibleResult(wall) {
     'The reveal must fit the projection without scrolling');
 }
 
+async function checkStandings(sets) {
+  const wall = await screen(1366, 768);
+  await wall.goto(origin);
+  const game = createGame(sets);
+  for (let i = 1; i <= 12; i++) join(game, `p${i}`, `Nume ${i}`);
+  game.questions = sets[0].questions;
+  game.phase = 'scores';
+  game.round = 2;
+  const show = () => wall.evaluate(async game => {
+    const { render } = await import('/ui.js');
+    render({ game, role: 'host', code: 'TEST', error: '' });
+  }, view(game, 'host'));
+  const rows = wall.locator('.standings li');
+  const next = wall.locator('.results .primary:enabled');
+  const ranks = () => rows.locator('b').allInnerTexts();
+  const old = [10, 9, 7, 6, 5, 3, 3, 2, 1, 1, 0, 0];
+  const totals = [10, 12, 7, 9, 6, 4, 5, 5, 2, 1, 0, 0];
+  game.players.forEach((p, i) => Object.assign(p, { previousScore: old[i], score: totals[i] }));
+  await show();
+  const climber = rows.filter({ hasText: 'Nume 2' });
+  const seek = ms => wall.locator('.results').evaluate((panel, ms) => {
+    for (const animation of panel.getAnimations({ subtree: true })) {
+      animation.pause();
+      animation.currentTime = ms;
+    }
+  }, ms);
+  await seek(300);
+  const start = (await climber.boundingBox()).y;
+  assert.equal(await climber.locator('strong').innerText(), '9 p.');
+  assert.ok(await climber.locator('.gain').isHidden());
+  assert.ok(await rows.filter({ hasText: 'Nume 8' }).isHidden());
+  await seek(1300);
+  assert.equal(await climber.locator('.gain').innerText(), '+3');
+  assert.equal((await climber.boundingBox()).y, start);
+  await seek(2200);
+  const moving = (await climber.boundingBox()).y;
+  assert.ok(moving < start);
+  await wall.locator('.results').evaluate(panel => {
+    for (const animation of panel.getAnimations({ subtree: true })) animation.finish();
+  });
+  await next.waitFor();
+  assert.ok((await climber.boundingBox()).y < moving);
+  assert.deepEqual(await ranks(), ['1.', '2.', '3.', '4.', '5.', '6.', '6.']);
+  assert.equal(await rows.filter({ hasText: 'Nume 6' }).count(), 0);
+  assert.ok(await rows.filter({ hasText: 'Nume 8' }).isVisible());
+  assert.equal(await wall.locator('h1').innerText(), 'Lider nou!');
+  await show();
+  assert.equal(await wall.locator('.counting').count(), 0);
+  await wall.emulateMedia({ reducedMotion: 'reduce' });
+  game.round++;
+  game.players.forEach(p => Object.assign(p, { previousScore: 0, score: 0 }));
+  await show();
+  assert.equal(await rows.count(), 12);
+  assert.equal(await wall.locator('.first').count(), 12);
+  assert.equal(await wall.locator('.counting').count(), 0);
+  for (const [width, height, minimum] of [[1366, 768, 22], [1920, 1080, 28]]) {
+    await wall.setViewportSize({ width, height });
+    await readable(wall, '.standings strong, .gain, .standings b, .results button', minimum, true);
+  }
+  await wall.emulateMedia({ reducedMotion: 'no-preference' });
+  game.round++;
+  game.players.forEach((p, i) => { p.score = i >= 6 ? 2 : 0; });
+  await show();
+  await seek(300);
+  await readable(wall, '.standings strong .old, .leaving strong', 28, true);
+  await wall.emulateMedia({ reducedMotion: 'reduce' });
+  await next.waitFor();
+  assert.equal(await rows.count(), 6);
+  assert.equal(await wall.locator('.first').count(), 6);
+  assert.ok(await rows.filter({ hasText: 'Nume 12' }).isVisible());
+  game.phase = 'finished';
+  game.round = game.questions.length;
+  game.players.forEach((p, i) => { p.score = i < 2 ? 10 : 0; });
+  await show();
+  assert.equal(await rows.count(), 12);
+  assert.equal(await wall.locator('.place-1 .avatar').count(), 2);
+  assert.equal(await wall.locator('.place-2').count(), 0);
+  assert.equal(await wall.locator('.place-3 .avatar').count(), 10);
+  await readable(wall, '.standings strong', 28, true);
+  await wall.close();
+}
+
 try {
+  const sets = loadQuestionSets();
+  await checkStandings(sets);
   const [wall, first, second, third] = await Promise.all([
     screen(1280, 800), screen(393, 852, true), screen(360, 780, true), screen(430, 932, true),
   ]);
@@ -106,7 +191,6 @@ try {
   assert.equal(await picker.inputValue(), '11');
   assert.ok(!await sound.isChecked());
   await sound.check();
-  const sets = loadQuestionSets();
   await Promise.all(phones.map(async (page, i) => {
     await page.goto(i ? `${origin}/?code=${code}` : origin);
     if (!i) await page.locator('#code').fill(code);
@@ -236,6 +320,11 @@ try {
     await wall.getByText(q.story, { exact: false }).first().waitFor();
     await third.getByText(q.story, { exact: false }).first().waitFor();
     await wall.locator('.result .primary').click();
+    if (round === 1) {
+      await wall.locator('.counting .gain').first().waitFor();
+      assert.ok(await third.locator('.personal').isHidden());
+      assert.ok(await wall.locator('.results .primary').isDisabled());
+    }
     if (round === 5) {
       await wall.locator('.suspense').waitFor();
       assert.ok(await wall.locator('.award').isHidden());
@@ -244,16 +333,25 @@ try {
     }
     await wall.locator('.standings').first().waitFor();
     await wall.locator('.standings li').filter({ hasText: names[0] }).getByRole('img', { name: chosen }).waitFor();
-    await first.locator('.standings .me').getByRole('img', { name: chosen }).waitFor();
+    await first.locator('.personal').getByRole('img', { name: chosen }).waitFor();
     const cues = [];
     if (round === 1) cues.push('bluffs');
     if (![2, 3].includes(round)) cues.push('guess');
     if (round !== 3) cues.push('author');
     await checkCues(wall, [...cues, 'truth', round === 5 ? 'finished' : 'scores']);
-    await readable(first, '.standings strong', 18);
+    await readable(first, '.personal strong, .personal h1', 18);
+    assert.equal(await first.locator('.personal h1').innerText(), 'Locul 1');
+    assert.deepEqual(await first.locator('.personal strong').allInnerTexts(),
+      [`+${[2, 3, 2, 3, 3][round - 1]}`, `${[2, 5, 7, 10, 13][round - 1]} p.`]);
+    assert.equal(await first.locator('.standings, .award, .podium').count(), 0);
+    await readable(second, '.personal strong', 18, true);
     await readable(wall, '.standings strong', round === 1 ? 22 : 28, true);
     if (round === 1) {
-      await third.locator('.standings').waitFor();
+      await third.locator('.personal').waitFor();
+      assert.equal(await third.locator('.personal h1').innerText(), 'Locul 3');
+      await wall.reload();
+      await wall.locator('.results .primary:enabled').waitFor();
+      assert.equal(await wall.locator('.counting').count(), 0);
       await third.locator('.recap summary').click();
       assert.equal(await third.locator('.recap li').count(), 3);
       await third.locator('.recap').getByText(q.story).waitFor();
@@ -262,7 +360,11 @@ try {
       await wall.locator('#screen.finished').waitFor();
       await third.locator('#screen.finished').waitFor();
       await wall.locator('.place-1').getByRole('img', { name: chosen }).waitFor();
-      assert.equal(await wall.locator('.award').innerText(), await third.locator('.award').innerText());
+      assert.equal(await wall.locator('.award').innerText(), 'Ana a câștigat!');
+      assert.equal(await third.locator('.personal h1').innerText(), 'Locul 2');
+      assert.deepEqual(await wall.locator('.standings b').allInnerTexts(), ['1.', '2.', '2.']);
+      await third.locator('.recap summary').click();
+      await third.locator('.recap').getByText(q.story).waitFor();
       assert.match(await picker.locator('option[value="11"]').innerText(), /test.*5 întrebări.*1 joc$/);
       await picker.selectOption('06');
       await wall.locator('#question-set:enabled').waitFor();
@@ -351,7 +453,12 @@ try {
   await wall.locator('.sunrise').waitFor();
   await first.locator('.sunrise').waitFor();
   await checkCues(wall, ['bluff', 'review', 'vote', 'bluffs', 'guess', 'author', 'truth']);
+  await wall.locator('.result .primary').click();
+  await narrow.locator('.personal').waitFor();
+  await checkCues(wall, ['scores']);
   await Promise.all(family.map(page => checkCues(page, [])));
+  assert.equal(await wall.locator('.standings li').count(), 12);
+  await readable(wall, '.standings strong, .gain', 22, true);
   assert.deepEqual(errors, []);
   console.log('Five rounds, reconnect, scores, replay, restart and a 12-player reveal passed.');
 } finally {
