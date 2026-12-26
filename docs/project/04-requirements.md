@@ -44,6 +44,8 @@ Added 2026-12-26 · First playable iteration
 - **R4.7**: Mark each player's own score on their phone, separately from first place.
 - **R4.8**: Pause before naming the top bluff's author so the room can guess. Reach the truth in at most two host actions after voting, even with 12 players.
 - **R4.9**: Cue players to look up after voting. Keep each result accessible on phones without spoiling the wall's reveal.
+- **R4.10**: Finish with a podium countdown from third place to first. Show the players' chosen avatars, reveal the winner with a trophy and celebrate tied winners equally.
+- **R4.11**: Keep the winner a surprise on both screens until the final reveal. Then show all scores and replay controls. Reduced motion shows the complete result immediately.
 
 ## AC5: Family play
 
