@@ -8,11 +8,11 @@
     "source": "https://ich.unesco.org/en/RL/namur-stilt-jousting-01590"
   },
   {
-    "prompt": "De Paști, în Presaca Ampoiului din Alba, doi flăcăi neînsurați câștigă o masă dacă îl prind din fugă pe ___ de anul trecut.",
-    "answer": "ultimul mire",
-    "aliases": ["mirele", "mirele de anul trecut", "ultimul mire de anul trecut", "cel mai recent mire", "ultimul însurat", "ultimul care s-a însurat anul trecut", "ultimul care s-a căsătorit anul trecut", "ultimul bărbat însurat anul trecut", "ultimul mire din anul trecut", "mire", "ultimul bărbat însurat", "ultimul care s-a însurat"],
-    "decoys": ["primul naș", "primul mire", "ultimul naș"],
-    "story": "Dacă îl prind, mirele le face cinste, dar dacă scapă, urmăritorii trebuie să-l ospăteze pe el!",
+    "prompt": "De Paști, în Presaca Ampoiului din Alba, miza e o masă pe cinste: doi flăcăi neînsurați îl fugăresc pe ___.",
+    "answer": "mire",
+    "aliases": ["mirele", "un mire", "ultimul mire", "mirele de anul trecut", "ultimul mire de anul trecut", "cel mai recent mire", "ultimul însurat", "ultimul care s-a însurat anul trecut", "ultimul care s-a căsătorit anul trecut", "ultimul bărbat însurat anul trecut", "ultimul mire din anul trecut", "ultimul bărbat însurat", "ultimul care s-a însurat", "proaspătul însurățel", "proaspătul însurat", "cel mai nou mire", "pe mire", "pe ultimul mire"],
+    "decoys": ["preot", "primar", "lăutar"],
+    "story": "Fuge ultimul mire de anul trecut: dacă îl prind, le face cinste, dar dacă scapă, cei doi trebuie să-l ospăteze pe el!",
     "source": "https://alba24.ro/obiceiuri-de-paste-vechi-de-sute-de-ani-pastrate-inca-in-judetul-alba-fugareste-mirele-udata-statul-la-vase-toaca-pastilor-s-293368.html"
   },
   {
@@ -24,12 +24,12 @@
     "source": "https://www.smithsonianmag.com/travel/why-radish-carving-has-become-popular-holiday-event-oaxaca-180971096/"
   },
   {
-    "prompt": "Pe unele covoare de perete din România și Republica Moldova puteai „citi”, fără nicio literă, ___ femeia care le-a țesut.",
-    "answer": "din ce zonă venea",
-    "aliases": ["de unde era", "de unde venea", "de unde era țesătoarea", "de unde venea țesătoarea", "locul de origine al țesătoarei", "originea țesătoarei", "locul de unde era țesătoarea", "zona din care era țesătoarea", "zona de origine", "de unde era femeia care le-a țesut", "satul țesătoarei", "zona țesătoarei", "regiunea de origine", "din ce sat era", "din ce zonă era", "originea ei"],
-    "decoys": ["câți copii avea", "cu cine se măritase", "ce meserie avea"],
-    "story": "Desenul era ca un accent pe care îl vezi în loc să-l auzi: anumite modele spuneau din ce parte a lumii venea țesătoarea!",
-    "source": "https://ich.unesco.org/en/RL/traditional-wall-carpet-craftsmanship-in-romania-and-the-republic-of-moldova-01167"
+    "prompt": "La opt ani, un băiat din Anglia a câștigat un titlu mondial la curse cu un animal din grădină botezat după un pilot de Formula 1: ___.",
+    "answer": "un melc",
+    "aliases": ["melc", "melcul", "un melc de grădină", "melc de grădină", "melcul de grădină", "un melc cu cochilie", "melc cu cochilie", "melcul lui", "un melcușor", "melcușor", "melci"],
+    "decoys": ["un gândac", "un greier", "o omidă"],
+    "story": "După victoria lui Schumacher, băiatul a mai câștigat cu alt melc, apoi s-a retras din curse la 15 ani, pe motiv că era prea bătrân!",
+    "source": "https://www.guinnessworldrecords.com/world-records/93087-most-wins-of-the-world-snail-racing-championships"
   },
   {
     "prompt": "În noaptea de São João, pe străzile din Porto, chiar și un necunoscut te poate saluta atingându-te pe cap cu ___.",

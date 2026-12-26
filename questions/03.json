@@ -8,11 +8,11 @@
     "source": "https://olneypancakerace.org/more-information-about-taking-part-in-the-race/"
   },
   {
-    "prompt": "De Paști, la Bistra, în Alba, dacă li se fură toaca de la biserică, cei 12 paznici trebuie să scoată bani și pentru ___.",
-    "answer": "balul satului",
-    "aliases": ["balul", "un bal", "bal", "balul de Paști", "balul de Paște", "balul de Prăgșor", "balul Prăgșorului", "petrecerea", "petrecerea satului", "o petrecere", "organizarea balului", "petrecerea de Paști", "petrecerea de Paște", "o petrecere pentru tot satul"],
-    "decoys": ["masa sătenilor", "ouăle copiilor", "varul bisericii"],
-    "story": "Paznicii plătesc ca să recupereze toaca, plătesc și balul, apoi tot ei merg cu muzicanții din casă în casă să invite fetele!",
+    "prompt": "De Paști, la Bistra, în Alba, 12 flăcăi păzesc trei nopți la rând un obiect coborât din turla bisericii, ca să nu-l fure nimeni: ___.",
+    "answer": "toaca",
+    "aliases": ["o toacă", "toaca bisericii", "toaca de la biserică", "toaca de lemn", "o toacă de lemn", "toaca din lemn", "toaca Paștilor", "toaca de Paști", "toaca de Paște"],
+    "decoys": ["clopotul", "crucea", "felinarul"],
+    "story": "Dacă dispare toaca, scândura în care se bate ca să cheme lumea la slujbă, flăcăii trebuie să o răscumpere și să plătească și balul satului!",
     "source": "https://alba24.ro/obiceiuri-de-pasti-in-alba-pragsorul-la-bistra-traditie-pastrata-de-mai-multe-generatii-in-apuseni-559273.html"
   },
   {
@@ -24,19 +24,19 @@
     "source": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985"
   },
   {
-    "prompt": "În Dealu Frumos, în turnul bisericii folosit drept cămară, a rămas agățată mai bine de 35 de ani o bucată de ___.",
-    "answer": "slănină",
-    "aliases": ["slană", "slănină de porc", "slănină afumată", "slănină sărată", "o bucată de slănină", "slană afumată", "slăninuță"],
-    "decoys": ["cașcaval", "pastramă", "salam"],
-    "story": "Când a plecat în Germania, Andreas și-a lăsat slănina în turn „pentru orice eventualitate”, iar fiul lui revine în sat în fiecare an!",
+    "prompt": "Un sătean din Dealu Frumos a plecat în Germania, dar a lăsat ceva în turnul bisericii. De peste 35 de ani, acolo atârnă ___.",
+    "answer": "o bucată de slănină",
+    "aliases": ["slănină", "slană", "slănină de porc", "slănină afumată", "slănină sărată", "o bucată de slană", "slană afumată", "slăninuță", "o halcă de slănină", "o bucată de slănină afumată", "o bucată de slană afumată", "o bucată de slănină de porc"],
+    "decoys": ["o pereche de cizme", "o traistă cu bani", "o funie de usturoi"],
+    "story": "Sașii foloseau turnul drept cămară, iar Andreas își lăsase acolo slănina din decembrie 1989 „pentru orice eventualitate”!",
     "source": "https://observatoruldesibiu.ro/2025/11/19/povestea-din-dealu-frumos-slanina-din-turnul-bisericii/"
   },
   {
-    "prompt": "La un campionat mondial din Țara Galilor, înotătorii cu mască, tub și labe de înot au de străbătut ___.",
-    "answer": "o mlaștină",
-    "aliases": ["baltă mlăștinoasă", "mlaștină", "într-o mlaștină", "turbărie", "o turbărie", "mocirlă", "o mocirlă", "baltă de noroi"],
-    "decoys": ["un râu subteran", "o mină inundată", "un lac cu gheață"],
-    "story": "Până și brațele au o regulă în mlaștină: trebuie să rămână sub apă și au voie să se miște doar ca la înotul câinesc!",
-    "source": "https://www.green-events.co.uk/world-bog-snorkelling-championships"
+    "prompt": "La un campionat mondial înoți cu mască și tub printr-un șanț săpat în mlaștină. Dacă dai din brațe, ai voie să înoți doar ca ___.",
+    "answer": "un câine",
+    "aliases": ["câine", "câinele", "câinii", "un cățel", "cățelul", "ca un câine", "ca un cățel", "ca și câinele", "ca câinele", "câinește", "stilul câinesc", "înot câinesc"],
+    "decoys": ["o broască", "o țestoasă", "o vidră"],
+    "story": "Regulamentul cere să ții brațele sub apă, așa că mulți concurenți parcurg cei aproape 110 metri dând doar din picioare!",
+    "source": "https://www.green-events.co.uk/bog-snorkelling-rules"
   }
 ]

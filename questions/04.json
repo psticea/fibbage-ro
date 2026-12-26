@@ -1,10 +1,14 @@
 [
   {
-    "prompt": "La Agnita, lolele te sperie cu pocnete de bici, dar dacă ghicești cine e sub mască, primești ceva dulce: ___.",
-    "answer": "o gogoașă",
-    "aliases": ["gogoașă", "gogoși", "o gogoașă cu zahăr", "o gogoașă pudrată", "o pancovă", "pancovă"],
-    "decoys": ["un corn cu gem", "o acadea", "o turtă dulce"],
-    "story": "Gogoașa e pentru tine, dar toată gălăgia de la Fuga Lolelor, cu bice și tălăngi, e pentru alungarea spiritelor rele!",
+    "prompt": "La Agnita, o „lolă” cu mască, bici și tălăngi aleargă pe stradă și te răsplătește cu o gogoașă dacă ___.",
+    "answer": "o recunoști",
+    "aliases": [
+      "recunoști persoana", "recunoști omul", "îi ghicești numele", "îi spui pe nume", "știi cine e", "ghicești cine e",
+      "ghicești cine este", "ghicești cine e sub mască", "ghicești cine este sub mască", "recunoști cine e sub mască",
+      "recunoști persoana de sub mască", "ghicești cine se ascunde sub mască", "îți dai seama cine e", "îi ghicești identitatea"
+    ],
+    "decoys": ["o faci să râdă", "o întreci la fugă", "îi imiți mersul"],
+    "story": "Biciul și tălăngile sunt pentru alungarea spiritelor rele, iar gogoașa e pentru cine ghicește omul de sub mască!",
     "source": "https://www.sibiu-turism.ro/Ce-facem-Evenimente-Traditii-si-obiceiuri-Fuga-lolelor.aspx"
   },
   {
@@ -16,19 +20,24 @@
     "source": "https://finland.fi/life-society/finnish-hobbyhorse-phenomenon-gains-new-ground-gallop/"
   },
   {
-    "prompt": "La Rimetea, în Alba, în alaiul mascat care alungă iarna, până și rochiile de mireasă sunt purtate de ___.",
-    "answer": "băieții din sat",
-    "aliases": ["băieți", "băieții", "băieți din sat", "băieți deghizați", "flăcăi", "flăcăii", "flăcăii satului", "flăcăii din sat", "feciori", "feciorii satului", "bărbați", "bărbații din sat", "tineri din sat", "băieți neînsurați"],
-    "decoys": ["bunicii satului", "tații mirilor", "fetele din satul vecin"],
-    "story": "Băieții joacă toate rolurile, de la clovni la mirese, și se înțeleg prin gesturi ca să nu-i dea de gol vocea!",
+    "prompt": "La Rimetea, în Alba, miresele și clovnii din alaiul mascat care alungă iarna au voie să se înțeleagă între ei doar ___.",
+    "answer": "prin gesturi",
+    "aliases": ["gesturi", "prin semne", "semne", "din gesturi", "din semne", "cu gesturi", "cu semne", "prin mimă", "mimă", "mimând", "prin pantomimă", "pantomimă", "gesticulând", "prin semne și gesturi", "prin gesturi și semne", "făcând semne", "prin semne cu mâinile", "prin gesturi fără cuvinte"],
+    "decoys": ["prin fluierături", "prin bilețele", "prin ghicitori"],
+    "story": "Până și miresele sunt băieți din sat, iar dacă și-ar vorbi, sătenii i-ar putea recunoaște după voce!",
     "source": "https://alba24.ro/video-reportaj-inmormantarea-farsangului-la-rimetea-cum-arata-astazi-un-ritual-stravechi-de-alungare-a-iernii-1123627.html"
   },
   {
-    "prompt": "La un curs din Tokyo, în loc să ascunzi crăpăturile unei cești sparte, le transformi în desene cu un amestec de lac și praf de ___.",
-    "answer": "aur",
-    "aliases": ["aur pur", "aur fin", "aur de 24 de karate", "pulbere de aur", "praf de aur", "aur măcinat", "aur de 24 karate"],
-    "decoys": ["cupru", "perle", "sticlă"],
-    "story": "La final iei acasă o ceașcă pe care fiecare crăpătură strălucește ca o bijuterie, fiindcă aurul e de 24 de karate!",
+    "prompt": "La un atelier din Tokyo, desenul de pe o ceașcă se face parcă singur: liniile din aur de 24 de karate urmează exact ___.",
+    "answer": "crăpăturile ceștii",
+    "aliases": [
+      "crăpăturile", "crăpături", "crăpăturile ei", "crăpăturile din ceașcă", "crăpăturile de pe ceașcă",
+      "fisurile", "fisuri", "fisurile ceștii", "fisurile din ceașcă", "spărturile", "spărturile ceștii",
+      "liniile de îmbinare", "îmbinările dintre cioburi", "conturul cioburilor", "marginile cioburilor",
+      "locurile unde s-a spart", "pe unde s-a spart ceașca", "unde s-a spart ceașca"
+    ],
+    "decoys": ["amprentele tale", "nervurile unei frunze", "urmele lăsate de ceai"],
+    "story": "Meșterul te învață să repari ceașca folosind lac și pulbere de aur, așa că tocmai locurile unde s-a spart ies în evidență!",
     "source": "https://www.japan.travel/en/experiences-in-japan/5871/"
   },
   {

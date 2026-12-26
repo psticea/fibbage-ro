@@ -27,23 +27,24 @@
     "source": "https://www.gotokyo.org/en/spot/ev017/index.html"
   },
   {
-    "prompt": "După o rețetă din Asău, în Bacău, arunci un boț de brânză de oaie într-un vas de lemn. Ca să fie bună de păstrat, brânza trebuie să ___.",
-    "answer": "se lipească de lemn",
+    "prompt": "La Asău, în Bacău, proba brânzei de oaie seamănă cu un joc de țintă: ca să vezi dacă e bună de păstrat, iei o bucățică și ___.",
+    "answer": "o arunci spre un vas de lemn",
     "aliases": [
-      "se lipească", "să se lipească", "se lipească de vas", "se lipească de covată", "se lipească de el",
-      "se lipească de pereții vasului", "se lipească de peretele vasului", "se lipească de fundul vasului",
-      "să se lipească de lemn", "să se lipească de vas", "rămână lipită", "rămână lipită de lemn", "rămână lipită de vas"
+      "o arunci", "o azvârli", "o arunci spre o covată", "o arunci spre o covată de lemn",
+      "o arunci spre covată", "o arunci spre un vas", "o arunci spre un vas din lemn", "o arunci spre o covată din lemn",
+      "o arunci spre un bol de lemn", "o arunci înspre o covată", "o arunci înspre un vas de lemn",
+      "o arunci spre un castron de lemn", "o arunci să vezi dacă se lipește"
     ],
-    "decoys": ["sară înapoi", "alunece până la fund", "se facă firimituri"],
-    "story": "Dacă se sfărâmă, brânza se mănâncă pe loc, iar dacă se lipește, o așteaptă un ambalaj cusut din coajă de brad!",
+    "decoys": ["o rostogolești printre două ouă", "o lași să cadă într-o cană cu zer", "o treci printr-un inel de sârmă"],
+    "story": "Dacă se lipește de lemn, brânza se păstrează în coajă de brad, dar dacă se sfărâmă, se mănâncă pe loc!",
     "source": "https://adevarul.ro/stiri-locale/bacau/branza-de-oaie-in-coaja-de-brad-pana-la-inaltare-782942.html"
   },
   {
-    "prompt": "În 1957, după ce li s-a interzis bătaia cu legume, locuitorii unui orășel spaniol au ieșit la protest cu un sicriu în care puseseră ___.",
-    "answer": "o roșie",
-    "aliases": ["roșie", "roșia", "roșii", "roșiile", "o roșie mare", "o roșie uriașă", "o tomată", "tomată", "tomate", "o pătlăgică roșie", "pătlăgică roșie"],
-    "decoys": ["o ceapă", "un ardei", "o varză"],
-    "story": "Fanfara a cântat marșuri funebre, dar sărbătoarea a înviat: după „înmormântarea” roșiei, autoritățile au dat iar voie la bătaia cu roșii!",
+    "prompt": "În 1957, după ce li s-a interzis bătaia cu roșii, spaniolii din Buñol au ieșit la protest cu fanfara și au plimbat prin oraș o roșie ___.",
+    "answer": "într-un sicriu",
+    "aliases": ["sicriu", "un sicriu", "în sicriu", "într-un coșciug", "în coșciug", "coșciug", "un coșciug", "întrun sicriu", "întrun coșciug"],
+    "decoys": ["într-un leagăn", "într-o colivie", "într-un acvariu"],
+    "story": "Au „înmormântat” roșia cu marșuri funebre și au înviat sărbătoarea: după protest, autoritățile au dat iar voie la bătaia cu roșii!",
     "source": "https://latomatina.info/historia/"
   }
 ]
