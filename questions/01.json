@@ -1,47 +1,49 @@
 [
   {
-    "prompt": "În Alba Iulia, câțiva vecini au privit de pe balcoane cum muncitorii mutau pe șine ___.",
-    "answer": "chiar blocul lor",
+    "prompt": "La o cursă din Anglia, șase alergători își plimbă coechipierul prin oraș pe o piesă de mobilier cu patru roți: ___.",
+    "answer": "un pat",
     "aliases": [
-      "blocul lor", "propriul bloc", "propriul lor bloc", "blocul în care locuiau", "blocul în care stăteau",
-      "bloc", "blocul", "un bloc", "blocul A2", "bloc de locuințe", "un bloc de locuințe",
-      "blocul de locuințe", "bloc de apartamente", "un bloc de apartamente", "blocul cu ei în el",
-      "un bloc cu locatarii înăuntru", "blocul cu locatarii înăuntru", "bloc cu locatarii înăuntru"
+      "pat", "patul", "pat pe roți", "un pat pe roți", "patul pe roți", "pat cu roți", "un pat cu roți",
+      "pat cu patru roți", "un pat cu patru roți", "pat cu 4 roți", "un pat cu 4 roți", "pe un pat"
     ],
-    "decoys": ["biserica lor", "chiar școala lor", "garajele vecinilor"],
-    "story": "Ca să facă loc unui bulevard, inginerii au tăiat blocul A2 în două și au mutat ambele jumătăți cu oameni cu tot!",
-    "source": "https://ziarulunirea.ro/foto-39-de-ani-de-la-mutarea-blocului-a2-din-alba-iulia-cu-80-de-apartamente-in-greutate-de-7-600-de-tone-cum-a-fost-posibil-995259/"
+    "decoys": ["un fotoliu", "o masă", "un dulap"],
+    "story": "Regulamentul cere ca patul să aibă claxon și să poată pluti cel puțin cinci minute cu pasagerul la bord!",
+    "source": "https://www.bedrace.co.uk/about/race-rules"
   },
   {
-    "prompt": "La grădina zoologică din Edinburgh, garda regelui Norvegiei a ridicat la rangul de general ___.",
-    "answer": "un pinguin",
-    "aliases": ["pinguin", "pinguinul", "pinguin regal", "un pinguin regal", "pinguinul regal"],
-    "decoys": ["un ren", "un urs polar", "un lup alb"],
-    "story": "Unui ofițer i s-a părut că pinguinii merg ca soldații la paradă, așa că garda a ales unul drept mascotă, iar azi Sir Nils Olav e general!",
-    "source": "https://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands"
+    "prompt": "De Anul Nou, povestea un elev în 1943, fetele care voiau să știe dacă se mărită cereau un semn din ogradă: strigau la ___.",
+    "answer": "porc",
+    "aliases": ["porcul", "un porc", "porci", "porcii", "porcușor", "un porcușor", "porcul din coteț", "la porc", "la porci"],
+    "decoys": ["gâscan", "măgar", "berbec"],
+    "story": "În lucrarea păstrată în arhivele din Alba, un grohăit ținea loc de răspuns: „Da, chiar anul ăsta!”",
+    "source": "https://alba24.ro/traditii-de-anul-nou-din-1943-obiceiuri-pitoresti-descrise-in-extemporalul-unui-elev-de-clasa-i-acum-73-de-ani-540544.html"
   },
   {
-    "prompt": "La Cluj puteai să urci în autobuz fără să scoți un ban dacă, în stație, „plăteai” la automat cu 20 de ___ în două minute.",
-    "answer": "genuflexiuni",
-    "aliases": ["genuflexiuni corecte", "20 de genuflexiuni", "20 genuflexiuni", "genuflexiune", "genoflexiuni"],
-    "decoys": ["plecăciuni", "sărituri pe un picior", "ridicări de genunchi"],
-    "story": "Dacă nu aveai chef de genuflexiuni, la altă stație din oraș puteai câștiga biletul pedalând 400 de metri pe o bicicletă care nu pleca nicăieri!",
-    "source": "https://www.sportsfestival.com/news/biletul-de-sanatate-pune-din-nou-clujul-in-miscare/"
+    "prompt": "La un festival din Tokyo, luptătorii de sumo țin în brațe bebeluși pe care arbitrul încearcă să-i facă să ___.",
+    "answer": "plângă",
+    "aliases": ["să plângă", "plângă tare", "plângă cât mai tare", "înceapă să plângă", "izbucnească în plâns", "dea în plâns", "bocească", "se pună pe plâns"],
+    "decoys": ["râdă", "adoarmă", "aplaude"],
+    "story": "Părinții vin special pentru asta: după tradiția locului, plânsul bebelușului e semn de sănătate!",
+    "source": "https://www.gotokyo.org/en/spot/ev017/index.html"
   },
   {
-    "prompt": "Doi astronauți au făcut o farsă de Crăciun la radio, cântând din spațiu „Jingle Bells” cu clopoței și un instrument cu doar opt note: ___.",
-    "answer": "o muzicuță",
-    "aliases": ["muzicuță", "o muzicuță de gură", "muzicuță de gură", "o armonică de gură", "armonică de gură", "o muzicuță mică", "muzicuță mică", "armonică", "o armonică"],
-    "decoys": ["un fluier", "un nai mic", "un xilofon"],
-    "story": "Mai întâi au anunțat că văd ceva ciudat pe orbită, apoi au dat în direct primul concert din spațiu!",
-    "source": "https://www.nasa.gov/history/space-station-20th-music-on-iss/"
+    "prompt": "După o rețetă din Asău, în Bacău, arunci un boț de brânză de oaie într-un vas de lemn. Ca să fie bună de păstrat, brânza trebuie să ___.",
+    "answer": "se lipească de lemn",
+    "aliases": [
+      "se lipească", "să se lipească", "se lipească de vas", "se lipească de covată", "se lipească de el",
+      "se lipească de pereții vasului", "se lipească de peretele vasului", "se lipească de fundul vasului",
+      "să se lipească de lemn", "să se lipească de vas", "rămână lipită", "rămână lipită de lemn", "rămână lipită de vas"
+    ],
+    "decoys": ["sară înapoi", "alunece până la fund", "se facă firimituri"],
+    "story": "Dacă se sfărâmă, brânza se mănâncă pe loc, iar dacă se lipește, o așteaptă un ambalaj cusut din coajă de brad!",
+    "source": "https://adevarul.ro/stiri-locale/bacau/branza-de-oaie-in-coaja-de-brad-pana-la-inaltare-782942.html"
   },
   {
-    "prompt": "Văzut de sus, zidul care îmbrățișa poarta de est a cetății din Sebeș părea scăpat din buzunarul unui uriaș: avea formă de ___.",
-    "answer": "potcoavă",
-    "aliases": ["potcoave", "o potcoavă", "potcoavă de cal", "o potcoavă de cal", "potcoave de cal", "U", "litera U", "în formă de U", "în formă de potcoavă"],
-    "decoys": ["cheie", "clește", "cârlig"],
-    "story": "Mai era o potcoavă la poarta de vest, așa că unui cal pe măsura cetății i-ar mai fi lipsit doar două!",
-    "source": "https://www.primariasebes.ro/orasul-sebes/monumente-istorice/"
+    "prompt": "În 1957, după ce li s-a interzis bătaia cu legume, locuitorii unui orășel spaniol au ieșit la protest cu un sicriu în care puseseră ___.",
+    "answer": "o roșie",
+    "aliases": ["roșie", "roșia", "roșii", "roșiile", "o roșie mare", "o roșie uriașă", "o tomată", "tomată", "tomate", "o pătlăgică roșie", "pătlăgică roșie"],
+    "decoys": ["o ceapă", "un ardei", "o varză"],
+    "story": "Fanfara a cântat marșuri funebre, dar sărbătoarea a înviat: după „înmormântarea” roșiei, autoritățile au dat iar voie la bătaia cu roșii!",
+    "source": "https://latomatina.info/historia/"
   }
 ]
