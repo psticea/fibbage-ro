@@ -4,12 +4,14 @@
   "title": "Design System: Vorba vine!",
   "extensions": {
     "shadows": [
-      { "name": "paper", "value": ".32rem .38rem 0 var(--ink)", "purpose": "Entry and reveal slips" },
+      { "name": "paper", "value": ".32rem .38rem 0 var(--ink)", "purpose": "Entry, reveal slips and score sheet" },
       { "name": "action", "value": "0 .24rem var(--ink)", "purpose": "Main action" }
     ],
     "motion": [
-      { "name": "swoop", "value": ".58s cubic-bezier(.18,.77,.28,1)", "purpose": "Swallow arrival" },
-      { "name": "unfold", "value": ".28s cubic-bezier(.18,.77,.28,1)", "purpose": "Answer reveal" }
+      { "name": "swoop", "value": ".28s cubic-bezier(.18,.77,.28,1)", "purpose": "Swallow arrival" },
+      { "name": "arrive", "value": ".22s ease-out", "purpose": "Phase change" },
+      { "name": "deliver", "value": ".25s ease-out", "purpose": "Bluff landing" },
+      { "name": "unfold", "value": ".32s .42s cubic-bezier(.18,.77,.28,1)", "purpose": "Reveal the authors after the voters" }
     ],
     "breakpoints": [{ "name": "wide", "value": "48em" }]
   }

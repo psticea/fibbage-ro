@@ -137,7 +137,11 @@ function lobby(state, host) {
     el('p', 'moderator-note'),
     button('Începe jocul', () => send('start'), 'primary start'), roomButton('leave'));
   return el('div', 'lobby-layout', invite, el('div', 'group',
-    el('h1', '', 'Scanați codul cu telefonul'), people, controls));
+    el('h1', '', lobbyTitle(game.players.length)), people, controls));
+}
+
+function lobbyTitle(size) {
+  return size === 12 ? 'Suntem toți!' : 'Scanați codul cu telefonul';
 }
 
 function updateLobby(game) {
@@ -153,6 +157,9 @@ function updateLobby(game) {
   const check = screen.querySelector('#moderation');
   const note = screen.querySelector('.moderator-note');
   if (check) {
+    const heading = screen.querySelector('.group h1');
+    const title = lobbyTitle(size);
+    if (heading.textContent !== title) heading.textContent = title;
     check.checked = game.moderation;
     screen.querySelector('.start').disabled = size < 2;
     note.textContent = size
@@ -190,15 +197,16 @@ function answerLabel(text) {
 
 function choices(options, host) {
   const list = el('ol', 'choices');
-  for (const { id, text, disabled } of options) {
-    if (host) {
-      list.append(el('li', 'choice', answerLabel(text)));
-    } else {
-      const vote = button(answerLabel(text), () => send('vote', id), 'choice');
-      vote.disabled = disabled;
-      if (disabled) vote.append(el('small', '', 'Răspunsul tău'));
-      list.append(el('li', '', vote));
+  for (const [index, { id, text, disabled }] of options.entries()) {
+    const answer = el('span', '', answerLabel(text));
+    const number = el('span', 'number', `${index + 1}`);
+    const choice = host ? el('li', 'choice', number) : button(number, () => send('vote', id), 'choice');
+    if (!host) {
+      choice.disabled = disabled;
+      if (disabled) answer.append(el('small', '', 'Răspunsul tău'));
     }
+    choice.append(answer);
+    list.append(host ? choice : el('li', '', choice));
   }
   return list;
 }
@@ -229,10 +237,33 @@ function updateReview(options) {
   }
 }
 
-function timed(game, host) {
+function timed(game, host, header) {
   const { phase, submitted, moderator, options, prompt } = game;
   const waiting = !host && submitted && phase !== 'review';
-  const area = el('div', 'play', question(prompt, waiting ? 'p' : 'h1'));
+  const ballot = !host && phase === 'vote' && !submitted;
+  const area = el('div', 'play');
+  if (ballot) {
+    const summary = el('summary', '', `Întrebarea ${game.round}/${game.total}`);
+    const reminder = el('details', 'reminder', summary, question(prompt, 'p'));
+    reminder.addEventListener('focusout', event => {
+      if (!reminder.contains(event.relatedTarget)) reminder.open = false;
+    });
+    reminder.onkeydown = event => {
+      if (event.key === 'Escape') {
+        reminder.open = false;
+        summary.focus({ preventScroll: true });
+      }
+    };
+    header.append(reminder);
+  } else {
+    header.append(el('span', '', `Întrebarea ${game.round} din ${game.total}`));
+    if (!waiting && phase !== 'vote') area.append(art('swallow'));
+    area.append(question(prompt, waiting ? 'p' : 'h1'));
+  }
+  const clock = el('strong', 'clock');
+  clock.setAttribute('role', 'timer');
+  clock.setAttribute('aria-label', 'Timp rămas');
+  header.append(clock);
   if (phase === 'review') {
     area.append(!host && moderator ? review(options)
       : el('p', 'message', 'Se verifică răspunsurile. Urmează votul.'));
@@ -244,14 +275,21 @@ function timed(game, host) {
     } else if (writing) {
       area.append(host ? el('p', 'message', 'Inventați un răspuns pe telefon.') : bluffForm());
     } else {
-      area.append(el('h2', '', host ? 'Alegeți adevărul pe telefon.' : 'Care e adevărul?'),
+      area.append(host ? el('h2', '', 'Alegeți adevărul pe telefon.') : el('h1', '', 'Care e adevărul?'),
         choices(options, host));
     }
     const progress = el('p', 'progress');
     progress.setAttribute('role', 'status');
-    area.append(progress);
+    if (host) {
+      const street = el('div', 'street');
+      street.setAttribute('aria-hidden', 'true');
+      for (const _ of game.players) street.append(el('span'));
+      header.append(el('div', 'tally', street, progress));
+    } else {
+      area.append(progress);
+    }
   }
-  if (host) area.append(button('Mai dă 30 de secunde', () => send('extend'), 'extend'));
+  if (host) header.append(button('Mai dă 30 de secunde', () => send('extend'), 'extend'));
   return area;
 }
 
@@ -260,7 +298,10 @@ function updateTimed(game) {
   if (progress) {
     const action = game.phase === 'vote' ? 'votat' : 'răspuns';
     const text = `${game.count} din ${game.players.length} ${game.count === 1 ? 'a' : 'au'} ${action}`;
-    if (progress.textContent !== text) progress.textContent = text;
+    if (progress.textContent !== text) {
+      progress.textContent = text;
+      screen.querySelectorAll('.street span').forEach((house, i) => house.classList.toggle('lit', i < game.count));
+    }
   }
   if (game.phase === 'review' && game.moderator) updateReview(game.options);
   const clock = screen.querySelector('.clock');
@@ -281,23 +322,29 @@ function updateTimed(game) {
   tick();
 }
 
-function reveal({ card, prompt }, host) {
+function reveal({ card, prompt, round, total }, host) {
   const { kind, text, authors, voters, story } = card;
   const truth = kind === 'truth';
-  const slip = el('div', `slip paper ${kind}`,
+  const face = el('div', 'face paper',
     el('h1', '', truth ? 'Adevărul!' : 'O invenție!', el('strong', '', answerLabel(text))));
+  const slip = el('div', `slip ${kind}`, face);
   if (truth) {
-    slip.append(el('p', 'story', story));
-  } else {
-    slip.append(el('p', '', authors.length
+    face.prepend(art('sunrise'));
+    face.append(el('p', 'story', story));
+  }
+  face.append(el('p', 'voters', voters.length
+    ? `${voters.length === 1 ? 'A' : 'Au'} ${truth ? 'ghicit' : 'ales acest răspuns'}: ${voters.join(', ')}`
+    : 'Nimeni nu a ales acest răspuns.'));
+  if (!truth) {
+    slip.append(el('p', 'author paper', authors.length
       ? `${authors.length === 1 ? 'Autor' : 'Autori'}: ${authors.join(', ')}`
       : 'Un răspuns inventat de joc.'));
   }
-  slip.append(el('p', '', voters.length
-    ? `${voters.length === 1 ? 'A' : 'Au'} ${truth ? 'ghicit' : 'ales acest răspuns'}: ${voters.join(', ')}`
-    : 'Nimeni nu a ales acest răspuns.'));
   const content = el('div', 'result', question(prompt, 'p'), slip);
-  if (host) content.append(button(truth ? 'Vezi clasamentul' : 'Mai departe', () => send('next'), 'primary'));
+  if (host) {
+    const label = round === total ? 'Vezi rezultatul final' : 'Vezi clasamentul';
+    content.append(button(truth ? label : 'Mai departe', () => send('next'), 'primary'));
+  }
   return content;
 }
 
@@ -311,18 +358,21 @@ function scores(game, host) {
   const winners = players.filter(p => p.score === players[0].score);
   const title = final ? (winners.length > 1 ? 'Egalitate pe primul loc!' : `${winners[0].name} a câștigat!`) : 'Clasament';
   const result = el('div', 'results', el('h1', '', title));
+  if (final) result.prepend(art('champion'));
   if (final && winners.length > 1) result.append(el('p', 'winners', winners.map(p => p.name).join(', ')));
-  const list = el('ol', 'standings');
+  const list = el('ol', 'standings paper');
   let place;
   players.forEach(({ id, name, score }, index) => {
     if (!index || players[index - 1].score !== score) place = index + 1;
-    list.append(el('li', place === 1 ? 'first' : '', el('b', '', `${place}.`),
-      el('span', '', name + (game.me === id ? ' (tu)' : '')), el('strong', '', `${score} p.`)));
+    const row = el('li', place === 1 ? 'first' : '', el('b', '', `${place}.`),
+      el('span', '', name + (game.me === id ? ' (tu)' : '')), el('strong', '', `${score} p.`));
+    if (game.me === id) row.classList.add('me');
+    list.append(row);
   });
   result.append(list);
   if (!final) result.append(points());
   if (host) {
-    const label = final ? 'Încă un joc' : game.round === game.total ? 'Vezi rezultatul final' : 'Următoarea întrebare';
+    const label = final ? 'Încă un joc' : 'Următoarea întrebare';
     result.append(button(label, () => send(final ? 'replay' : 'next'), 'primary'));
   } else if (final) {
     result.append(el('p', '', 'Gazda poate porni un nou joc de pe laptop.'));
@@ -342,17 +392,13 @@ function page(state) {
     header.append(el('span', '', host ? `${game.total} întrebări` : `Camera ${code}`));
     return el('div', 'stage', header, lobby(state, host));
   }
-  const clock = el('strong', 'clock');
-  clock.setAttribute('role', 'timer');
-  clock.setAttribute('aria-label', 'Timp rămas');
-  clock.hidden = true;
-  header.append(el('span', '', `Întrebarea ${game.round} din ${game.total}`), clock);
   let content;
-  switch (game.phase) {
-    case 'scores':
-    case 'finished': content = scores(game, host); break;
-    case 'reveal': content = reveal(game, host); break;
-    default: content = timed(game, host);
+  if (['bluff', 'vote', 'review'].includes(game.phase)) {
+    header.className = 'timed';
+    content = timed(game, host, header);
+  } else {
+    header.append(el('span', '', `Întrebarea ${game.round} din ${game.total}`));
+    content = game.phase === 'reveal' ? reveal(game, host) : scores(game, host);
   }
   return el('div', 'stage', header, content);
 }

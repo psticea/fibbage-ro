@@ -7,6 +7,10 @@ colors:
   sky: "#bde8f4"
   sun: "#ffca35"
   red: "#9c2921"
+  fold: "#ffe4a0"
+  tape: "#f06043"
+  perforation: "#447895"
+  ruling: "#8494a2"
 typography:
   body:
     fontFamily: "Trebuchet MS, Segoe UI, sans-serif"
@@ -19,6 +23,7 @@ typography:
 rounded:
   control: "0.45rem"
   slip: "0.24em"
+  paper: "0.4rem 0.6rem 0.36rem 0.5rem"
 components:
   button-primary:
     backgroundColor: "{colors.sun}"
@@ -31,7 +36,7 @@ components:
 
 ## Overview
 
-The village fête is a paper poster. A swallow carries a secret answer over the roofs. Once the room fills, the poster gives way to a single question, then an answer slip. The illustration stays clear of the text.
+The village fête is a paper poster. A swallow carries a secret answer over the roofs. Each anonymous answer or vote lights a cottage window on the wall. A sunrise over the village marks the truth. Only at the finish do two swallows bring the winners a rosette.
 
 ## Colors
 
@@ -43,12 +48,12 @@ Use the original cut lettering in `public/logo.svg` for the title only. Keep all
 
 ## Layout
 
-The phone has one column. The projection has room for the QR code next to the roster, a grid of answers, or two columns of scores. Use document scrolling rather than cropped or nested lists. The village sits below the content, never over it.
+The phone has one column. The projection has room for the QR code next to the roster, a grid of answers, or two columns of scores. Stamp the same numbers on both ballots. Keep the timed header in view, with a question disclosure on phones and the tally and extra time on the wall. Let long lists scroll with the page. The village sits below the content, never over it.
 
 ## Elevation & Depth
 
-Hard ink shadows lift paper and buttons off the sky. Flat slips on the wall are not buttons. The swallow and the reveal move once, only when motion is welcome.
+Hard ink shadows lift paper and buttons off the sky. Flat slips on the wall are not buttons. Phase changes settle in 220 ms. On the wall, the bluff lands, the voters appear, then the lower flap unfolds to name the authors at 740 ms. Play once per card, never on a poll. Reduced motion shows the entire result at once.
 
 ## Components
 
-Use native labeled inputs and buttons. Never replace the focused input or ballot when another player responds. Awards and reveals name the players, including everyone tied for first. Only the first phone shows private review controls.
+Use native labeled inputs and buttons. Never replace the focused input or ballot when another player responds. Keep the phone owner's row in reversed ink with “(tu)”, independent of rank. Name all tied winners in the finale. Only the first phone shows private review controls.
