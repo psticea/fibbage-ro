@@ -11,16 +11,17 @@
     "source": "https://m.ebihoreanul.ro/stiri/dumitru-prunariu-singurul-roman-care-a-ajuns-in-cosmos-intalnire-cu-elevii-la-oradea-cum-se-traieste-in-spatiu-si-a-zburat-cu-aspiratorul-206645.html"
   },
   {
-    "prompt": "După ce un aparat i-a topit un dulce în buzunar, un inginer a vrut să vadă dacă poate încălzi și o pungă cu ___.",
-    "answer": "boabe de porumb",
+    "prompt": "Când a făcut prima lui machetă de mouse pentru Apple, Dean Hovey a folosit o bilă de plastic scoasă din ___.",
+    "answer": "un deodorant",
     "aliases": [
-      "porumb", "porumb de floricele", "porumb pentru floricele", "porumb de popcorn",
-      "porumb pentru popcorn", "boabe de porumb pentru floricele", "boabe de popcorn",
-      "porumb de făcut floricele", "popcorn", "floricele", "floricele de porumb", "grăunțe de porumb"
+      "deodorant", "deodorantul", "un deodorant cu bilă", "deodorant cu bilă", "deodorantul cu bilă",
+      "un deodorant roll-on", "deodorant roll-on", "un deodorant roll on", "deodorant roll on",
+      "un roll-on", "roll-on", "un roll on", "roll on", "un antiperspirant", "antiperspirant",
+      "un antiperspirant cu bilă", "antiperspirant cu bilă", "un flacon de deodorant"
     ],
-    "decoys": ["cuburi de gheață", "jeleuri", "creioane de ceară"],
-    "story": "Când au început să pocnească floricelele, Percy Spencer era pe cale să inventeze cuptorul cu microunde!",
-    "source": "https://www.invent.org/blog/inventors/microwave"
+    "decoys": ["un fluier de arbitru", "o zornăitoare", "un joc de labirint"],
+    "story": "În căutare de piese pentru mouse, Dean a cumpărat toate deodorantele cu bilă pe care le-a găsit pe rafturile magazinului!",
+    "source": "https://web.stanford.edu/dept/SUL/sites/mac/primary/interviews/hovey/starting.html"
   },
   {
     "prompt": "Ca să ajungă la ghișeul poștal de lângă insula Hideaway din Vanuatu, turiștii trebuie ___.",
