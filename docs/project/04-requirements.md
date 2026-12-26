@@ -2,12 +2,15 @@
 
 Added 2026-12-26 · First playable iteration
 
-## AC1: Join
+## AC1: Join, switch or restart
 
 - **R1.1**: Projected screen mode starts a game and shows a QR code and short join code.
 - **R1.2**: All 12 players can join in Player mode without an account or install.
-- **R1.3**: Refreshing or reopening on the same phone restores the player, score, current step and all submitted bluffs and votes.
+- **R1.3**: Reopening the same browser restores the current room, score and submitted answers unless the player left or switched rooms.
 - **R1.4**: The host controls the projection from a laptop and joins first on a separate phone to play and moderate.
+- **R1.5**: At any stage, the host can confirm **Joc nou** for an empty lobby with a new code and QR. Everyone rejoins. Cancelling keeps the current game.
+- **R1.6**: On a phone, **Schimbă camera** returns to the join screen without ending anyone else's game. A new QR code bypasses the saved room.
+- **R1.7**: After the final scores, **Încă un joc** keeps the room and remaining players, resets scores and uses the other five questions.
 
 ## AC2: Bluff
 
@@ -54,7 +57,7 @@ Added 2026-12-26 · First playable iteration
 
 ## Non-functional
 
-- **NFR1**: One Azure deployment serves 12 players plus the projected screen in sync.
+- **NFR1**: One server keeps 12 phones and the projection in sync. Run it on the laptop over Wi-Fi without internet after setup, or on one Azure App Service instance.
 - **NFR3**: Join in two steps: scan or enter the code, then choose a name.
 - **NFR5**: On phones, keep all 13 answers readable at 200% text size without clipping or horizontal scrolling. Use tap targets at least 44 × 44 CSS pixels.
 - **NFR6**: In both modes, use at least 4.5:1 text contrast and never rely on colour alone. Check projected results from the farthest seat.

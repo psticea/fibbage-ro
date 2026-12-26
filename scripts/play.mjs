@@ -92,8 +92,28 @@ try {
       await second.setViewportSize({ width: 780, height: 360 });
     }
   }
+  await wall.getByRole('button', { name: 'Joc nou', exact: true }).click();
+  await wall.getByRole('button', { name: 'Rămân în joc' }).click();
+  await first.locator('#bluff').waitFor();
+  await Promise.all(phones.map(async page => {
+    await page.getByRole('button', { name: 'Schimbă camera' }).click();
+    await page.locator('dialog button[value="switch"]').click();
+    await page.locator('#code').waitFor();
+    await page.reload();
+    assert.equal(await page.locator('#code').inputValue(), '');
+  }));
+  await wall.getByRole('button', { name: 'Joc nou', exact: true }).click();
+  await wall.getByRole('button', { name: 'Creează o cameră nouă' }).click();
+  const fresh = await wall.locator('.room b').innerText();
+  assert.notEqual(fresh, code);
+  await wall.reload();
+  assert.equal(await wall.locator('.room b').innerText(), fresh);
+  await first.goto(`${origin}/?code=${fresh}`);
+  await first.locator('#name').fill(names[0]);
+  await first.locator('.entry .primary').click();
+  await wall.locator('.names').getByText(names[0], { exact: true }).waitFor();
   assert.deepEqual(errors, []);
-  console.log('Five rounds, reconnect, shared reveals, scores and a fresh replay passed.');
+  console.log('Five rounds, reconnect, reveals, scores, replay and a mid-game restart passed.');
 } finally {
   await browser.close();
   server.close();

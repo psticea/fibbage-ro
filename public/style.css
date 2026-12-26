@@ -189,6 +189,8 @@ header {
 }
 
 header .logo { width: clamp(4rem, 8vw, 7.5rem); transform: rotate(-4deg); }
+header .room-action { margin: 0; padding-inline: .2em; }
+.player header .room-action { max-width: 6em; font-size: 1rem; }
 .clock {
   font-size: 1.35em;
   padding: .12em .45em;

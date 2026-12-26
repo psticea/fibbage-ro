@@ -72,4 +72,10 @@ test('one projected room and twelve private phones stay in sync', async t => {
   await send(host, 'shown');
   await send(phones[0], 'sync');
   assert.ok(phones[0].game.players.every(p => p.score === 2));
+  const replacement = await send(host, 'create');
+  assert.notEqual(replacement.code, code);
+  assert.equal(replacement.game.phase, 'lobby');
+  assert.deepEqual(replacement.game.players, []);
+  await send(phones[0], 'sync', null, 404);
+  await send(host, 'sync');
 });

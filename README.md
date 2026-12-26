@@ -13,6 +13,9 @@ so phones on the same network can scan the QR code.
 Create a room and join first from your phone. The laptop controls the game;
 the first phone can privately review answers if moderation is enabled.
 Refresh on the same browser to reconnect. Rooms expire after four hours idle.
+Choose **Joc nou** on the laptop for a fresh code at any time. On a phone,
+choose **Schimbă camera** or scan the new QR code. After the final scores,
+**Încă un joc** keeps the same players.
 
 ## Azure App Service
 

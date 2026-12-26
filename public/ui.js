@@ -74,18 +74,26 @@ function home(code) {
   return el('div', 'welcome', heading, el('div', 'paper ticket', join, host));
 }
 
-function leaveButton() {
-  return button('Ieși din cameră', () => {
-    exit.querySelector('p').textContent = screen.classList.contains('host')
-      ? 'Camera se va închide pentru toți jucătorii.'
-      : 'Vei pierde locul din această cameră.';
+function roomButton(action) {
+  const fresh = action === 'create';
+  const change = action === 'switch';
+  const label = fresh ? 'Joc nou' : change ? 'Schimbă camera' : 'Ieși din cameră';
+  return button(label, () => {
+    exit.querySelector('h2').textContent = fresh ? 'Începi un joc nou?' : change ? 'Schimbi camera?' : 'Ieși din cameră?';
+    exit.querySelector('p').textContent = fresh
+      ? 'Vei primi un cod nou. Toți jucătorii vor trebui să intre din nou.'
+      : change ? 'Revii la ecranul de intrare. Ceilalți pot continua jocul.'
+      : 'Camera se va închide pentru toți jucătorii.';
+    const confirm = exit.querySelector('button[value]');
+    confirm.value = action;
+    confirm.textContent = fresh ? 'Creează o cameră nouă' : change ? 'Schimbă camera' : 'Ies din cameră';
     exit.returnValue = '';
     exit.showModal();
-  }, 'link');
+  }, 'link room-action');
 }
 
 exit.onclose = () => {
-  if (exit.returnValue === 'leave' && !busy) send('leave');
+  if (['create', 'switch', 'leave'].includes(exit.returnValue) && !busy) send(exit.returnValue);
 };
 
 function roster(game) {
@@ -107,7 +115,7 @@ function lobby(state, host) {
       el('p', '', 'Gazda dă startul de pe laptop.'),
       el('p', 'moderator-note'), people,
       el('p', 'rules', 'Inventează un răspuns credibil. Apoi ghicește adevărul dintre toate răspunsurile.'),
-      points(), leaveButton());
+      points());
   }
   const qr = el('img', 'qr');
   qr.src = `/api/qr?code=${encodeURIComponent(code)}`;
@@ -127,7 +135,7 @@ function lobby(state, host) {
   const controls = el('div', 'controls',
     el('label', 'check', check, 'Verificare înainte de vot'),
     el('p', 'moderator-note'),
-    button('Începe jocul', () => send('start'), 'primary start'), leaveButton());
+    button('Începe jocul', () => send('start'), 'primary start'), roomButton('leave'));
   return el('div', 'lobby-layout', invite, el('div', 'group',
     el('h1', '', 'Scanați codul cu telefonul'), people, controls));
 }
@@ -318,16 +326,17 @@ function scores(game, host) {
   } else if (final) {
     result.append(el('p', '', 'Gazda poate porni un nou joc de pe laptop.'));
   }
-  if (final) result.append(leaveButton());
+  if (final && host) result.append(roomButton('leave'));
   return result;
 }
 
 function page(state) {
   const { role, game, code } = state;
   if (role === 'home') return home(code);
-  if (!game) return el('div', 'waiting', el('h1', '', 'Se încarcă jocul…'), leaveButton());
+  if (!game) return el('div', 'waiting', el('h1', '', 'Se încarcă jocul…'), roomButton('switch'));
   const host = role === 'host';
-  const header = el('header', '', art('logo', 'Vorba vine!'));
+  const header = el('header', '', host ? art('logo', 'Vorba vine!') : roomButton('switch'));
+  if (host) header.append(roomButton('create'));
   if (game.phase === 'lobby') {
     header.append(el('span', '', host ? `${game.total} întrebări` : `Camera ${code}`));
     return el('div', 'stage', header, lobby(state, host));

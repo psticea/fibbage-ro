@@ -44,6 +44,7 @@ async function request(type, value, signal) {
     }),
   });
   const data = await response.json();
+  if (signal.aborted) return;
   if (data.left) return leave();
   if (!response.ok) {
     if (response.status >= 500 && session) throw new Error(data.error);
@@ -63,7 +64,7 @@ async function request(type, value, signal) {
     return;
   }
   const snapshot = JSON.stringify(data.game);
-  if (snapshot !== lastView) {
+  if (snapshot !== lastView || state.code !== data.code) {
     state.error = '';
     lastView = snapshot;
     if (data.game.deadline) data.game.deadline += Date.now() - data.now;
@@ -72,7 +73,10 @@ async function request(type, value, signal) {
     state.code = data.code;
     state.joinUrl = `${location.origin}/?code=${data.code}`;
   }
-  if (data.ticket) save({ ticket: data.ticket, code: data.code });
+  if (data.ticket) {
+    save({ ticket: data.ticket, code: data.code });
+    history.replaceState(null, '', '/');
+  }
   return data.needsDisplay;
 }
 
@@ -80,6 +84,19 @@ async function send(type, value) {
   if (state.busy) return;
   clearTimeout(timer);
   polling?.abort();
+  if (type === 'switch') {
+    if (!reconnecting && ['lobby', 'finished'].includes(state.game?.phase)) {
+      type = 'leave';
+    } else {
+      // Leave the current round intact for the others, even if this device is offline.
+      polling = null;
+      reconnecting = false;
+      state.error = '';
+      leave();
+      draw();
+      return;
+    }
+  }
   const controller = new AbortController();
   polling = controller;
   const sync = type === 'sync' || type === 'shown';

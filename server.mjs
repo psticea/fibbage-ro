@@ -53,8 +53,11 @@ async function readAction(req) {
 function applyAction(rooms, message, token, now) {
   const { type, value, step } = message;
   const code = String(message.code ?? '').trim().toUpperCase();
-  if (type === 'create' && rooms.size >= 100) fail(503, 'Prea multe camere. Încearcă mai târziu.');
-  const room = type === 'create' ? createRoom(rooms) : rooms.get(code);
+  const previous = rooms.get(code);
+  const replace = type === 'create' && previous?.seats.get(token) === 'host';
+  if (type === 'create' && !replace && rooms.size >= 100) fail(503, 'Prea multe camere. Încearcă mai târziu.');
+  const room = type === 'create' ? createRoom(rooms) : previous;
+  if (replace) rooms.delete(code);
   if (!room) fail(404, 'Camera nu există sau a expirat. Verifică din nou codul.');
   const { game, seats } = room;
   let actor = seats.get(token);

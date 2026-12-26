@@ -23,5 +23,5 @@ game leave five fresh ones for an immediate replay.
 
 ## Capabilities and Constraints
 
-One Azure web app. Plain Romanian, private submissions, accessible phone
+One web app running locally on Wi-Fi or on Azure. Plain Romanian, private submissions, accessible phone
 controls and a shared reveal. See [requirements](docs/project/04-requirements.md).
