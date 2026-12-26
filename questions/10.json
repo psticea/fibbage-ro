@@ -1,0 +1,84 @@
+[
+  {
+    "prompt": "Unii astronauți din misiunile Apollo aveau în cască o bucățică de bandă cu arici ca ___.",
+    "answer": "să se scarpine la nas",
+    "aliases": [
+      "să se scarpine pe nas", "să își scarpine nasul", "să-și scarpine nasul", "să își frece nasul",
+      "să-și frece nasul", "să se scarpine", "scărpina nasul", "scărpinat la nas", "scărpinatul nasului"
+    ],
+    "decoys": ["să prindă microfonul", "să fixeze ochelarii", "să țină părul departe de ochi"],
+    "story": "O plimbare pe Lună putea dura și opt ore, iar dacă te mânca nasul nu puteai să bagi mâna în cască!",
+    "source": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-Velcro.html"
+  },
+  {
+    "prompt": "Românul Justin Capră, care a construit și un rucsac zburător, a pus pe mașina lui cu două roți un motor de ___.",
+    "answer": "avion",
+    "aliases": [
+      "un avion", "avioane", "motor de avion", "un motor de avion", "avion de 105 cai putere", "avion de 105 CP",
+      "aeroplan", "motor de aeroplan"
+    ],
+    "decoys": ["barcă de curse", "snowmobil", "elicopter"],
+    "story": "Mașina cu motor de avion avea 105 cai-putere la numai 250 de kilograme și purta chiar primul prenume al inventatorului, Virgilius!",
+    "source": "https://agerpres.ro/documentare/2020/01/17/o-personalitate-pe-zi-inventatorul-justin-capra--434495"
+  },
+  {
+    "prompt": "La Toronto, un halat furat de la hotel și un omuleț din gazon artificial au fost expuse, cu poveștile celor care le-au primit, ca exemple de ___.",
+    "answer": "cadouri nereușite",
+    "aliases": [
+      "cadouri proaste", "cadouri neinspirate", "cadouri nedorite", "cadouri urâte", "cadouri nepotrivite",
+      "cadouri ratate", "cadouri oribile", "cadouri groaznice", "cele mai proaste cadouri",
+      "cele mai nereușite cadouri", "cele mai urâte cadouri", "cadouri care nu au plăcut",
+      "daruri nereușite", "daruri neinspirate", "daruri nedorite", "cadouri nasoale"
+    ],
+    "decoys": ["colete livrate greșit", "suveniruri de nuntă", "premii de tombolă"],
+    "story": "La Muzeul Cadourilor Nereușite, omulețul imita turta dulce, iar în ramă se putea admira până și o bucățică de ambalaj de mâncare pentru pisici!",
+    "source": "https://www.smithsonianmag.com/smart-news/the-museum-of-bad-gifts-is-a-celebration-of-outlandish-objects-from-ceramic-clowns-to-cat-nail-clippings-180985759/"
+  },
+  {
+    "prompt": "Ca să scape de ceață și de aglomerație, londonezii au făcut un metrou fără mecanic special pentru ___.",
+    "answer": "scrisori și colete",
+    "aliases": [
+      "poștă", "corespondență", "scrisori", "colete", "plicuri", "scrisorile", "coletele",
+      "colete și scrisori", "plicuri și colete", "scrisori și pachete", "pachete și scrisori",
+      "saci cu scrisori", "saci de poștă", "sacii cu scrisori", "transportul poștei", "poșta britanică"
+    ],
+    "decoys": ["banii băncilor", "pâinea de dimineață", "rufele hotelurilor"],
+    "story": "Fiecare sac de poștă avea pe etichetă numărul stației unde trebuia să coboare, ca un călător cu bilet!",
+    "source": "https://www.smithsonianmag.com/travel/secret-tunnels-under-london-open-public-180963764/"
+  },
+  {
+    "prompt": "Un inginer care încerca să fixeze marfa pe vapoare a avut ideea unei jucării când a văzut cum se dă peste cap pe podea ___.",
+    "answer": "un arc de metal",
+    "aliases": [
+      "arc", "un arc", "arcul", "arc metalic", "un arc metalic", "arc de metal", "un arc din metal",
+      "un resort", "resort", "o spirală de sârmă", "o spirală metalică", "sârmă răsucită",
+      "un arc de sârmă", "o spirală", "o sârmă spiralată", "Slinky"
+    ],
+    "decoys": ["o rotiță dințată", "un șurub cu piuliță", "un dop de plută"],
+    "story": "Așa s-a născut Slinky, arcul care coboară singur scările, iar la o demonstrație în magazin s-au vândut 400 în mai puțin de două ore!",
+    "source": "https://www.smithsonianmag.com/innovation/accidental-invention-slinky-180973016/"
+  },
+  {
+    "prompt": "La Clinceni, lângă București, vreo 200 de oameni au întins pe aerodrom ___ la care s-au folosit cam 70 de kilometri de ață.",
+    "answer": "un steag",
+    "aliases": [
+      "steag", "steagul", "drapel", "un drapel", "drapelul", "un tricolor", "tricolor", "tricolorul",
+      "steagul României", "drapelul României", "steagul românesc", "un steag românesc", "un steag uriaș",
+      "un drapel uriaș", "tricolorul României", "un steag tricolor", "steagul tricolor"
+    ],
+    "decoys": ["o parașută", "un covor roșu", "un cort de circ"],
+    "story": "Tricolorul avea 349 de metri lungime și cântărea cinci tone, așa că de data asta a stat întins pe pământ în loc să fluture în vânt!",
+    "source": "https://g1.globo.com/mundo/noticia/2013/05/romenos-batem-recorde-com-bandeira-de-quase-80-mil-metros-quadrados.html"
+  },
+  {
+    "prompt": "În război, o fabrică engleză le pregătea aviatorilor o hartă rulată strâns și o busolă minusculă, ambele ascunse în ___.",
+    "answer": "un creion",
+    "aliases": [
+      "creion", "creionul", "un creion de scris", "creion de scris", "un creion obișnuit",
+      "un creion de lemn", "creion de lemn", "un creion cu gumă", "un creion din lemn"
+    ],
+    "decoys": ["un mâner de pieptene", "un fluier", "o lanternă de buzunar"],
+    "story": "Creionul încă scria, dar dacă pilotul rămânea la sol, îl putea rupe ca să scoată de sub gumă tot ce-i trebuia ca să se orienteze!",
+    "source": "https://www.spymuseum.org/exhibition-experiences/about-the-collection/collection-highlights/modern-replica-wwii-secret-map-pencil/"
+  }
+]

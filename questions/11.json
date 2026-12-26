@@ -1,0 +1,60 @@
+[
+  {
+    "prompt": "Ca să se distreze în spațiu, Dumitru Prunariu încăleca ___ și zbura prin stația orbitală.",
+    "answer": "un aspirator",
+    "aliases": [
+      "aspirator", "aspiratorul", "aspiratorul stației", "aspiratorul de pe stație",
+      "aspiratorul Racheta", "un aspirator numit Racheta", "aspiratorul „Racheta”"
+    ],
+    "decoys": ["un uscător de păr", "o pompă de aer", "un ventilator"],
+    "story": "Aspiratorul chiar se numea „Racheta”, iar jetul de aer care ieșea din el îl împingea pe cosmonaut prin stație!",
+    "source": "https://m.ebihoreanul.ro/stiri/dumitru-prunariu-singurul-roman-care-a-ajuns-in-cosmos-intalnire-cu-elevii-la-oradea-cum-se-traieste-in-spatiu-si-a-zburat-cu-aspiratorul-206645.html"
+  },
+  {
+    "prompt": "După ce un aparat i-a topit un dulce în buzunar, un inginer a vrut să vadă dacă poate încălzi și o pungă cu ___.",
+    "answer": "boabe de porumb",
+    "aliases": [
+      "porumb", "porumb de floricele", "porumb pentru floricele", "porumb de popcorn",
+      "porumb pentru popcorn", "boabe de porumb pentru floricele", "boabe de popcorn",
+      "porumb de făcut floricele", "popcorn", "floricele", "floricele de porumb", "grăunțe de porumb"
+    ],
+    "decoys": ["cuburi de gheață", "jeleuri", "creioane de ceară"],
+    "story": "Când au început să pocnească floricelele, Percy Spencer era pe cale să inventeze cuptorul cu microunde!",
+    "source": "https://www.invent.org/blog/inventors/microwave"
+  },
+  {
+    "prompt": "Ca să ajungă la ghișeul poștal de lângă insula Hideaway din Vanuatu, turiștii trebuie ___.",
+    "answer": "să se scufunde",
+    "aliases": [
+      "să se scufunde în mare", "să se scufunde sub apă", "să intre sub apă", "să înoate sub apă",
+      "să facă scufundări", "să coboare sub apă", "să se bage sub apă", "să se scufunde în apă",
+      "să se scufunde în ocean", "să facă o scufundare", "să se scufunde la 3 metri", "să facă diving"
+    ],
+    "decoys": ["să aștepte să se retragă marea", "să treacă printr-o peșteră", "să urce pe un far"],
+    "story": "Cărțile poștale de aici sunt impermeabile, așa că poți să-i trimiți bunicii salutări de pe fundul mării!",
+    "source": "https://www.atlasobscura.com/places/underwater-post-office"
+  },
+  {
+    "prompt": "Pentru tricoul uriaș care a acoperit un teren de rugby la București s-au reciclat sute de mii de ___.",
+    "answer": "sticle de plastic",
+    "aliases": [
+      "PET-uri", "PETuri", "PET", "sticle", "sticle din plastic", "sticle de PET", "sticle PET",
+      "sticle goale de plastic", "sticle de apă din plastic", "sticle de plastic goale",
+      "bidoane de plastic", "bidoane din plastic", "bidoane PET", "flacoane de plastic", "flacoane PET"
+    ],
+    "decoys": ["pungi de cumpărături", "pahare de unică folosință", "ambalaje de dulciuri"],
+    "story": "Tricoul avea aproape 109 metri lungime, iar ca să-i țină mânecile pe loc a fost nevoie de o echipă de ingineri și de chingi speciale!",
+    "source": "https://www.guinnessworldrecords.com/news/commercial/2023/5/worlds-largest-t-shirt-made-entirely-of-recycled-materials-is-big-as-a-rugby-pitch-750453"
+  },
+  {
+    "prompt": "Pe limuzina americană cu 26 de roți și piscină cu trambulină, constructorul a prevăzut un loc special pentru încă un vehicul: ___.",
+    "answer": "un elicopter",
+    "aliases": [
+      "elicopter", "elicopterul", "un elicopter mic", "elicopter mic", "un mic elicopter",
+      "un elicopter de agrement", "un elicopter privat"
+    ],
+    "decoys": ["o barcă de viteză", "o motocicletă", "o mașină de curse"],
+    "story": "Limuzina de peste 30 de metri are până și un heliport, iar la început avea doi șoferi ca să fie mai ușor de dat cu spatele!",
+    "source": "https://www.guinnessworldrecords.com/news/2015/8/60/1999-longest-car-392877"
+  }
+]

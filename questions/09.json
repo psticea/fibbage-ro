@@ -1,0 +1,81 @@
+[
+  {
+    "prompt": "Cei doi inventatori ai foliei cu bule pe care ne place să le pocnim încercau de fapt să facă ___.",
+    "answer": "tapet",
+    "aliases": [
+      "un tapet", "tapet de perete", "tapet pentru pereți", "un tapet pentru pereți",
+      "tapet în relief", "un tapet în relief", "tapet cu model", "tapet texturat", "tapet din plastic"
+    ],
+    "decoys": ["saltele de plajă", "perdele antifonice", "tălpi de papuci"],
+    "story": "Au lipit la cald două bucăți de perdea de duș, iar aerul prins între ele a făcut bule pe care fiul unuia dintre inventatori s-a apucat să le pocnească!",
+    "source": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/"
+  },
+  {
+    "prompt": "Se țin de mâner și se încing când le folosești: în muzeul lui Ion Chirescu din București, Guinness a numărat 30.071 de ___.",
+    "answer": "fiare de călcat",
+    "aliases": [
+      "fier de călcat", "un fier de călcat", "fiare pentru călcat", "fiare de călcat haine",
+      "fiare de călcat rufe", "fiare de călcat vechi", "mașini de călcat"
+    ],
+    "decoys": ["tigăi de clătite", "ondulatoare de păr", "ibrice de cafea"],
+    "story": "Dacă ai netezi câte o cămașă pe zi și ai schimba de fiecare dată fierul, ți-ar lua peste 82 de ani să le încerci pe toate!",
+    "source": "https://www.guinnessworldrecords.com/world-records/115603-largest-collection-of-irons"
+  },
+  {
+    "prompt": "Pe insula scoțiană Barra, după ce pleacă ultimul avion și se închide aeroportul, pistele redevin ___.",
+    "answer": "o plajă publică",
+    "aliases": [
+      "plajă", "o plajă", "plaje", "plajă publică", "plaje publice", "plaja insulei",
+      "o plajă cu nisip", "o plajă de nisip", "plajă de nisip", "plajă cu nisip"
+    ],
+    "decoys": ["un teren de golf", "o pășune pentru oi", "un târg de pește"],
+    "story": "Avioanele aterizează chiar pe nisip, așa că orarul curselor spre Glasgow depinde de ora la care se retrage marea.",
+    "source": "https://www.hial.co.uk/barra-airport/airport-information-4?categoryId=20004&documentId=20"
+  },
+  {
+    "prompt": "Ca să nu mai bată drumul degeaba între etaje, cercetătorii din Cambridge au îndreptat prima cameră web spre ___.",
+    "answer": "cafetiera lor",
+    "aliases": [
+      "cafetieră", "o cafetieră", "cafetiera din laborator", "filtrul de cafea",
+      "un filtru de cafea", "filtru de cafea", "aparatul de cafea", "un aparat de cafea", "aparat de cafea",
+      "cana de cafea", "vasul de cafea", "cana filtrului de cafea", "cana cafetierei", "cafea", "cafeaua"
+    ],
+    "decoys": ["ușa liftului", "imprimanta comună", "coada de la cantină"],
+    "story": "Cei 15 colegi împărțeau o singură cafetieră și vedeau pe ecran, de trei ori pe minut, dacă aveau vreo șansă la o cafea proaspătă.",
+    "source": "https://www.cai.cam.ac.uk/news/caian-coffee-pot-and-webcam-award-winning-combination"
+  },
+  {
+    "prompt": "La București, ca să arate lumii o rochie de mireasă cu o trenă de aproape trei kilometri, organizatorii au ridicat-o cu ___.",
+    "answer": "un balon cu aer cald",
+    "aliases": [
+      "balon", "un balon", "balonul", "balon cu aer cald", "balonul cu aer cald",
+      "un balon de aer cald", "balon de aer cald", "un aerostat", "aerostat"
+    ],
+    "decoys": ["o macara de șantier", "un elicopter", "o echipă de parapantiști"],
+    "story": "Rochia s-a înălțat la 15 metri, dar trena tot se întindea pe bulevardul din fața Casei Poporului!",
+    "source": "https://adevarul.ro/stiri-locale/bucuresti/fotogalerie-record-mondial-in-capitala-rochia-de-1388354.html"
+  },
+  {
+    "prompt": "Pe Lună, astronauții de pe Apollo 17 au lipit cu bandă adezivă patru ___ ca să facă o apărătoare deasupra roții.",
+    "answer": "hărți de rezervă",
+    "aliases": [
+      "hărți", "niște hărți", "o hartă", "hartă", "hărțile lor", "hărți lunare", "hărți ale Lunii",
+      "hărți de pe Lună", "o hartă a Lunii", "harta Lunii", "o hartă de rezervă", "hărți de hârtie",
+      "patru hărți", "4 hărți", "patru hărți de rezervă"
+    ],
+    "decoys": ["tăvițe de mâncare", "coperți de manuale", "pungi pentru mostre"],
+    "story": "În loc să le arate drumul, hărțile au ajuns deasupra roții, prinse cu cleme și bandă adezivă ca să oprească ploaia de praf lunar.",
+    "source": "https://www.nasa.gov/image-article/duct-tape-saves-day/"
+  },
+  {
+    "prompt": "În Detroit, o macara a ridicat o bilă cât o mașină, făcută în 11 ani dintr-un singur fel de mărunțișuri de birou: ___.",
+    "answer": "elastice de cauciuc",
+    "aliases": [
+      "elastice", "elastice din cauciuc", "elastice de bani", "elastice pentru bani", "elastice de birou",
+      "benzi de cauciuc", "benzi elastice", "inele de cauciuc", "gumă elastică", "gume elastice"
+    ],
+    "decoys": ["agrafe de hârtie", "bilețele adezive", "capace de pix"],
+    "story": "Claude a început cu două elastice și a tot pus altele peste ele până când mingea a ajuns să cântărească peste cinci tone!",
+    "source": "https://www.guinnessworldrecords.com/news/commercial/2026/11/elephant-sized-rubber-band-ball-built-over-11-years-breaks-record-as-largest-ever"
+  }
+]
