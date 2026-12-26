@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  THESIS: A family passes secret answers by swallow, not through a dashboard.
+  OWN-WORLD: Blue ink, a sunflower seal, red roofs and folded ivory slips.
+  STORY: Join the room, invent an answer, spot the truth and see who believed you.
+  FIRST VIEWPORT: A swallow crosses the title over the village beside a paper
+  entry form. On phones the bird and lettering share the narrow space above it.
+  FORM: The brief's village fête, staged as a poster that becomes a playbill.
+-->
+<html lang="ro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#bde8f4">
+    <title>Vorba vine!</title>
+    <link rel="icon" href="/swallow.svg">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <p id="error" role="alert"></p>
+      <div id="screen"></div>
+      <div class="sr" role="status" id="notice"></div>
+      <noscript>Activează JavaScript în browser ca să poți juca.</noscript>
+    </main>
+    <dialog id="exit" aria-labelledby="exit-title">
+      <form method="dialog">
+        <h2 id="exit-title">Ieși din cameră?</h2>
+        <p>Dispozitivul acesta nu te va mai conecta automat la joc.</p>
+        <button class="primary" autofocus>Rămân în joc</button>
+        <button value="leave">Ies din cameră</button>
+      </form>
+    </dialog>
+  </body>
+</html>

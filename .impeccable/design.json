@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T15:56:08.607+02:00",
+  "title": "Design System: Vorba vine!",
+  "extensions": {
+    "shadows": [
+      { "name": "paper", "value": ".32rem .38rem 0 var(--ink)", "purpose": "Entry and reveal slips" },
+      { "name": "action", "value": "0 .24rem var(--ink)", "purpose": "Main action" }
+    ],
+    "motion": [
+      { "name": "swoop", "value": ".58s cubic-bezier(.18,.77,.28,1)", "purpose": "Swallow arrival" },
+      { "name": "unfold", "value": ".28s cubic-bezier(.18,.77,.28,1)", "purpose": "Answer reveal" }
+    ],
+    "breakpoints": [{ "name": "wide", "value": "48em" }]
+  }
+}
