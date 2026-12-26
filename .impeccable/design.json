@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T17:38:55.440+02:00",
+  "generatedAt": "2026-12-26T17:42:11.137+02:00",
   "title": "Design System: Vorba vine!",
   "extensions": {
     "shadows": [
@@ -10,8 +10,7 @@
     "motion": [
       { "name": "swoop", "value": ".28s cubic-bezier(.18,.77,.28,1)", "purpose": "Swallow arrival" },
       { "name": "arrive", "value": ".22s ease-out", "purpose": "Phase change" },
-      { "name": "deliver", "value": ".25s ease-out", "purpose": "Bluff landing" },
-      { "name": "unfold", "value": ".32s .35s cubic-bezier(.18,.77,.28,1)", "purpose": "Show authors and vote counts together under all believed bluffs" }
+      { "name": "deliver", "value": ".25s ease-out", "purpose": "Present the complete bluff table at once" }
     ],
     "breakpoints": [{ "name": "wide", "value": "48em" }]
   }

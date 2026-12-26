@@ -43,7 +43,7 @@ Added 2026-12-26 · First playable iteration
 - **R4.3**: Show every believed bluff together on one screen, most votes first. Skip that screen if nobody picked a bluff.
 - **R4.4**: Show scores after each truth. In the last round, announce all winners with the final scores, never on an earlier leaderboard.
 - **R4.5**: Phones never show a reveal or updated score before the projection does.
-- **R4.6**: Each slip shows the answer, all authors and the vote count. Keep individual bluff voter names in the phone recap.
+- **R4.6**: Each row on the wall shows one bluff, its authors, everyone who chose it and the vote count. Label game-written bluffs „Jocul”. Keep the phone recap.
 - **R4.7**: On each phone show only that player's rank, points gained and total, even outside the top six. No other players' standings.
 - **R4.8**: Only the presenter advances through the bluff summary, truth and standings. No timed cutaways or separate wrong-answer screens.
 - **R4.9**: Cue players to look up after voting. Keep each result accessible on phones without spoiling the wall's reveal.

@@ -89,7 +89,7 @@ async function request(type, value, signal) {
 }
 
 async function acknowledgeProjection(controller) {
-  // A phone with reduced motion must not reveal the author before the paper unfolds.
+  // A phone with reduced motion must not show results before the wall does.
   await new Promise(requestAnimationFrame);
   const panel = document.querySelector('#screen .result, #screen .results');
   const animations = panel?.getAnimations?.({ subtree: true }) ?? [];

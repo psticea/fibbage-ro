@@ -66,7 +66,7 @@ The phone has one column. The projection has room for the QR code next to the ro
 
 ## Elevation & Depth
 
-Hard ink shadows lift paper and buttons off the sky. All believed bluffs land on one wall screen, most votes first. The lower flaps show authors and vote counts together. Play once, never on a poll. Reduced motion shows the same information immediately.
+Hard ink shadows lift paper and buttons off the sky. Show all believed bluffs in one table, most votes first. Each row pairs an answer with its authors and their portraits, then lists who chose it and the vote count. Play once, never on a poll. Reduced motion shows the same information immediately.
 
 The host chooses “Arată adevărul” to reveal the sunrise. If no bluff earned a vote, go straight to the truth. Phones cue everyone to look up and keep a recap with voter names through scores, adding results only after the wall has shown them.
 

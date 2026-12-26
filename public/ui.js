@@ -432,11 +432,35 @@ function authorText({ authors }) {
   return `${authors.length === 1 ? 'Autor' : 'Autori'}: ${authors.join(', ')}`;
 }
 
-function bluffSlip({ text, authors, voters }) {
-  const count = voters.length === 1 ? '1 vot' : `${voters.length} voturi`;
-  const credit = authors.length ? authors.join(', ') : 'Invenția jocului';
-  return el('li', 'slip paper', el('strong', '', answerLabel(text)),
-    el('div', 'credit', el('span', 'author', credit), el('b', 'votes', count)));
+function bluffSummary(cards, players) {
+  const labels = ['Invenția', 'Cine a inventat-o', 'Cine a ales-o', 'Voturi'];
+  const headings = labels.map(label => {
+    const cell = el('th', '', label);
+    cell.scope = 'col';
+    return cell;
+  });
+  const body = el('tbody');
+  for (const { text, authors, voters } of cards) {
+    const answer = el('th', '', answerLabel(text));
+    answer.scope = 'row';
+    const author = el('td', 'author');
+    if (!authors.length) author.append('Jocul');
+    for (const name of authors) {
+      const player = players.find(p => p.name === name);
+      const avatar = avatarImage(player.avatar);
+      avatar.setAttribute('aria-hidden', 'true');
+      author.append(el('span', 'writer', avatar, el('span', '', name)));
+    }
+    const chosenBy = el('td', 'chosen-by', voters.join(', '));
+    const votes = el('td', 'votes', el('b', '', String(voters.length)));
+    const row = el('tr', '', answer, author, chosenBy, votes);
+    for (const cell of row.cells) cell.dataset.label = labels[cell.cellIndex];
+    body.append(row);
+  }
+  const table = el('table', 'bluff-list paper', el('thead', '', el('tr', '', ...headings)), body);
+  if (previous) table.classList.add('arriving');
+  table.setAttribute('aria-labelledby', 'bluff-title');
+  return table;
 }
 
 function recap() {
@@ -462,7 +486,7 @@ function updateRecap(game) {
   }
 }
 
-function reveal({ reveal: { stage, cards }, prompt, round, total }, host) {
+function reveal({ reveal: { stage, cards }, players, prompt, round, total }, host) {
   const content = el('div', `result scene-${stage}`);
   if (stage === 'truth') {
     const card = cards.at(-1);
@@ -476,8 +500,9 @@ function reveal({ reveal: { stage, cards }, prompt, round, total }, host) {
   } else if (!host) {
     content.append(art('swallow'), el('h1', '', 'Privește ecranul mare!'), recap());
   } else {
-    content.append(el('h1', '', 'Invenții care au prins!'),
-      el('ol', 'bluff-list', ...cards.map(bluffSlip)),
+    const title = el('h1', '', 'Invenții care au prins!');
+    title.id = 'bluff-title';
+    content.append(title, bluffSummary(cards, players),
       button('Arată adevărul', () => send('next'), 'primary'));
   }
   return content;

@@ -290,11 +290,18 @@ try {
     if (round !== 3) {
       const open = wall.getByRole('button', { name: 'Arată adevărul' });
       await open.waitFor();
-      const slips = wall.locator('.bluff-list li');
-      assert.equal(await slips.count(), round === 1 ? 2 : 1);
-      assert.equal(await slips.first().locator('.author').innerText(), round === 2 ? 'Ana, Toma' : 'Ana');
-      assert.equal(await slips.first().locator('.votes').innerText(), round === 1 ? '2 voturi' : '1 vot');
-      assert.ok(!(await wall.locator('.bluff-list').innerText()).includes('Ștefan'));
+      const rows = wall.locator('.bluff-list tbody tr');
+      assert.equal(await rows.count(), round === 1 ? 2 : 1);
+      const firstBluff = rows.first();
+      assert.equal(await firstBluff.locator('th').innerText(), answers[0]);
+      assert.deepEqual(await firstBluff.locator('.writer').allInnerTexts(), round === 2 ? ['Ana', 'Toma'] : ['Ana']);
+      assert.equal(await firstBluff.locator('.chosen-by').innerText(),
+        round === 1 ? 'Toma, Ștefan' : round === 2 ? 'Ștefan' : 'Toma');
+      assert.equal(await firstBluff.locator('.votes').innerText(), round === 1 ? '2' : '1');
+      if (round === 1) {
+        assert.equal(await rows.last().locator('.author').innerText(), 'Toma');
+        assert.equal(await rows.last().locator('.chosen-by').innerText(), 'Ana');
+      }
       if (round === 2) {
         await wall.reload();
         await third.reload();
@@ -307,8 +314,8 @@ try {
         await recap.getByText('Autor: Toma').waitFor();
         await recap.getByText('Au ales: Toma, Ștefan').waitFor();
       }
-      assert.ok(await wall.locator('.result').evaluate(panel =>
-        panel.getAnimations({ subtree: true }).every(animation => animation.playState !== 'running')));
+      assert.ok(await wall.locator('.bluff-list').evaluate(table =>
+        table.getAnimations().every(animation => animation.playState !== 'running')));
       assert.ok(!(await recap.textContent()).includes(q.story));
       await fits(third);
       await open.click();
@@ -433,11 +440,12 @@ try {
   await Promise.all(family.map((page, i) =>
     page.locator('button.choice').filter({ hasText: entries[(i + 1) % family.length] }).click()));
   await wall.locator('.bluff-list .author').last().waitFor();
-  assert.equal(await wall.locator('.bluff-list li').count(), 12);
+  assert.equal(await wall.locator('.bluff-list tbody tr').count(), 12);
+  assert.equal(await wall.locator('.bluff-list .writer .avatar').count(), 12);
   await first.locator('.recap summary').waitFor();
   for (const [width, height, minimum] of [[1920, 1080, 28], [1366, 768, 22]]) {
     await wall.setViewportSize({ width, height });
-    await readable(wall, '.bluff-list strong, .author, .votes', minimum, true);
+    await readable(wall, '.bluff-list th, .author, .chosen-by, .votes', minimum, true);
     await visibleResult(wall);
   }
   await first.reload();
