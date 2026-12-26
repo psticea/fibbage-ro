@@ -13,8 +13,8 @@ so phones on the same network can scan the QR code.
 Create a room and join first from your phone. The laptop controls the game;
 the first phone can privately review answers if moderation is enabled.
 
-On each phone, keep the random avatar or pick an animal and accessory, then
-tap **Sunt gata!**. Once everyone is ready, select **Începe jocul** on the laptop.
+Keep the random avatar or choose an animal, a hat and glasses. Both accessories
+are optional. Tap **Sunt gata!** on each phone, then **Începe jocul** on the laptop.
 
 Refresh on the same browser to reconnect. Rooms expire after four hours idle.
 Choose **Joc nou** on the laptop for a fresh code at any time. On a phone,

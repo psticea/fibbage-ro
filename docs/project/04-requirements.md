@@ -11,7 +11,7 @@ Added 2026-12-26 · First playable iteration
 - **R1.5**: At any stage, the host can confirm **Joc nou** for an empty lobby with a new code and QR. Everyone rejoins. Cancelling keeps the current game.
 - **R1.6**: On a phone, **Schimbă camera** returns to the join screen without ending anyone else's game. A new QR code bypasses the saved room.
 - **R1.7**: After the final scores, **Încă un joc** keeps the room and remaining players, resets scores and uses the other five questions.
-- **R1.8**: Give each player a random avatar on joining. Keep it or choose from 12 characters and 6 accessory options, including none.
+- **R1.8**: Start with a random avatar. Preview any of 12 animals with a hat, glasses, both or neither. Each accessory has five styles and can be changed or removed independently.
 - **R1.9**: Tap **Sunt gata!** to confirm. Show each player's avatar, name and readiness in the lobby. The host starts once at least two players have joined and everyone is ready.
 - **R1.10**: Keep avatars on reconnect and replay. Show them beside names in the standings, never on anonymous answers.
 
