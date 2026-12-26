@@ -1,2 +1,30 @@
-# fibbage-ro
-fibbage in romanian
+# Vorba vine!
+
+A Romanian bluffing game for 2–12 players. Each phone sends a made-up answer,
+then votes for the truth. Earn two points for finding it and one per person
+you fool. Play five questions, then replay for the other five.
+
+## Play locally
+
+Use Node.js 24 LTS or newer. Run `npm ci`, then `npm start`.
+Open the printed **Wi-Fi** address on the projected laptop, not `localhost`,
+so phones on the same network can scan the QR code.
+
+Create a room and join first from your phone. The laptop controls the game;
+the first phone can privately review answers if moderation is enabled.
+Refresh on the same browser to reconnect. Rooms expire after four hours idle.
+
+## Azure App Service
+
+For `firo` (proposed name), use **Linux, Node 24 LTS, one instance, HTTPS only**.
+Deploy the project root with build automation enabled (`SCM_DO_BUILD_DURING_DEPLOYMENT=true`
+for ZIP deploy). Start with `npm start`; App Service supplies `PORT`.
+Check `/health` for `{"status":"ok"}` and scan the lobby QR from a phone.
+Rooms live in one process: restarts and redeploys end active games.
+
+## Checks
+
+`npm test` covers question quality, rules and a 12-player room.
+`npm run test:browser` plays through the interface with Playwright.
+See the [question requirements](docs/project/04-requirements.md#question-quality)
+before editing `questions.json`.

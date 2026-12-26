@@ -1,0 +1,128 @@
+import { render } from './ui.js';
+
+const key = 'vorba-vine.room';
+const invite = new URLSearchParams(location.search).get('code')?.trim().toUpperCase() || '';
+const state = { role: 'home', code: invite, game: null, error: '', busy: false, joinUrl: '' };
+let session;
+let step;
+let timer;
+let polling;
+let lastView;
+let reconnecting = false;
+
+function draw() {
+  render({ ...state }, send);
+}
+
+function save(room) {
+  session = room;
+  try {
+    if (room) localStorage.setItem(key, JSON.stringify(room));
+    else localStorage.removeItem(key);
+  } catch {
+    state.error = 'Browserul nu poate salva locul în joc. Nu închide pagina.';
+  }
+}
+
+function leave() {
+  save(null);
+  history.replaceState(null, '', '/');
+  lastView = null;
+  step = undefined;
+  Object.assign(state, { role: 'home', code: '', game: null, joinUrl: '' });
+}
+
+async function request(type, value, signal) {
+  const joining = type === 'join';
+  const headers = { 'Content-Type': 'application/json' };
+  if (session) headers.Authorization = `Bearer ${session.ticket}`;
+  const response = await fetch('/api', {
+    method: 'POST', headers, signal,
+    body: JSON.stringify({
+      type, step, code: joining ? value.code : session?.code,
+      value: joining ? value.name : value,
+    }),
+  });
+  const data = await response.json();
+  if (data.left) return leave();
+  if (!response.ok) {
+    if (response.status >= 500 && session) throw new Error(data.error);
+    if (session && [401, 404].includes(response.status)) leave();
+    state.error = data.error;
+    return;
+  }
+  step = data.step;
+  if (reconnecting) {
+    reconnecting = false;
+    state.error = '';
+  }
+  if (!data.game) {
+    // Keep the last vote locked until the shared screen has shown the result.
+    if (state.game?.phase === 'vote') state.game.submitted = true;
+    else if (!state.game) state.role = data.role;
+    return;
+  }
+  const snapshot = JSON.stringify(data.game);
+  if (snapshot !== lastView) {
+    state.error = '';
+    lastView = snapshot;
+    if (data.game.deadline) data.game.deadline += Date.now() - data.now;
+    state.game = data.game;
+    state.role = data.role;
+    state.code = data.code;
+    state.joinUrl = `${location.origin}/?code=${data.code}`;
+  }
+  if (data.ticket) save({ ticket: data.ticket, code: data.code });
+  return data.needsDisplay;
+}
+
+async function send(type, value) {
+  if (state.busy) return;
+  clearTimeout(timer);
+  polling?.abort();
+  const controller = new AbortController();
+  polling = controller;
+  const sync = type === 'sync' || type === 'shown';
+  const previous = lastView;
+  const error = state.error;
+  if (!sync) {
+    state.busy = true;
+    state.error = '';
+    draw();
+  }
+  let acknowledge = false;
+  const timeout = setTimeout(() => controller.abort('timeout'), 8000);
+  try {
+    acknowledge = await request(type, value, controller.signal);
+  } catch (reason) {
+    if (controller !== polling) return;
+    reconnecting = Boolean(session);
+    state.error = reconnecting
+      ? 'Legătura s-a întrerupt. Încercăm din nou…'
+      : 'Nu putem contacta jocul. Verifică internetul și încearcă din nou.';
+    console.warn(state.error, reason);
+  } finally {
+    clearTimeout(timeout);
+    if (controller === polling) {
+      state.busy = false;
+      if (!sync || previous !== lastView || error !== state.error || !state.game) draw();
+      if (session) {
+        timer = setTimeout(() => send('sync'), 750);
+        if (acknowledge) {
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (controller === polling) send('shown');
+          }));
+        }
+      }
+    }
+  }
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved?.ticket && (!invite || saved.code === invite)) session = saved;
+} catch {
+  state.error = 'Nu am putut recupera locul. Intră din nou în joc.';
+}
+if (session) send('sync');
+else draw();

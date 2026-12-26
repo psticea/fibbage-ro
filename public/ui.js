@@ -76,6 +76,9 @@ function home(code) {
 
 function leaveButton() {
   return button('Ieși din cameră', () => {
+    exit.querySelector('p').textContent = screen.classList.contains('host')
+      ? 'Camera se va închide pentru toți jucătorii.'
+      : 'Vei pierde locul din această cameră.';
     exit.returnValue = '';
     exit.showModal();
   }, 'link');
@@ -135,7 +138,10 @@ function updateLobby(game) {
   const label = `${size} din 12 jucători`;
   if (total.textContent !== label) total.textContent = label;
   const names = screen.querySelector('.names');
-  if (names.childElementCount !== size) names.replaceWith(roster(game));
+  if (names.childElementCount !== size || [...names.children].some((item, i) =>
+    item.textContent !== game.players[i].name + (game.players[i].id === game.me ? ' (tu)' : ''))) {
+    names.replaceWith(roster(game));
+  }
   const check = screen.querySelector('#moderation');
   const note = screen.querySelector('.moderator-note');
   if (check) {
@@ -169,13 +175,18 @@ function bluffForm() {
   return formFor('bluff', 'Trimite răspunsul', answer);
 }
 
+// Phone keyboards often capitalize the first word; don't single out the curated answer.
+function answerLabel(text) {
+  return text.charAt(0).toLocaleUpperCase('ro') + text.slice(1);
+}
+
 function choices(options, host) {
   const list = el('ol', 'choices');
   for (const { id, text, disabled } of options) {
     if (host) {
-      list.append(el('li', 'choice', text));
+      list.append(el('li', 'choice', answerLabel(text)));
     } else {
-      const vote = button(text, () => send('vote', id), 'choice');
+      const vote = button(answerLabel(text), () => send('vote', id), 'choice');
       vote.disabled = disabled;
       if (disabled) vote.append(el('small', '', 'Răspunsul tău'));
       list.append(el('li', '', vote));
@@ -188,8 +199,8 @@ function review(options) {
   const list = el('ul', 'review-list');
   for (const { id, text } of options) {
     const remove = button('Elimină', () => send('remove', id), 'link');
-    remove.setAttribute('aria-label', `Elimină: ${text}`);
-    const item = el('li', '', el('span', '', text), remove);
+    remove.setAttribute('aria-label', `Elimină: ${answerLabel(text)}`);
+    const item = el('li', '', el('span', '', answerLabel(text)), remove);
     item.dataset.id = id;
     list.append(item);
   }
@@ -265,7 +276,7 @@ function reveal({ card, prompt }, host) {
   const { kind, text, authors, voters, story } = card;
   const truth = kind === 'truth';
   const slip = el('div', `slip paper ${kind}`,
-    el('h1', '', truth ? 'Adevărul!' : 'O invenție!', el('strong', '', text)));
+    el('h1', '', truth ? 'Adevărul!' : 'O invenție!', el('strong', '', answerLabel(text))));
   if (truth) {
     slip.append(el('p', 'story', story));
   } else {

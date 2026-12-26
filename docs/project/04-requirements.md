@@ -1,0 +1,61 @@
+# Requirements
+
+Added 2026-12-26 · First playable iteration
+
+## AC1: Join
+
+- **R1.1**: Projected screen mode starts a game and shows a QR code and short join code.
+- **R1.2**: All 12 players can join in Player mode without an account or install.
+- **R1.3**: Refreshing or reopening on the same phone restores the player, score, current step and all submitted bluffs and votes.
+- **R1.4**: The host controls the projection from a laptop and joins first on a separate phone to play and moderate.
+
+## AC2: Bluff
+
+- **R2.1**: Show the same fill-in-the-blank fact on the projection and phones.
+- **R2.2**: Each player submits one private bluff by phone before time runs out.
+- **R2.3**: If a bluff matches the truth, confirm it normally and list the truth only once. The player can vote for it but earns no bluff points for it.
+- **R2.4**: Ignore case and Romanian diacritics when matching answers.
+- **R2.5**: Show duplicate bluffs once and credit all authors.
+- **R2.6**: Let the host privately remove inappropriate bluffs before voting without restarting the round.
+
+## AC3: Vote
+
+- **R3.1**: Shuffle the truth and bluffs without showing authors.
+- **R3.2**: Prevent voting for your own bluff.
+- **R3.3**: Accept one private vote per player before voting time runs out.
+- **R3.4**: If anyone has fewer than three eligible choices, add plausible Romanian decoys to the shared ballot. No player earns bluff points for them.
+
+## AC4: Reveal
+
+- **R4.1**: Award two points for spotting the truth.
+- **R4.2**: Award one point for each player fooled.
+- **R4.3**: Project bluffs that earned votes one by one, showing who fooled whom. Skip unpicked bluffs, then reveal the truth.
+- **R4.4**: Show scores after the truth each round and announce the winner after the final round.
+- **R4.5**: Phones never show a reveal or updated score before the projection does.
+
+## AC5: Family play
+
+- **R5.1**: Use plain Romanian with diacritics in both modes.
+- **R5.2**: Keep prompts suitable for age 9.
+- **R5.3**: Ask questions that need no specialist knowledge.
+- **R5.4**: Include familiar Romanian topics.
+- **R5.5**: Never repeat a prompt within a game.
+- **R5.6**: Each phone shows one next action or confirms that the player is done.
+- **R5.7**: Let the host extend bluffing and voting. Advance when everyone responds or time runs out.
+- **R5.8**: Treat a missed deadline as a pass for that step only. The player can still take part in the next step.
+
+## Question quality
+
+- **R5.9**: Start with ten original questions. Play five, then use the other five on replay.
+- **R5.10**: Mix at least three Romanian facts (including Sebeș or Alba) with at least three from abroad.
+- **R5.11**: Use one clear blank in at most 150 characters. A child should be able to invent a bluff without knowing the answer.
+- **R5.12**: Choose a surprising fact with one verifiable answer. Record accepted variants, a reliable source and a one-sentence explanation for the reveal.
+- **R5.13**: Supply three believable but false alternatives. All four answers must fit the grammar, stay within 40 characters and give no clue by length or wording.
+
+## Non-functional
+
+- **NFR1**: One Azure deployment serves 12 players plus the projected screen in sync.
+- **NFR3**: Join in two steps: scan or enter the code, then choose a name.
+- **NFR5**: On phones, keep all 13 answers readable at 200% text size without clipping or horizontal scrolling. Use tap targets at least 44 × 44 CSS pixels.
+- **NFR6**: In both modes, use at least 4.5:1 text contrast and never rely on colour alone. Check projected results from the farthest seat.
+- **NFR7**: A player using a screen reader can join, bluff, vote and follow the reveal and scores entirely by phone.
