@@ -94,8 +94,11 @@ try {
   await pick('Șapcă').check();
   await pick('Rotunzi').check();
   await pick('Rotunzi').focus();
+  const funny = ['Broscuță flămândă', 'Hamburger', 'Ouă ochiuri'];
+  for (const name of funny) await second.getByRole('radio', { name, exact: true }).check();
   await confirm(second);
   await first.locator('.names .ready').waitFor();
+  await wall.locator('.names .ready').getByRole('img', { name: funny.join(', ') }).waitFor();
   assert.ok(await pick('Rotunzi').evaluate(input => input === document.activeElement));
   assert.equal(await first.locator('.preview .avatar').getAttribute('aria-label'), chosen);
   await first.reload();
@@ -120,6 +123,8 @@ try {
   const seen = new Set();
   for (let round = 1; round <= 6; round++) {
     await first.locator('#bluff').waitFor();
+    await readable(first, '.question', 18);
+    if (round === 2) await readable(wall, '.question', 28, true);
     const text = await first.locator('body').innerText();
     const set = sets.find(s => s.id === (round === 6 ? '06' : '11'));
     const q = set.questions.find(item => text.includes(item.prompt.split('___')[0].trim()));
@@ -153,7 +158,7 @@ try {
       assert.equal(await options.count(), 4);
       assert.equal(await page.locator('.choices .avatar').count(), 0);
       assert.ok(await options.filter({ hasText: answers[i] }).isDisabled());
-      await fits(page);
+      await readable(page, '.choice > span:last-child', 18);
       await options.filter({ hasText: picks[i] }).click();
       if (!i) await page.getByText('Privește ecranul mare!').waitFor();
     }
@@ -198,7 +203,8 @@ try {
     await wall.locator('.standings').first().waitFor();
     await wall.locator('.standings li').filter({ hasText: names[0] }).getByRole('img', { name: chosen }).waitFor();
     await first.locator('.standings .me').getByRole('img', { name: chosen }).waitFor();
-    await fits(wall);
+    await readable(first, '.standings strong', 18);
+    await readable(wall, '.standings strong', round === 1 ? 22 : 28, true);
     if (round === 1) {
       await third.locator('.standings').waitFor();
       await third.locator('.recap summary').click();
