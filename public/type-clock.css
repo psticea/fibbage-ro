@@ -1,0 +1,67 @@
+/* Grandstander Bold, Latin and Latin Extended (SIL OFL, see grandstander-OFL.txt). */
+@font-face {
+  font-family: Grandstander;
+  src: url("/grandstander-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Grandstander;
+  src: url("/grandstander-latin-ext.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0134-0151, U+0154-024F, U+1E00-1EFF;
+}
+
+h1, h2, button.primary {
+  font-family: Grandstander, "Trebuchet MS", "Segoe UI", sans-serif;
+  letter-spacing: normal;
+}
+
+/* The revealed answer lives inside the heading, but reads like the ballot. */
+.slip strong { font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+
+.clock {
+  position: relative;
+  min-width: 3.52em;
+  padding: .04em .18em .46em 1.22em;
+  border-color: var(--ink);
+  border-radius: .24em;
+  box-shadow: .06em .08em var(--ink);
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.clock::before {
+  content: "";
+  position: absolute;
+  left: .08em;
+  top: .13em;
+  width: 1.04em;
+  height: 1.04em;
+  background: url("/clock-marks.svg") center top / 100% 200% no-repeat;
+}
+
+.clock.soon::before { background-position: center bottom; }
+
+/* Three ink cuts mark quarters on the shrinking strip of sunflower paper. */
+.clock::after {
+  content: "";
+  position: absolute;
+  inset: auto .17em .12em;
+  height: .23em;
+  border: 1px solid var(--ink);
+  border-radius: .08em;
+  background:
+    linear-gradient(105deg, transparent 43%, var(--ink) 44% 56%, transparent 57%) center / 25% 100%,
+    linear-gradient(var(--sun) 0 0) left / calc(100% * var(--remaining, 1)) 100% no-repeat,
+    var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clock::after { transition: background-size .2s linear; }
+}
