@@ -11,12 +11,20 @@ colors:
   tape: "#f06043"
   perforation: "#447895"
   ruling: "#8494a2"
+  disabledPaper: "#deebed"
+  disabledInk: "#405575"
+  waiting: "#ffebb1"
+  paperHover: "#fff0ba"
+  sunHover: "#ffda61"
+  placeholder: "#626f84"
+  ticketSeam: "#798495"
 typography:
   body:
     fontFamily: "Trebuchet MS, Segoe UI, sans-serif"
     fontSize: "112.5%"
     lineHeight: 1.4
   headline:
+    fontFamily: "Grandstander, Trebuchet MS, Segoe UI, sans-serif"
     fontSize: "clamp(1.65rem, 4.5vw, 3.5rem)"
     fontWeight: 700
     lineHeight: 1.12
@@ -24,6 +32,10 @@ rounded:
   control: "0.45rem"
   slip: "0.24em"
   paper: "0.4rem 0.6rem 0.36rem 0.5rem"
+  paperTopRight: "0.6rem"
+  paperBottomRight: "0.36rem"
+  dialog: "0.5rem"
+  clockStrip: "0.08em"
 components:
   button-primary:
     backgroundColor: "{colors.sun}"
@@ -44,7 +56,7 @@ Print in midnight blue on pale sky or ivory paper. Sunflower marks the main acti
 
 ## Typography
 
-Use the original cut lettering in `public/logo.svg` for the title only. Keep all other words in live text. Use bold, balanced questions and left-align answers for scanning. Let names, long words and answers wrap.
+Use the cut lettering in `public/logo.svg` for the title only. Local Grandstander Bold (Latin and Latin Extended) carries questions, headings and primary actions. Keep answers and instructions in a clear sans serif. Left-align choices and let long words wrap.
 
 ## Layout
 
@@ -57,3 +69,5 @@ Hard ink shadows lift paper and buttons off the sky. Flat slips on the wall are 
 ## Components
 
 Use native labeled inputs and buttons. Never replace the focused input or ballot when another player responds. Keep the phone owner's row in reversed ink with “(tu)”, independent of rank. Name all tied winners in the finale. Only the first phone shows private review controls.
+
+The countdown pairs steady tabular digits with a shrinking sunflower strip. A warning mark replaces the swallow in the final ten seconds. Extensions adjust both the time and the strip.
