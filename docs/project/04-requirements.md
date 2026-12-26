@@ -10,10 +10,12 @@ Added 2026-12-26 · First playable iteration
 - **R1.4**: The host controls the projection from a laptop and joins first on a separate phone to play and moderate.
 - **R1.5**: At any stage, the host can confirm **Joc nou** for an empty lobby with a new code and QR. Everyone rejoins. Cancelling keeps the current game.
 - **R1.6**: On a phone, **Schimbă camera** returns to the join screen without ending anyone else's game. A new QR code bypasses the saved room.
-- **R1.7**: After the final scores, **Încă un joc** keeps the room and remaining players, resets scores and uses the other five questions.
+- **R1.7**: After the final scores, **Încă un joc** keeps the room and remaining players, resets scores and starts the selected set.
 - **R1.8**: Start with a random avatar. Preview any of 12 animals with a hat, glasses, both or neither. Each accessory has five styles and can be changed or removed independently.
 - **R1.9**: Tap **Sunt gata!** to confirm. Show each player's avatar, name and readiness in the lobby. The host starts once at least two players have joined and everyone is ready.
 - **R1.10**: Keep avatars on reconnect and replay. Show them beside names in the standings, never on anonymous answers.
+- **R1.11**: Only the presenter selects a numbered set before starting or replaying. Show each set's length and play count, marking the test set clearly.
+- **R1.12**: Count each start once when the first question opens. Share counts across rooms until the server restarts. Selecting, refreshing or failing to start never counts.
 
 ## AC2: Bluff
 
@@ -38,7 +40,7 @@ Added 2026-12-26 · First playable iteration
 - **R4.1**: Award two points for spotting the truth.
 - **R4.2**: Award one point for each player fooled.
 - **R4.3**: Automatically present picked bluffs, saving the most convincing player bluff for last. Skip unpicked bluffs and show the truth last.
-- **R4.4**: Show scores after each truth. In round five, announce all winners with the final scores, never on an earlier leaderboard.
+- **R4.4**: Show scores after each truth. In the last round, announce all winners with the final scores, never on an earlier leaderboard.
 - **R4.5**: Phones never show a reveal or updated score before the projection does.
 - **R4.6**: Unfold each picked bluff like a paper slip: answer and voters first, then the author. Give the truth and the finale their own distinct illustrations.
 - **R4.7**: Mark each player's own score on their phone, separately from first place.
@@ -60,11 +62,12 @@ Added 2026-12-26 · First playable iteration
 
 ## Question quality
 
-- **R5.9**: Start with ten original questions. Play five, then use the other five on replay.
+- **R5.9**: Use 65 distinct questions: five each in sets 01–05, seven each in 06–10, and five in test set 11. Play every question in the chosen set once.
 - **R5.10**: Mix at least three Romanian facts (including Sebeș or Alba) with at least three from abroad.
 - **R5.11**: Use one clear blank in at most 150 characters. A child should be able to invent a bluff without knowing the answer.
 - **R5.12**: Choose a surprising fact with one verifiable answer. Record accepted variants, a reliable source and a one-sentence explanation for the reveal.
 - **R5.13**: Supply three believable but false alternatives. All four answers must fit the grammar, stay within 40 characters and give no clue by length or wording.
+- **R5.18**: Independently review each question for fun and fair challenge. Revise and recheck any scoring below 8/10 on either measure.
 
 ## Graphics and motion
 

@@ -12,8 +12,15 @@ const deck = Array.from({ length: 10 }, (_, i) => ({
   source: `Sursa ${i}`,
 }));
 
+function catalog() {
+  return [
+    { id: '01', questions: deck.slice(0, 5), test: false, plays: 0 },
+    { id: '02', questions: deck.slice(5), test: false, plays: 0 },
+  ];
+}
+
 function room(size, random = () => 0.999) {
-  const game = createGame(deck, random);
+  const game = createGame(catalog(), random);
   for (let i = 0; i < size; i++) join(game, `p${i}`, `Nume ${i}`);
   for (const player of game.players) ready(game, player);
   return game;
@@ -44,6 +51,10 @@ test('the laptop is not a player; the lobby accepts up to 12 distinct phone play
   const game = room(0);
   assert.deepEqual(screen(game), {
     phase: 'lobby', round: 0, total: 5, players: [], me: null, moderator: false,
+    selectedSet: '01', sets: [
+      { id: '01', total: 5, test: false, plays: 0 },
+      { id: '02', total: 5, test: false, plays: 0 },
+    ],
     moderation: false, prompt: '', deadline: null, duration: null, submitted: false,
     count: 0, options: [], reveal: null,
   });
@@ -107,10 +118,42 @@ test('phones get random usable avatars and all must confirm, including after edi
 });
 
 test('reject invalid decks that cannot supply distinct choices', () => {
-  assert.throws(() => createGame(deck.slice(1)));
+  assert.throws(() => createGame([{ questions: deck.slice(1) }]));
   for (const decoys of [['a', 'b', 'Ă'], ['a', 'b', 'insula0'], ['a', 'b']]) {
-    assert.throws(() => createGame([{ ...deck[0], decoys }, ...deck.slice(1)]));
+    assert.throws(() => createGame([{ questions: [{ ...deck[0], decoys }, ...deck.slice(1, 5)] }]));
   }
+});
+
+test('only the host picks a set; a seven-question game finishes on seven and can replay a test set', () => {
+  const game = room(2);
+  game.sets.push({ id: '06', questions: deck.slice(0, 7), test: false, plays: 0 },
+    { id: '11', questions: deck.slice(5), test: true, plays: 0 });
+  assert.throws(() => act(game, 'p0', { type: 'selectSet', value: '06' }, 0));
+  assert.throws(() => host(game, 'selectSet', 0, '99'));
+  host(game, 'selectSet', 0, '06');
+  assert.equal(screen(game).total, 7);
+  assert.equal(screen(game).sets[2].plays, 0);
+  assert.equal(view(game, 'p1').sets, undefined);
+  host(game, 'start');
+  assert.throws(() => host(game, 'selectSet', 1, '11'));
+  for (let i = 0; i < 7; i++) {
+    assert.equal(screen(game).prompt, deck[i].prompt);
+    assert.equal(view(game, 'p0').total, 7);
+    for (const player of [0, 1]) submit(game, player, deck[i].answer);
+    for (const player of [0, 1]) vote(game, player, deck[i].answer);
+    host(game, 'next');
+    if (i < 6) host(game, 'next');
+  }
+  assert.equal(screen(game).phase, 'finished');
+  assert.equal(screen(game).sets[2].plays, 1);
+  assert.deepEqual(scores(game), [14, 14]);
+  host(game, 'selectSet', 0, '11');
+  assert.equal(screen(game).total, 7);
+  host(game, 'replay');
+  assert.equal(screen(game).total, 5);
+  assert.equal(screen(game).prompt, deck[5].prompt);
+  assert.deepEqual(scores(game), [0, 0]);
+  assert.equal(game.sets[3].plays, 1);
 });
 
 test('correct answers and aliases merge silently; all duplicate authors earn points only at scores', () => {
@@ -353,7 +396,7 @@ test('a removed guess matching a curated decoy stays out when other decoys suffi
   assert.ok(!screen(game).options.some(o => o.text === deck[0].decoys[0]));
 });
 
-test('five rounds finish with tied winners, then replay uses only the other five prompts', () => {
+test('tied winners keep their avatars and replay defaults to a different regular set', () => {
   const game = room(2);
   const players = screen(game).players;
   host(game, 'start');

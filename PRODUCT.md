@@ -18,8 +18,8 @@ fooled whom. Nobody needs to be quick at typing or good at quizzes to play.
 ## Operating Context
 
 One laptop projects the game on a wall. The host also plays on a phone.
-Twelve phones can join without accounts or installation. Five questions per
-game leave five fresh ones for an immediate replay.
+Twelve phones can join without accounts or installation. The presenter picks
+a five- or seven-question set and sees how often each has been played.
 
 ## Capabilities and Constraints
 

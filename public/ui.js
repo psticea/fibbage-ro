@@ -513,6 +513,30 @@ function scores(game, host) {
   return result;
 }
 
+function setPicker(game) {
+  const select = el('select');
+  select.id = 'question-set';
+  for (const { id } of game.sets) {
+    const option = el('option');
+    option.value = id;
+    select.append(option);
+  }
+  select.onchange = () => send('selectSet', select.value);
+  const label = game.phase === 'finished' ? 'Următorul set' : 'Set de întrebări';
+  return el('label', 'set-picker', label, select);
+}
+
+function updateSetPicker(game) {
+  const select = screen.querySelector('#question-set');
+  select.disabled = busy;
+  game.sets.forEach(({ id, total, test, plays }, i) => {
+    const count = plays === 1 ? '1 joc' : `${plays} jocuri`;
+    const label = `${id}${test ? ' (test)' : ''} · ${total} întrebări · ${count}`;
+    if (select.options[i].text !== label) select.options[i].text = label;
+  });
+  if (!busy) select.value = game.selectedSet;
+}
+
 function page(state) {
   const { role, game, code } = state;
   if (role === 'home') return home(code);
@@ -520,8 +544,9 @@ function page(state) {
   const host = role === 'host';
   const header = el('header', '', host ? art('logo', 'Vorba vine!') : roomButton('switch'));
   if (host) header.append(roomButton('create'));
+  if (game.sets) header.append(setPicker(game));
   if (game.phase === 'lobby') {
-    header.append(el('span', '', host ? `${game.total} întrebări` : `Camera ${code}`));
+    if (!host) header.append(el('span', '', `Camera ${code}`));
     return el('div', 'stage', header, lobby(state, host));
   }
   let content;
@@ -529,7 +554,7 @@ function page(state) {
     header.className = 'timed';
     content = timed(game, host, header);
   } else {
-    header.append(el('span', '', `Întrebarea ${game.round} din ${game.total}`));
+    if (!game.sets) header.append(el('span', '', `Întrebarea ${game.round} din ${game.total}`));
     content = game.phase === 'reveal' ? reveal(game, host) : scores(game, host);
   }
   return el('div', 'stage', header, content);
@@ -561,6 +586,7 @@ export function render(state, dispatch) {
     }
     previous = key;
   }
+  if (game?.sets) updateSetPicker(game);
   if (phase === 'lobby') updateLobby(game);
   if (['bluff', 'vote', 'review'].includes(phase)) updateTimed(game);
   if (scene && role === 'player') updateRecap(game);

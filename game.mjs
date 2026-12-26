@@ -1,10 +1,9 @@
-// Each of five prompts has one blank: invent a convincing answer, then pick the truth.
+// Each prompt has one blank: invent a convincing answer, then pick the truth.
 // Reading what the family will believe matters: even two identical bluffs can both score.
 // The room guesses who wrote the most convincing bluff. The host opens that slip, then the scores.
 // With moderation on, the first phone can remove entries before approving the ballot.
 import { animals, hats, glasses } from './public/avatars.js';
 
-const TOTAL = 5;
 const durations = { bluff: 90_000, review: 60_000, vote: 60_000 };
 
 function key(text) {
@@ -41,13 +40,19 @@ function validQuestion(q) {
   return new Set(decoys).size === 3 && !decoys.some(text => truths.has(text));
 }
 
-export function createGame(questions, random = Math.random) {
-  if (!Array.isArray(questions) || questions.length !== 2 * TOTAL ||
-      !questions.every(validQuestion) || typeof random !== 'function') {
-    throw new Error('Jocul are nevoie de zece întrebări valide.');
+function suggestSet(sets, previous) {
+  return sets.filter(set => !set.test && set !== previous)
+    .sort((a, b) => a.plays - b.plays)[0] ?? sets[0];
+}
+
+export function createGame(sets, random = Math.random) {
+  if (!Array.isArray(sets) || !sets.length || typeof random !== 'function' ||
+      sets.some(set => !Array.isArray(set?.questions) || ![5, 7].includes(set.questions.length) ||
+        !set.questions.every(validQuestion))) {
+    throw new Error('Fiecare set trebuie să aibă cinci sau șapte întrebări valide.');
   }
   return {
-    questions: shuffled(questions, random), random, offset: 0,
+    sets, selected: suggestSet(sets), questions: [], random,
     phase: 'lobby', round: 0, players: [], moderation: false, deadline: null,
     responses: new Map(), options: [], ballot: 0, reveal: null,
   };
@@ -70,7 +75,7 @@ export function join(game, id, name) {
 }
 
 function question(game) {
-  return game.questions[game.offset + game.round - 1];
+  return game.questions[game.round - 1];
 }
 
 function enter(game, phase, now) {
@@ -78,6 +83,14 @@ function enter(game, phase, now) {
   game.startedAt = now;
   game.deadline = durations[phase] ? now + durations[phase] : null;
   game.responses.clear();
+}
+
+function begin(game, now) {
+  game.questions = shuffled(game.selected.questions, game.random);
+  game.round = 0;
+  for (const player of game.players) player.score = 0;
+  startRound(game, now);
+  game.selected.plays++;
 }
 
 function startRound(game, now) {
@@ -167,7 +180,9 @@ function next(game, now) {
       if (card.authors.includes(player.id)) player.score += card.voters.length;
     }
   }
-  enter(game, game.round === TOTAL ? 'finished' : 'scores');
+  const finished = game.round === game.questions.length;
+  enter(game, finished ? 'finished' : 'scores');
+  if (finished) game.selected = suggestSet(game.sets, game.selected);
 }
 
 export function tick(game, now) {
@@ -194,6 +209,12 @@ export function act(game, actor, action, now) {
   if (tick(game, now)) throw new Error('Timpul a expirat.');
   const { type, value } = action ?? {};
   if (actor === 'host') {
+    if (type === 'selectSet' && ['lobby', 'finished'].includes(game.phase)) {
+      const selected = game.sets.find(set => set.id === value);
+      if (!selected) throw new Error('Alege un set de întrebări din listă.');
+      game.selected = selected;
+      return;
+    }
     if (type === 'moderation' && game.phase === 'lobby' && typeof value === 'boolean') {
       game.moderation = value;
       return;
@@ -201,19 +222,14 @@ export function act(game, actor, action, now) {
     if (type === 'start' && game.phase === 'lobby') {
       if (game.players.length < 2) throw new Error('Este nevoie de cel puțin doi jucători.');
       if (!game.players.every(p => p.ready)) throw new Error('Nu toți jucătorii sunt gata.');
-      return startRound(game, now);
+      return begin(game, now);
     }
     if (type === 'extend' && game.deadline !== null) {
       game.deadline += 30_000;
       return;
     }
     if (type === 'next') return next(game, now);
-    if (type === 'replay' && game.phase === 'finished') {
-      game.offset = game.offset === 0 ? TOTAL : 0;
-      game.round = 0;
-      for (const player of game.players) player.score = 0;
-      return startRound(game, now);
-    }
+    if (type === 'replay' && game.phase === 'finished') return begin(game, now);
   } else if (game.phase === 'lobby' && type === 'avatar') {
     const { character, hat, glasses: frames, ready } = value ?? {};
     const valid = (choices, key) => typeof key === 'string' && Object.hasOwn(choices, key);
@@ -261,7 +277,11 @@ export function view(game, actor) {
   const scene = me || game.phase === 'reveal' ? game.reveal : null;
   const nameOf = id => game.players.find(p => p.id === id).name;
   return {
-    phase: game.phase, round: game.round, total: TOTAL,
+    phase: game.phase, round: game.round, total: game.questions.length || game.selected.questions.length,
+    ...(!me && ['lobby', 'finished'].includes(game.phase) && {
+      selectedSet: game.selected.id,
+      sets: game.sets.map(({ id, questions, test, plays }) => ({ id, total: questions.length, test, plays })),
+    }),
     players: game.players.map(({ id, name, score, avatar, ready }) => ({
       id, name, score, avatar: { ...avatar }, ready,
     })),

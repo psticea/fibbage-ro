@@ -188,6 +188,26 @@ header {
 }
 
 header .logo { width: clamp(4rem, 8vw, 7.5rem); transform: rotate(-4deg); }
+.set-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35em .65em;
+  min-width: 0;
+  font-size: max(1rem, .88em);
+}
+.set-picker select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .42em .6em;
+  border: .12rem solid var(--ink);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
 header .room-action { margin: 0; padding-inline: .2em; }
 .player header .room-action { max-width: 6em; font-size: 1rem; }
 .clock {

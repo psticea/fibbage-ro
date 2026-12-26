@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import test from 'node:test';
 import QRCode from 'qrcode';
 import { createApp } from '../server.mjs';
-import questions from '../questions.json' with { type: 'json' };
+import { loadQuestionSets } from '../questions/index.mjs';
 
 test('one projected room and twelve private phones stay in sync', async t => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
@@ -29,7 +29,14 @@ test('one projected room and twelve private phones stay in sync', async t => {
   const qr = await fetch(`${origin}/api/qr?code=${code}`, { headers: { 'x-forwarded-proto': 'https' } });
   const expected = await QRCode.toBuffer(`${origin.replace('http:', 'https:')}/?code=${code}`, { width: 360, margin: 4 });
   assert.deepEqual(Buffer.from(await qr.arrayBuffer()), expected);
-  assert.equal((await fetch(`${origin}/questions.json`)).status, 404);
+  assert.equal((await fetch(`${origin}/questions/06.json`)).status, 404);
+  const otherHost = {};
+  await send(otherHost, 'create');
+  await send(host, 'selectSet', '06');
+  await send(host, 'start', null, 400);
+  await send(host, 'sync');
+  assert.equal(host.game.selectedSet, '06');
+  assert.ok(host.game.sets.every(s => s.plays === 0));
   const visitor = { code };
   await send(visitor, 'join', 'Jucător 0');
   await send(visitor, 'leave');
@@ -51,9 +58,14 @@ test('one projected room and twelve private phones stay in sync', async t => {
   await send(rejoined, 'sync');
   assert.equal(me(rejoined).ready, true);
   assert.deepEqual(me(rejoined).avatar, avatar);
+  const stale = { ...host };
   await send(host, 'start');
+  await send(stale, 'start', null, 409);
   assert.equal(host.game.players.length, 12);
-  const { answer, story } = questions.find(q => q.prompt === host.game.prompt);
+  assert.equal(host.game.total, 7);
+  const { answer, story } = loadQuestionSets().find(s => s.id === '06').questions.find(q => q.prompt === host.game.prompt);
+  await send(otherHost, 'sync');
+  assert.deepEqual(otherHost.game.sets.filter(s => s.plays), [{ id: '06', total: 7, test: false, plays: 1 }]);
   await all(phone => send(phone, 'sync'));
   await send(phones[0], 'bluff', 'Pisica din pod');
   await send(host, 'sync');
@@ -127,6 +139,15 @@ test('one projected room and twelve private phones stay in sync', async t => {
   assert.notEqual(replacement.code, code);
   assert.equal(replacement.game.phase, 'lobby');
   assert.deepEqual(replacement.game.players, []);
+  assert.deepEqual(replacement.game.sets, otherHost.game.sets);
   await send(phones[0], 'sync', null, 404);
   await send(host, 'sync');
+
+  const restarted = createApp().listen(0, '127.0.0.1');
+  t.after(() => restarted.close());
+  await once(restarted, 'listening');
+  const response = await fetch(`http://127.0.0.1:${restarted.address().port}/api`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'create' }),
+  });
+  assert.ok((await response.json()).game.sets.every(s => s.plays === 0));
 });

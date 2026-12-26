@@ -2,7 +2,7 @@
 
 A Romanian bluffing game for 2–12 players. Each phone sends a made-up answer,
 then votes for the truth. Earn two points for finding it and one per person
-you fool. Play five questions, then replay for the other five.
+you fool. The presenter chooses the set on the laptop before each game.
 
 ## Play locally
 
@@ -19,7 +19,12 @@ are optional. Tap **Sunt gata!** on each phone, then **Începe jocul** on the la
 Refresh on the same browser to reconnect. Rooms expire after four hours idle.
 Choose **Joc nou** on the laptop for a fresh code at any time. On a phone,
 choose **Schimbă camera** or scan the new QR code. After the final scores,
-**Încă un joc** keeps the same players.
+**Încă un joc** keeps the same players and starts the selected set.
+
+Sets **01–05** have five questions each, **06–10** have seven, and **11** is
+a separate five-question test game. Counts include every room on this server.
+Opening the first question counts once, even if you stop early. Restarting the
+server clears the counts.
 
 ## Azure App Service
 
@@ -34,4 +39,4 @@ Rooms live in one process: restarts and redeploys end active games.
 `npm test` covers question quality, rules and a 12-player room.
 `npm run test:browser` plays through the interface with Playwright.
 See the [question requirements](docs/project/04-requirements.md#question-quality)
-before editing `questions.json`.
+before editing a numbered file in `questions/`.

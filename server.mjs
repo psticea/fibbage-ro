@@ -5,7 +5,7 @@ import { networkInterfaces } from 'node:os';
 import { extname } from 'node:path';
 import QRCode from 'qrcode';
 import { act, createGame, join, shown, tick, view } from './game.mjs';
-import questions from './questions.json' with { type: 'json' };
+import { loadQuestionSets } from './questions/index.mjs';
 
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -17,12 +17,12 @@ const mime = {
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const idleLimit = 4 * 60 * 60 * 1000;
 
-function createRoom(rooms) {
+function createRoom(rooms, sets) {
   let code;
   do {
     code = Array.from({ length: 4 }, () => alphabet[randomInt(alphabet.length)]).join('');
   } while (rooms.has(code));
-  const room = { code, game: createGame(questions), seats: new Map(), step: 0, shown: 0 };
+  const room = { code, game: createGame(sets), seats: new Map(), step: 0, shown: 0 };
   rooms.set(code, room);
   return room;
 }
@@ -51,13 +51,13 @@ async function readAction(req) {
   return action;
 }
 
-function applyAction(rooms, message, token, now) {
+function applyAction({ rooms, sets }, message, token, now) {
   const { type, value, step } = message;
   const code = String(message.code ?? '').trim().toUpperCase();
   const previous = rooms.get(code);
   const replace = type === 'create' && previous?.seats.get(token) === 'host';
   if (type === 'create' && !replace && rooms.size >= 100) fail(503, 'Prea multe camere. Încearcă mai târziu.');
-  const room = type === 'create' ? createRoom(rooms) : previous;
+  const room = type === 'create' ? createRoom(rooms, sets) : previous;
   if (replace) rooms.delete(code);
   if (!room) fail(404, 'Camera nu există sau a expirat. Verifică din nou codul.');
   const { game, seats } = room;
@@ -115,6 +115,7 @@ function applyAction(rooms, message, token, now) {
 
 export function createApp() {
   const rooms = new Map();
+  const sets = loadQuestionSets();
   const server = createServer(async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -130,7 +131,7 @@ export function createApp() {
         const token = req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
         let result;
         try {
-          result = applyAction(rooms, message, token, Date.now());
+          result = applyAction({ rooms, sets }, message, token, Date.now());
         } catch (error) {
           if (error.constructor === Error && !error.status) fail(400, error.message);
           throw error;

@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { createApp } from '../server.mjs';
-import questions from '../questions.json' with { type: 'json' };
+import { loadQuestionSets } from '../questions/index.mjs';
 
 const channel = existsSync(chromium.executablePath()) ? undefined : 'msedge';
 const browser = await chromium.launch({ channel });
@@ -49,6 +49,13 @@ try {
   await qr.waitFor();
   const code = new URL(await qr.getAttribute('src'), origin).searchParams.get('code');
   assert.match(code, /^[A-Z]{4}$/);
+  const picker = wall.locator('#question-set');
+  assert.equal(await picker.locator('option').count(), 11);
+  await picker.selectOption('11');
+  await wall.locator('#question-set:enabled').waitFor();
+  await wall.reload();
+  assert.equal(await picker.inputValue(), '11');
+  const sets = loadQuestionSets();
   await Promise.all(phones.map(async (page, i) => {
     await page.goto(i ? `${origin}/?code=${code}` : origin);
     if (!i) await page.locator('#code').fill(code);
@@ -102,7 +109,8 @@ try {
   for (let round = 1; round <= 6; round++) {
     await first.locator('#bluff').waitFor();
     const text = await first.locator('body').innerText();
-    const q = questions.find(item => text.includes(item.prompt.split('___')[0].trim()));
+    const set = sets.find(s => s.id === (round === 6 ? '06' : '11'));
+    const q = set.questions.find(item => text.includes(item.prompt.split('___')[0].trim()));
     assert.ok(q, `Missing prompt: ${text}`);
     assert.ok(!seen.has(q.prompt), 'Repeat on replay');
     seen.add(q.prompt);
@@ -182,6 +190,9 @@ try {
     if (round === 5) {
       await wall.locator('#screen.finished').waitFor();
       await third.locator('#screen.finished').waitFor();
+      assert.match(await picker.locator('option[value="11"]').innerText(), /test.*5 întrebări.*1 joc$/);
+      await picker.selectOption('06');
+      await wall.locator('#question-set:enabled').waitFor();
     }
     await wall.locator('.results .primary').click();
     if (round === 1) {
@@ -203,6 +214,7 @@ try {
   await wall.getByRole('button', { name: 'Creează o cameră nouă' }).click();
   const fresh = await wall.locator('.room b').innerText();
   assert.notEqual(fresh, code);
+  assert.match(await picker.locator('option[value="06"]').innerText(), /7 întrebări.*1 joc$/);
   await wall.reload();
   assert.equal(await wall.locator('.room b').innerText(), fresh);
   await first.goto(`${origin}/?code=${fresh}`);

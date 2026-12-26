@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { act, createGame, join, view } from '../game.mjs';
+import { loadQuestionSets } from '../questions/index.mjs';
 
-const questions = JSON.parse(readFileSync(new URL('../questions.json', import.meta.url), 'utf8'));
+const sets = loadQuestionSets();
+const questions = sets.flatMap(set => set.questions);
 
 function fold(text) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ');
@@ -15,9 +16,10 @@ function checkText(text, limit) {
   assert.ok([...text].length <= limit, `More than ${limit} characters: "${text}"`);
 }
 
-test('the deck has ten distinct prompts and truths, including alternative spellings', () => {
-  assert.ok(Array.isArray(questions));
-  assert.equal(questions.length, 10);
+test('eleven numbered sets include a separate test game and 65 distinct prompts', () => {
+  assert.deepEqual(sets.map(s => s.questions.length), [5, 5, 5, 5, 5, 7, 7, 7, 7, 7, 5]);
+  assert.deepEqual(sets.filter(s => s.test).map(s => s.id), ['11']);
+  assert.equal(questions.length, 65);
   const prompts = questions.map(({ prompt }) => fold(prompt));
   const truths = questions.flatMap(({ answer, aliases }) => [answer, ...aliases].map(fold));
   assert.equal(new Set(prompts).size, prompts.length, 'Repeated prompt');
@@ -32,9 +34,11 @@ for (const [answer, equivalents, bluff] of [
   ['sirop de arțar', ['sirop din sevă de arțar'], 'sevă de arțar'],
 ]) {
   test(`only equivalent answers merge silently into "${answer}"`, () => {
-    const question = questions.find(q => q.answer === answer);
-    assert.ok(question);
-    const game = createGame([question, ...questions.filter(q => q !== question)], () => 0.999);
+    const set = sets.find(s => s.questions.some(q => q.answer === answer));
+    assert.ok(set);
+    const question = set.questions.find(q => q.answer === answer);
+    const ordered = [question, ...set.questions.filter(q => q !== question)];
+    const game = createGame([{ ...set, questions: ordered }], () => 0.999);
     const entries = [...equivalents, bluff];
     entries.forEach((_, i) => join(game, `p${i}`, `Jucător ${i}`));
     for (const { id, avatar } of game.players) {
