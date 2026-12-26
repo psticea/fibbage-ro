@@ -63,6 +63,13 @@ try {
     assert.ok(!seen.has(q.prompt), 'Repeat on replay');
     seen.add(q.prompt);
     if (round === 6) break;
+    if (round === 1) {
+      await wall.locator('.extend').click();
+      await first.locator('.clock').filter({ hasText: /^(1:5\d|2:00)$/ }).waitFor();
+      const fraction = await first.locator('.clock').evaluate(clock =>
+        Number(clock.style.getPropertyValue('--remaining')));
+      assert.ok(fraction > 0.9 && fraction <= 1);
+    }
     const answers = ['O cutie cu nasturi', 'Un urs cu pălărie', 'O bicicletă'];
     for (const [i, page] of phones.entries()) {
       const input = page.locator('#bluff');

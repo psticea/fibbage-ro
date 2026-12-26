@@ -272,6 +272,7 @@ function updateTimed(game) {
     const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     if (clock.textContent === time) return;
     clock.textContent = time;
+    if (game.duration) clock.style.setProperty('--remaining', Math.min(1, seconds * 1000 / game.duration));
     clock.classList.toggle('soon', seconds <= 10);
     if (seconds === 10) notice.textContent = 'Mai sunt 10 secunde.';
     if (!seconds) clearInterval(timer);
