@@ -36,14 +36,14 @@
     "source": "https://www.atlasobscura.com/places/underwater-post-office"
   },
   {
-    "prompt": "Pentru tricoul uriaș care a acoperit un teren de rugby la București s-au reciclat sute de mii de ___.",
+    "prompt": "Ce etichetă i s-ar fi potrivit tricoului uriaș din București? „Mărime: un teren de rugby. Material: 250.000 de ___.”",
     "answer": "sticle de plastic",
     "aliases": [
       "PET-uri", "PETuri", "PET", "sticle", "sticle din plastic", "sticle de PET", "sticle PET",
       "sticle goale de plastic", "sticle de apă din plastic", "sticle de plastic goale",
       "bidoane de plastic", "bidoane din plastic", "bidoane PET", "flacoane de plastic", "flacoane PET"
     ],
-    "decoys": ["pungi de cumpărături", "pahare de unică folosință", "ambalaje de dulciuri"],
+    "decoys": ["eșarfe de suporteri", "pelerine de ploaie", "plase de cumpărături"],
     "story": "Tricoul avea aproape 109 metri lungime, iar ca să-i țină mânecile pe loc a fost nevoie de o echipă de ingineri și de chingi speciale!",
     "source": "https://www.guinnessworldrecords.com/news/commercial/2023/5/worlds-largest-t-shirt-made-entirely-of-recycled-materials-is-big-as-a-rugby-pitch-750453"
   },
