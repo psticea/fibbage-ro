@@ -5,8 +5,6 @@ const cues = {
   review:   [[0, 330, 210], [80, 247, 200]],
   vote:     [[0, 370, 230], [110, 494, 310]],
   bluffs:   [[0, 294, 180]],
-  guess:    [[0, 587, 120, 494], [158, 554, 155, 740]],
-  author:   [[0, 494, 200], [85, 370, 250]],
   truth:    [[0, 294, 400], [96, 440, 370], [195, 587, 420]],
   scores:   [[0, 440, 240], [115, 294, 320]],
   finished: [[0, 294, 320], [92, 370, 300], [184, 440, 340], [310, 587, 480], [345, 740, 360]],
@@ -37,7 +35,7 @@ function synthesize(name) {
       }
     }
   }
-  if (name === 'bluffs' || name === 'author') {
+  if (name === 'bluffs') {
     // A little filtered rustle as the paper lands or opens.
     let rustle = 0;
     const count = Math.floor(rate * .12);
@@ -98,7 +96,7 @@ export function bindSoundControl(check) {
 export function soundScene(name, target) {
   stop();
   if (!target || !context || muted || document.hidden) return;
-  // Follow the actual flap/cup, including ties and reduced motion, not a second clock.
+  // Follow the visible scene, including ties and reduced motion, not a second clock.
   function whenVisible() {
     if (!target.isConnected || document.hidden) return;
     const style = getComputedStyle(target);

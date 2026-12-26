@@ -1,6 +1,6 @@
 // Each prompt has one blank: invent a convincing answer, then pick the truth.
 // Reading what the family will believe matters: even two identical bluffs can both score.
-// The room guesses who wrote the most convincing bluff. The host opens that slip, then the scores.
+// The host advances from one bluff summary to the truth, then the standings.
 // With moderation on, the first phone can remove entries before approving the ballot.
 import { animals, hats, glasses } from './public/avatars.js';
 
@@ -147,40 +147,20 @@ function reveal(game) {
   for (const [voter, id] of game.responses) {
     cards.find(card => card.id === id).voters.push(voter);
   }
-  // Stable ties use the already shuffled ballot, not submission order. Decoys never headline.
-  const rank = card => card.authors.length ? card.voters.length : 0;
   game.options = cards.filter(card => card.kind === 'bluff' && card.voters.length)
-    .sort((a, b) => rank(a) - rank(b));
+    .sort((a, b) => b.voters.length - a.voters.length);
+  game.reveal = game.options.length ? 'bluffs' : 'truth';
   game.options.push(cards.find(card => card.kind === 'truth'));
   enter(game, 'reveal');
-  showFrom(game, 0);
-}
-
-function showFrom(game, start) {
-  const truth = game.options.length - 1;
-  const spotlight = game.options[truth - 1]?.authors.length ? truth - 1 : truth;
-  if (start < spotlight) {
-    game.reveal = { stage: 'bluffs', start, end: Math.min(start + 3, spotlight) };
-  } else {
-    game.reveal = { stage: start === truth ? 'truth' : 'guess', start, end: start + 1 };
-  }
-}
-
-// Start reading time only once the projection has actually displayed this group.
-export function shown(game, now) {
-  const scene = game.reveal;
-  if (scene?.stage === 'bluffs') scene.advanceAt = now + 1400 + 800 * (scene.end - scene.start);
-  if (scene?.stage === 'author') scene.advanceAt = now + 3000;
 }
 
 function next(game, now) {
   if (game.phase === 'scores') return startRound(game, now);
   if (game.phase !== 'reveal') throw new Error('Nu poți continua încă.');
-  if (game.reveal.stage === 'guess') {
-    game.reveal.stage = 'author';
+  if (game.reveal === 'bluffs') {
+    game.reveal = 'truth';
     return;
   }
-  if (game.reveal.stage !== 'truth') throw new Error('Dezvăluirea continuă automat.');
   for (const card of game.options) {
     for (const player of game.players) {
       if (card.kind === 'truth' && card.voters.includes(player.id)) player.score += 2;
@@ -194,10 +174,6 @@ function next(game, now) {
 
 export function tick(game, now) {
   if (!Number.isFinite(now)) throw new Error('Ora jocului nu este validă.');
-  if (game.reveal?.advanceAt <= now) {
-    showFrom(game, game.reveal.end);
-    return true;
-  }
   if (game.deadline === null || now < game.deadline) return false;
   if (game.phase === 'bluff') closeBluffs(game, now);
   else if (game.phase === 'review') startBallot(game, 'vote', [], now);
@@ -310,11 +286,11 @@ export function view(game, actor) {
       id, text, disabled: voting && authors.includes(me),
     })) : [],
     reveal: scene ? {
-      stage: scene.stage,
-      // Phones keep the already projected slips for anyone who missed a beat.
-      cards: game.options.slice(me ? 0 : scene.start, scene.end).map(card => ({
+      stage: scene,
+      // The last option is always the truth. Withhold it until the host advances.
+      cards: (scene === 'bluffs' ? game.options.slice(0, -1) : me ? game.options : game.options.slice(-1)).map(card => ({
         kind: card.kind, text: card.text,
-        authors: scene.stage === 'guess' && card === game.options[scene.start] ? null : card.authors.map(nameOf),
+        authors: card.authors.map(nameOf),
         voters: card.voters.map(nameOf), story: card.kind === 'truth' ? question(game).story : '',
       })),
     } : null,

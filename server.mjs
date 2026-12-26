@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { extname } from 'node:path';
 import QRCode from 'qrcode';
-import { act, createGame, join, shown, tick, view } from './game.mjs';
+import { act, createGame, join, tick, view } from './game.mjs';
 import { loadQuestionSets } from './questions/index.mjs';
 
 const mime = {
@@ -86,10 +86,7 @@ function applyAction({ rooms, sets }, message, token, now) {
     return { left: true };
   } else if (type === 'shown') {
     if (actor !== 'host') fail(403, 'Doar gazda controlează proiecția.');
-    if (step === room.step && room.shown !== step) {
-      room.shown = step;
-      shown(game, now);
-    }
+    if (step === room.step) room.shown = step;
   } else if (!['create', 'join', 'sync'].includes(type)) {
     if (step !== room.step) fail(409, 'Etapa s-a schimbat. Urmează indicațiile de pe ecran.');
     if (type === 'replay' && actor === 'host' && game.phase === 'finished') {

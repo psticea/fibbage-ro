@@ -428,15 +428,15 @@ function votersText({ voters, kind }) {
 }
 
 function authorText({ authors }) {
-  if (!authors) return 'Cine a inventat asta?';
   if (!authors.length) return 'O invenție a jocului.';
   return `${authors.length === 1 ? 'Autor' : 'Autori'}: ${authors.join(', ')}`;
 }
 
-function bluffSlip(card, heading) {
-  const face = el('div', 'face paper',
-    el(heading, '', el('strong', '', answerLabel(card.text))), el('p', 'voters', votersText(card)));
-  return el('div', 'slip bluff', face, el('p', 'author paper', authorText(card)));
+function bluffSlip({ text, authors, voters }) {
+  const count = voters.length === 1 ? '1 vot' : `${voters.length} voturi`;
+  const credit = authors.length ? authors.join(', ') : 'Invenția jocului';
+  return el('li', 'slip paper', el('strong', '', answerLabel(text)),
+    el('div', 'credit', el('span', 'author', credit), el('b', 'votes', count)));
 }
 
 function recap() {
@@ -448,20 +448,12 @@ function updateRecap(game) {
   if (!list) return;
   const cards = game.reveal.cards;
   const updates = [];
-  // Keep the disclosure, scroll position and earlier results intact as slips arrive.
-  const pending = list.querySelector('.pending');
-  if (pending && game.reveal.stage === 'author') {
-    const author = authorText(cards.at(-1));
-    pending.lastElementChild.textContent = author;
-    pending.classList.remove('pending');
-    updates.push(author);
-  }
   for (const card of cards.slice(list.childElementCount)) {
     const truth = card.kind === 'truth';
     if (truth && game.phase === 'reveal') break;
     const label = `${truth ? 'Adevărul' : 'Invenție'}: ${answerLabel(card.text)}`;
     const detail = truth ? card.story : authorText(card);
-    list.append(el('li', card.authors ? '' : 'pending', el('strong', '', label),
+    list.append(el('li', '', el('strong', '', label),
       el('p', '', votersText(card)), el('p', '', detail)));
     updates.push(`${label}. ${votersText(card)}. ${detail}`);
   }
@@ -471,10 +463,10 @@ function updateRecap(game) {
 }
 
 function reveal({ reveal: { stage, cards }, prompt, round, total }, host) {
-  const content = el('div', `result scene-${stage}`, question(prompt, 'p'));
+  const content = el('div', `result scene-${stage}`);
   if (stage === 'truth') {
     const card = cards.at(-1);
-    content.append(el('div', 'slip truth', el('div', 'face paper', art('sunrise'),
+    content.append(question(prompt, 'p'), el('div', 'slip truth', el('div', 'face paper', art('sunrise'),
       el('h1', '', 'Adevărul!', el('strong', '', answerLabel(card.text))),
       el('p', 'story', card.story), el('p', 'voters', votersText(card)))));
     if (host) {
@@ -483,19 +475,10 @@ function reveal({ reveal: { stage, cards }, prompt, round, total }, host) {
     } else if (cards.length > 1) content.append(recap());
   } else if (!host) {
     content.append(art('swallow'), el('h1', '', 'Privește ecranul mare!'), recap());
-  } else if (stage === 'bluffs') {
-    content.append(el('h1', '', cards.length === 1 ? 'O invenție!' : 'Invenții care au prins!'),
-      el('div', 'batch', ...cards.map(card => bluffSlip(card, 'h2'))));
   } else {
-    content.append(art('swallow'), bluffSlip(cards[0], 'h1'));
-    if (stage === 'guess') {
-      const open = button('Deschide biletul', () => send('next'), 'primary');
-      open.disabled = true;
-      setTimeout(() => { open.disabled = false; }, 2500);
-      content.append(open);
-    } else {
-      content.append(el('p', 'coming', 'Urmează adevărul…'));
-    }
+    content.append(el('h1', '', 'Invenții care au prins!'),
+      el('ol', 'bluff-list', ...cards.map(bluffSlip)),
+      button('Arată adevărul', () => send('next'), 'primary'));
   }
   return content;
 }
@@ -699,10 +682,8 @@ export function render(state, dispatch) {
   const phase = game?.phase;
   // Keep live controls mounted during polling, submissions, and other players' turns.
   const scene = game?.reveal;
-  const beat = role === 'host' ? [scene?.stage, scene?.cards[0].text] : scene?.stage === 'truth';
-  const key = JSON.stringify([role, code, phase, game?.round, game?.submitted, beat]);
+  const key = JSON.stringify([role, code, phase, game?.round, game?.submitted, scene?.stage]);
   if (previous !== key) {
-    const moreBluffs = scene?.stage === 'bluffs' && screen.querySelector('.scene-bluffs');
     clearInterval(timer);
     notice.textContent = '';
     if (exit.open && phase !== 'reveal') exit.close();
@@ -717,9 +698,9 @@ export function render(state, dispatch) {
     if (game && ['bluff', 'vote', 'review'].includes(phase) && !game.submitted) {
       notice.textContent = screen.querySelector('.play label, .play h2, .review-panel p, .message')?.innerText || '';
     }
-    const audible = role === 'host' && previous && !state.silent && !moreBluffs;
+    const audible = role === 'host' && previous && !state.silent;
     soundScene(scene?.stage || phase, audible && screen.querySelector(
-      '.lobby-layout, .play, .batch, .scene-guess .author, .scene-author .author, .truth, .scores .results, .award'));
+      '.lobby-layout, .play, .bluff-list, .truth, .scores .results, .award'));
     previous = key;
   }
   if (game?.sets) updateSetPicker(game);

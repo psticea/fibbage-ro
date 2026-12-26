@@ -25,6 +25,8 @@ Choose **Joc nou** on the laptop for a fresh code at any time. On a phone,
 choose **Schimbă camera** or scan the new QR code. After the final scores,
 **Încă un joc** keeps the same players and starts the selected set.
 
+After voting, the presenter advances through one summary of believed bluffs,
+the truth, then standings. If no bluff got a vote, the truth comes first.
 Between questions, the wall shows points earned and changes in the top six,
 including ties. Each phone shows only its player's rank, gain and total.
 After the trophy reveal, the wall shows everyone beside the podium.

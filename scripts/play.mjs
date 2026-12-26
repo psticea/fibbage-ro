@@ -31,7 +31,7 @@ async function screen(width, height, phone = false) {
     AudioBufferSourceNode.prototype.start = function (...args) {
       const screen = document.querySelector('#screen');
       const scene = screen.querySelector('.result')?.classList[1].slice(6) || screen.classList[1];
-      const beat = screen.querySelector('.award, .scene-guess .author, .scene-author .author, .truth');
+      const beat = screen.querySelector('.award, .truth');
       if (beat && !beat.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
         window.cues.push('too early');
       }
@@ -287,35 +287,31 @@ try {
       await options.filter({ hasText: picks[i] }).click();
       if (!i) await page.getByText('Privește ecranul mare!').waitFor();
     }
-    if (round === 1) {
-      await wall.locator('.batch').getByText(answers[1]).waitFor();
-      assert.equal(await wall.locator('.result button').count(), 0);
-      await third.locator('.recap summary').click();
-      await third.locator('.recap').getByText('Autor: Toma').waitFor();
-    }
     if (round !== 3) {
-      const open = wall.getByRole('button', { name: 'Deschide biletul' });
+      const open = wall.getByRole('button', { name: 'Arată adevărul' });
+      await open.waitFor();
+      const slips = wall.locator('.bluff-list li');
+      assert.equal(await slips.count(), round === 1 ? 2 : 1);
+      assert.equal(await slips.first().locator('.author').innerText(), round === 2 ? 'Ana, Toma' : 'Ana');
+      assert.equal(await slips.first().locator('.votes').innerText(), round === 1 ? '2 voturi' : '1 vot');
+      assert.ok(!(await wall.locator('.bluff-list').innerText()).includes('Ștefan'));
       if (round === 2) {
-        // Reconnect before the first flap opens and the wall acknowledges the reveal.
-        await wall.waitForFunction(() => document.querySelector('.scene-guess'));
         await wall.reload();
         await third.reload();
+        await open.waitFor();
       }
-      await open.waitFor();
-      assert.ok(await open.isDisabled());
-      await wall.locator('.scene-guess').getByText('Cine a inventat asta?').waitFor();
-      if (round !== 1) await third.locator('.recap summary').click();
-      await third.locator('.pending').getByText(answers[0], { exact: false }).waitFor();
+      await third.locator('.recap summary').click();
+      const recap = third.locator('.recap');
+      await recap.getByText(round === 2 ? 'Autori: Ana, Toma' : 'Autor: Ana').waitFor();
+      if (round === 1) {
+        await recap.getByText('Autor: Toma').waitFor();
+        await recap.getByText('Au ales: Toma, Ștefan').waitFor();
+      }
       assert.ok(await wall.locator('.result').evaluate(panel =>
         panel.getAnimations({ subtree: true }).every(animation => animation.playState !== 'running')));
-      assert.ok(!(await third.locator('.recap').textContent()).includes('Autor: Ana'));
-      await open.click();
-      const author = round === 2 ? 'Autori: Ana, Toma' : 'Autor: Ana';
-      await wall.locator('.scene-author').getByText(author).waitFor();
-      await third.locator('.recap').getByText(author).waitFor();
-      assert.equal(await third.locator('#notice').textContent(), author);
+      assert.ok(!(await recap.textContent()).includes(q.story));
       await fits(third);
-      assert.equal(await third.locator('.recap').getByText(answers[0], { exact: false }).count(), 1);
+      await open.click();
     }
     await wall.getByText(q.story, { exact: false }).first().waitFor();
     await third.getByText(q.story, { exact: false }).first().waitFor();
@@ -335,9 +331,7 @@ try {
     await wall.locator('.standings li').filter({ hasText: names[0] }).getByRole('img', { name: chosen }).waitFor();
     await first.locator('.personal').getByRole('img', { name: chosen }).waitFor();
     const cues = [];
-    if (round === 1) cues.push('bluffs');
-    if (![2, 3].includes(round)) cues.push('guess');
-    if (round !== 3) cues.push('author');
+    if (![2, 3].includes(round)) cues.push('bluffs');
     await checkCues(wall, [...cues, 'truth', round === 5 ? 'finished' : 'scores']);
     await readable(first, '.personal strong, .personal h1', 18);
     assert.equal(await first.locator('.personal h1').innerText(), 'Locul 1');
@@ -437,22 +431,22 @@ try {
   await readable(narrow, '.choice > span, .clock, .reminder summary', 36);
   await narrow.evaluate(() => document.documentElement.style.removeProperty('font-size'));
   await Promise.all(family.map((page, i) =>
-    page.locator('button.choice').filter({ hasText: entries[i < 3 ? i + 1 : 0] }).click()));
-  await wall.locator('.batch .author').last().waitFor();
-  assert.equal(await wall.locator('.batch .slip').count(), 3);
+    page.locator('button.choice').filter({ hasText: entries[(i + 1) % family.length] }).click()));
+  await wall.locator('.bluff-list .author').last().waitFor();
+  assert.equal(await wall.locator('.bluff-list li').count(), 12);
   await first.locator('.recap summary').waitFor();
-  await visibleResult(wall);
-  await wall.locator('.scene-guess').getByText(entries[0]).waitFor();
+  for (const [width, height, minimum] of [[1920, 1080, 28], [1366, 768, 22]]) {
+    await wall.setViewportSize({ width, height });
+    await readable(wall, '.bluff-list strong, .author, .votes', minimum, true);
+    await visibleResult(wall);
+  }
   await first.reload();
   await first.locator('.recap summary').click();
-  await first.locator('.pending').waitFor();
-  assert.equal(await first.locator('.recap li').count(), 4);
-  await visibleResult(wall);
-  await wall.getByRole('button', { name: 'Deschide biletul' }).click();
-  await wall.locator('.scene-author').getByText('Autor: Ana').waitFor();
+  assert.equal(await first.locator('.recap li').count(), 12);
+  await wall.getByRole('button', { name: 'Arată adevărul' }).click();
   await wall.locator('.sunrise').waitFor();
   await first.locator('.sunrise').waitFor();
-  await checkCues(wall, ['bluff', 'review', 'vote', 'bluffs', 'guess', 'author', 'truth']);
+  await checkCues(wall, ['bluff', 'review', 'vote', 'bluffs', 'truth']);
   await wall.locator('.result .primary').click();
   await narrow.locator('.personal').waitFor();
   await checkCues(wall, ['scores']);

@@ -66,9 +66,9 @@ The phone has one column. The projection has room for the QR code next to the ro
 
 ## Elevation & Depth
 
-Hard ink shadows lift paper and buttons off the sky. Flat slips on the wall are not buttons. Phase changes settle in 220 ms. Up to three picked bluffs land together, the voters appear, then the lower flaps unfold. Play once per group, never on a poll. Reduced motion removes movement, not the guessing pause.
+Hard ink shadows lift paper and buttons off the sky. All believed bluffs land on one wall screen, most votes first. The lower flaps show authors and vote counts together. Play once, never on a poll. Reduced motion shows the same information immediately.
 
-Save the most-voted player invention for the swallow. Break ties by taking the last tied slip in shuffled ballot order. Ask “Cine a inventat asta?” and let the host open the slip to name all its authors. The sunrise follows automatically. Game-written decoys never get the guessing pause. Phones cue everyone to look up and keep a readable recap through scores, adding results only after the wall has shown them.
+The host chooses “Arată adevărul” to reveal the sunrise. If no bluff earned a vote, go straight to the truth. Phones cue everyone to look up and keep a recap with voter names through scores, adding results only after the wall has shown them.
 
 Between questions, pin up the previous top six places, including everyone tied for sixth. Show the round's gains, then slide the same paper rows into their new order. Bring newcomers in as outgoing rows leave, without showing lower places. Mark every leader in sunflower and announce a change or tie. Hold until the host chooses “Următoarea întrebare”.
 

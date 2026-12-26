@@ -40,12 +40,12 @@ Added 2026-12-26 · First playable iteration
 
 - **R4.1**: Award two points for spotting the truth.
 - **R4.2**: Award one point for each player fooled.
-- **R4.3**: Automatically present picked bluffs, saving the most convincing player bluff for last. Skip unpicked bluffs and show the truth last.
+- **R4.3**: Show every believed bluff together on one screen, most votes first. Skip that screen if nobody picked a bluff.
 - **R4.4**: Show scores after each truth. In the last round, announce all winners with the final scores, never on an earlier leaderboard.
 - **R4.5**: Phones never show a reveal or updated score before the projection does.
-- **R4.6**: Unfold each picked bluff like a paper slip: answer and voters first, then the author. Give the truth and the finale their own distinct illustrations.
+- **R4.6**: Each slip shows the answer, all authors and the vote count. Keep individual bluff voter names in the phone recap.
 - **R4.7**: On each phone show only that player's rank, points gained and total, even outside the top six. No other players' standings.
-- **R4.8**: Pause before naming the top bluff's author so the room can guess. Reach the truth in at most two host actions after voting, even with 12 players.
+- **R4.8**: Only the presenter advances through the bluff summary, truth and standings. No timed cutaways or separate wrong-answer screens.
 - **R4.9**: Cue players to look up after voting. Keep each result accessible on phones without spoiling the wall's reveal.
 - **R4.10**: Finish with a podium countdown from third place to first. Show the players' chosen avatars, reveal the winner with a trophy and celebrate tied winners equally.
 - **R4.11**: Keep the final podium surprise. After the trophy, show the full standings beside the podium on the wall, with replay controls. Reduced motion skips animation.
