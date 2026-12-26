@@ -40,14 +40,13 @@ function startWith(question) {
 }
 
 for (const [answer, equivalents, bluff] of [
-  ['chiar blocul lor', ['Un bloc de locuințe', 'UN BLOC de LOCUINTE', 'un bloc', 'chiar blocul lor',
-    'un bloc cu locatarii înăuntru', '„Un bloc cu locatarii inauntru!”'], 'o casă'],
+  ['sticle de plastic', ['Pet-uri', 'STICLE DIN PLASTIC', 'sticle de plastic',
+    'sticle de apă din plastic', '„Sticle de apa din plastic!”'], 'pungi de plastic'],
   ['un elicopter', ['helicopter', 'elicopter', 'un elicopter', 'helicopterul', 'un helicopter',
     'helickopter', ' ( UN   HELICOPTER?! ) '], 'o machetă de elicopter'],
-  ['un pinguin', ['pinguinul regal'], 'un pinguin imperial'],
-  ['o muzicuță', ['o armonica de gura'], 'o armonică de mână'],
-  ['stupi de albine', ['un stup cu albine'], 'faguri de miere'],
-  ['sirop de arțar', ['sirop din sevă de arțar'], 'sevă de arțar'],
+  ['un aspirator', ['aspiratorul stației'], 'o piesă de aspirator'],
+  ['un deodorant', ['un antiperspirant cu bila'], 'un parfum'],
+  ['să se scufunde', ['să înoate sub apă'], 'să înoate la suprafață'],
 ]) {
   test(`only equivalents of "${answer}" prompt a retry`, () => {
     const question = questions.find(q => q.answer === answer);

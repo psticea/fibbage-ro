@@ -26,7 +26,7 @@ Added 2026-12-26 · First playable iteration
 - **R2.4**: Ignore case and Romanian diacritics when matching answers.
 - **R2.5**: Show duplicate bluffs once and credit all authors.
 - **R2.6**: Let the host privately remove inappropriate bluffs before voting without restarting the round.
-- **R2.7**: Match variants offline per question. Reject „elicopter” and “helicopter” for the limousine, and „un bloc de locuințe” for Alba Iulia. Allow distinct bluffs such as „o casă” for Alba Iulia.
+- **R2.7**: Match variants offline per question. For the limousine, reject „elicopter” and “helicopter”, but allow „o machetă de elicopter”.
 
 ## AC3: Vote
 
@@ -70,7 +70,7 @@ Added 2026-12-26 · First playable iteration
 - **R5.11**: Use one clear blank in at most 150 characters. A child should be able to invent a bluff without knowing the answer.
 - **R5.12**: Choose a surprising fact with one verifiable answer. Record accepted variants, a reliable source and a one-sentence explanation for the reveal.
 - **R5.13**: Supply three believable but false alternatives. All four answers must fit the grammar, stay within 40 characters and give no clue by length or wording.
-- **R5.18**: Independently review each question for fun and fair challenge. Revise and recheck any scoring below 8/10 on either measure.
+- **R5.18**: Three independent reviewers rate each question for fun, interest and fair challenge. Revise and recheck any question whose nine scores average below 8.5/10 before rounding.
 
 ## Graphics and motion
 
